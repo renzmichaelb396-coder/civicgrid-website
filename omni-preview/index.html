@@ -91,7 +91,7 @@ label{margin-bottom:6px}
 .card-h{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .cols{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:24px;align-items:start}
 .cols-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cols.c-ph{grid-template-columns:minmax(0,420px) minmax(0,1fr)}
+.cols.c-ph{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}
 .cols.c-lg{grid-template-columns:minmax(0,1fr) minmax(0,420px)}
 @media (max-width:1100px){.cols,.cols.c-ph,.cols.c-lg{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:900px){.cols-2{grid-template-columns:minmax(0,1fr)}}
@@ -128,7 +128,9 @@ input[aria-invalid="true"]{border-color:var(--bad)}
 .b-gray{color:var(--gray);background:var(--gray-bg);border-color:#d1d5db}
 
 /* phone */
-.phone{width:100%;max-width:420px;margin:0 auto;border:10px solid #111827;border-radius:30px;background:var(--surface);overflow:hidden;box-shadow:0 12px 32px -12px rgba(15,23,42,.35)}
+.phone{width:min(340px,100%);aspect-ratio:9/19.5;margin:0 auto;border:11px solid #111827;border-radius:42px;background:var(--surface);overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;box-shadow:0 12px 32px -12px rgba(15,23,42,.35)}
+.phone::before{content:"";position:sticky;top:0;z-index:3;display:block;height:20px;background:var(--nx-navy) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='92' height='16'%3E%3Crect y='1' width='92' height='14' rx='7' fill='%23111827'/%3E%3C/svg%3E") no-repeat center top}
+.phone>.phone-top{position:sticky;top:20px;z-index:2}
 .phone-top{background:var(--nx-navy);color:#fff;padding:8px 12px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;font-size:12px}
 .phone-top .nx-mark{font-size:11px;padding:3px 4px}
 .phone-top .pt-c{text-align:center;line-height:1.15}
@@ -260,6 +262,11 @@ td.c{text-align:center} th.c{text-align:center}
 .note-line{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--warn);background:var(--warn-bg);border:1px solid #fcd34d;border-radius:10px;padding:10px 12px;margin-bottom:16px}
 
 /* next + footer */
+.tour{position:sticky;top:var(--nxh,102px);z-index:25;background:var(--primary-light);border-bottom:1px solid var(--line)}
+.tour-in{max-width:1280px;margin:0 auto;display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;padding-block:10px;padding-left:max(32px,env(safe-area-inset-left,0px));padding-right:max(32px,env(safe-area-inset-right,0px))}
+.tour-k{font-weight:700;color:var(--primary)}.tour-n{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.tour-r{background:#fff;border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-weight:600;color:var(--primary)}.tour-t{color:var(--ink)}.tour-sp{flex:1}
+@media (max-width:640px){.tour-in{padding-left:16px;padding-right:16px}.tour-sp{display:none}}
 .next{display:flex;justify-content:flex-end;margin-top:24px}
 .next button{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:6px;color:var(--primary);font-weight:600;padding:6px 4px;border-radius:6px}
 .next button:hover{color:var(--primary-hover);text-decoration:underline;text-underline-offset:3px}
@@ -569,6 +576,14 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
     </div>
   </div>
 
+  <div class="tour" id="tour" role="region" aria-label="Walkthrough">
+    <div class="tour-in">
+      <span class="tour-k">Walkthrough</span><span class="tour-n" id="tourN"></span><span class="tour-r" id="tourR"></span><span class="tour-t" id="tourT"></span>
+      <span class="tour-sp"></span>
+      <button type="button" class="btn btn-outline btn-sm" id="tourPrev">Back</button><button type="button" class="btn btn-primary btn-sm" id="tourNext">Next step</button>
+    </div>
+  </div>
+
   <main class="content">
 
     <!-- SIGN IN -->
@@ -776,7 +791,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             <ul id="pMine"></ul>
             <details class="endshift" id="pEnd">
               <summary>Before sign-out <span class="badge b-gray">Entered by crew</span></summary>
-              <div class="hint" style="margin:0 0 4px">For NLEX's patrol crew shift report. Incidents fill the report by themselves.</div>
+              <div class="hint" style="margin:0 0 4px">For NLEX's Patrol Crew End of Shift Report. The layout is agreed with NLEX in Phase 1.</div>
               <form class="eform" id="eStat" novalidate>
                 <div class="label">Stationary</div>
                 <div><label for="eStatLoc">Location <span class="req">*</span></label><input id="eStatLoc" placeholder="e.g. Bocaue Toll Plaza"></div>
@@ -878,7 +893,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
     <section id="v-incident" class="view" hidden>
       <p class="lede">Complete the record, send responders, then confirm before it is final. Road crashes and major incidents are approved by a TCR Supervisor. Every change is saved with the time and the person's name.</p>
       <div id="incBody"></div>
-      <div class="next"><button data-go="access">Next: Users &amp; access <svg class="i sm"><use href="#i-arrow"/></svg></button></div>
+      <div class="next"><button data-go="dash">Next: Dashboard <svg class="i sm"><use href="#i-arrow"/></svg></button></div>
     </section>
 
     <!-- DASHBOARD (NLEX sample: navy side panel, trend chart, incident heat map, five tiles) -->
@@ -910,7 +925,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 
     <!-- REPORTS -->
     <section id="v-reports" class="view" hidden>
-      <p class="lede">Filter any period and export it to Excel, CSV or PDF. The heat maps show when and where incidents happen, and the patrol crew shift report follows NLEX's own paper form: it fills itself from the incidents, and the crew adds the few entries only they know.</p>
+      <p class="lede">Filter by date and time, type, vehicle, location, severity, cause or any text, and export to Excel, CSV or PDF. The heat maps show when and where incidents happen. The field supervisor generates the Patrol Crew End of Shift Report: every incident the crew attended. Its final layout is agreed with NLEX in Phase 1.</p>
       <div class="card">
         <div class="grid-f" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
           <div><label for="rFrom">From</label><input id="rFrom" type="date" value="2026-11-08"></div>
@@ -943,7 +958,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
         </div>
       </div>
       <div class="card" style="margin-top:16px">
-        <div class="card-h"><div><h2>Patrol crew shift report</h2><div class="sub">Laid out like NLEX's own form (TSO-F010). Intervention rows and the activity counts fill themselves from the incidents.</div></div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
+        <div class="card-h"><div><h2>Patrol crew shift report</h2><div class="sub">Sample layout based on NLEX's form, to be agreed in Phase 1. It lists every incident the crew attended.</div></div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
         <div class="sheet-h" id="srHead"></div>
         <h3 class="h3 sheet-t">Intervention details</h3>
         <div class="tbl"><table class="sheet wide">
@@ -2207,8 +2222,28 @@ function renderRoles(){const Y=`<span class="yes" aria-label="Yes">${ico("check"
  const A=[["Department Head",0,0,1],["Sector Heads",1,1,1],["Supervisor",1,1,1],["Team Leader",1,0,0],["Patrol Crew",1,0,0],["Investigator",1,0,0],["TCR Specialist",1,1,1],["Data Analyst",1,1,1],["Administrator",1,1,1]];
  $("nlexAccess").innerHTML=A.map(([u,...m])=>`<tr><td><b style="color:var(--ink)">${u}</b></td>${m.map(x=>`<td class="c">${x?`<span class="xm" aria-label="Yes">X</span>`:`<span class="sr-none" aria-label="No"></span>`}</td>`).join("")}</tr>`).join("")}
 
+/* walkthrough: every role's screen, in the order an incident travels */
+const TOUR=[
+ {who:"field",view:"patrol",t:"Patrol logs the incident from the phone."},
+ {who:"specialist",view:"board",t:"TCR sees it on the live board and dispatches."},
+ {who:"specialist",view:"incident",id:"N0000119",t:"The specialist completes the record."},
+ {who:"supervisor",view:"incident",id:"N0000120",t:"The supervisor approves a road crash."},
+ {who:"supervisor",view:"reports",to:"srHead",t:"The field supervisor generates the end-of-shift report."},
+ {who:"supervisor",view:"dash",t:"Managers see the dashboard and the reports."}
+];
+let tourIdx=0;
+function tourShow(){const st=TOUR[tourIdx];$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=VIEWERS[st.who].title;$("tourT").textContent=st.t;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1}
+function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id;go(st.view);
+ if(st.to){const el=$(st.to);if(el)setTimeout(()=>{const c=el.closest(".card");window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-document.querySelector(".nx-top").offsetHeight-$("tour").offsetHeight-12)},0)}tourShow()}
+function syncNxh(){document.documentElement.style.setProperty("--nxh",document.querySelector(".nx-top").offsetHeight+"px")}
+window.addEventListener("resize",syncNxh);
+$("tourPrev").addEventListener("click",()=>tourGo(tourIdx-1));$("tourNext").addEventListener("click",()=>tourGo(tourIdx+1));
+document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;if(document.querySelector("dialog[open]"))return;
+ if(e.key==="ArrowRight"){e.preventDefault();tourGo(tourIdx+1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(tourIdx-1)}});
+
 /* start */
 setViewer(viewer.key);renderUsers();
 updateCount();
 go((location.hash||"").replace("#",""));
+syncNxh();tourIdx=Math.max(0,TOUR.findIndex(st=>st.view===currentView));tourShow();
 </script>
