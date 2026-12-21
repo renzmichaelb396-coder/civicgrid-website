@@ -355,6 +355,7 @@ fieldset.chks legend{font-size:13px;font-weight:600;color:var(--ink);padding:0 6
 @media (max-width:900px){.wide-form{grid-template-columns:minmax(0,1fr)}}
 .map-wrap{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);overflow:hidden}
 .map-wrap svg{display:block;width:100%;height:400px}
+#pMapWrap svg{height:190px}
 .map-pin{cursor:pointer}
 .map-pin:focus{outline:none}
 .map-pin:focus-visible .ring{stroke:var(--ink);stroke-width:3}
@@ -637,6 +638,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               </div>
             </div>
             <div class="hint" style="text-align:center">Gantry Hit (new in NLEX's list) is under Others.</div>
+            <div class="pnav" id="pHomeBar"><button type="button" class="home" id="pHomeBtn2" aria-label="Home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</button></div>
           </div>
           <form class="phone-body" id="pForm" novalidate hidden>
            <div id="pPg1" class="ppg">
@@ -675,6 +677,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             </div>
             <div class="err" id="pKmErr" hidden></div>
             <div class="loop"><svg class="i sm"><use href="#i-pin"/></svg><span id="pLoop">Loop: enter the km post</span></div>
+            <div class="map-wrap" id="pMapWrap"><svg id="pMap" viewBox="0 0 590 740" role="img" aria-label="Map of the expressway with a pin at the km post entered" preserveAspectRatio="xMidYMid meet"></svg></div>
             <div class="grid-f">
               <div><label for="pLoc">Location</label><select id="pLoc"></select></div>
               <div><label for="pSloc">Sub-Location</label><select id="pSloc"></select></div>
@@ -701,9 +704,9 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
                 <div><label for="pDet">Detection</label><select id="pDet"></select></div>
               </div>
               <div class="cnt3">
-                <div><label for="pNInj">Injured</label><input id="pNInj" type="number" min="0" value="0" inputmode="numeric"></div>
-                <div><label for="pNFat">Fatality</label><input id="pNFat" type="number" min="0" value="0" inputmode="numeric"></div>
-                <div><label for="pNMed">Medical Case</label><input id="pNMed" type="number" min="0" value="0" inputmode="numeric"></div>
+                <div><label for="pNInj">Number of Injured</label><input id="pNInj" type="number" min="0" value="0" inputmode="numeric"></div>
+                <div><label for="pNFat">Number of Fatality</label><input id="pNFat" type="number" min="0" value="0" inputmode="numeric"></div>
+                <div><label for="pNMed">Number of Medical Case</label><input id="pNMed" type="number" min="0" value="0" inputmode="numeric"></div>
               </div>
             </div>
             <div class="pgrp"><div class="gl">Condition</div>
@@ -711,7 +714,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
                 <div><label for="pWx">Weather</label><select id="pWx"></select></div>
                 <div><label for="pDmg">Damage to Property</label><select id="pDmg"><option value="">—</option><option>Yes</option><option>No</option></select></div>
               </div>
-              <div id="pDmgW" hidden><label for="pDmgWhat">Property Damaged</label><input id="pDmgWhat" placeholder="e.g. Guardrails"></div>
+              <div id="pDmgW"><label for="pDmgWhat">Property Damaged</label><input id="pDmgWhat" placeholder="Choose Yes first" disabled></div>
             </div>
            </div>
            <div id="pPg3" class="ppg" hidden>
@@ -804,7 +807,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
         <div class="card">
           <h2 style="margin-bottom:16px">What happens after the crew sends it</h2>
           <ol class="steps">
-            <li><span class="n">1</span><span><b>An incident number is created</b>Automatic and in sequence, in NLEX's format, for example <span class="mono">N0000124</span>.</span></li>
+            <li><span class="n">1</span><span><b>An incident number is created</b>Automatic and in sequence, in NLEX's format, for example <span class="mono">N0000123</span>.</span></li>
             <li><span class="n">2</span><span><b>Time and person are stamped</b>Date and military time, the crew member's ID, and whether the km post came from GPS or was typed.</span></li>
             <li><span class="n">3</span><span><b>TCR sees it at once</b>It lands on the live board and on the km-post strip for that section.</span></li>
             <li><span class="n">4</span><span><b>Nothing is forgotten</b>If it is still open after 2 hours, TCR gets an alarm.</span></li>
@@ -1146,7 +1149,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const minsBetween=(a,b)=>Math.max(0,Math.round((b-a)/60000));
 const fmtMin=m=>m<1?"<1 min":m+" min";
 const fmtAge=m=>{m=Math.max(0,Math.floor(m));const h=Math.floor(m/60);return m<1?"<1 m":h?`${h} h ${pad(m%60)} m`:`${m} m`};
-let seq=123,pType=null,currentId=null,currentView="patrol",filt="active",showFin=false,lastAlarmN=-1;
+let seq=122,pType=null,currentId=null,currentView="patrol",filt="active",showFin=false,lastAlarmN=-1;
 
 /* who is using the screen (this is what makes the six access levels visible) */
 const VIEWERS={
@@ -1166,7 +1169,7 @@ let viewer=VIEWERS.field;
 const who=()=>`${viewer.title} · ${viewer.name}`;
 const canEdit=i=>i.status==="open"&&["specialist","supervisor"].includes(viewer.key);
 
-const V=(cls,make,plate,o={})=>Object.assign({cls,make,plate,year:"",dsex:"",denom:"Private",pax:"",owner:"",oaddr:"",load:"None",speed:"",belt:""},o);
+const V=(cls,make,plate,o={})=>Object.assign({cls,make,plate,year:"",dsex:"",denom:"Private",pax:"",owner:"",owner2:"",oaddr:"",load:"None",speed:"",belt:""},o);
 const P=(cat,name,role,o={})=>Object.assign({cat,name,role,addr:"",age:"",sex:"",contact:"",belt:"",ext:"",cc:"",endorsed:"",waiver:"",rem:"",decl:"",cod:""},o);
 let incidents=[
  {id:"N0000119",t:ago(185),sec:"NLEX Mainline",zone:"",km:21.4,dir:"Northbound",type:"Road Crash",sub:"Rear End Collision",loc:"Carriageway",sloc:"",det:"CCTV",wx:"Fair",post:"Post 2",status:"open",media:["IMG_0412.jpg","IMG_0413.jpg"],
@@ -1185,7 +1188,7 @@ let incidents=[
   resp:[{unit:"Looping",d:ago(60),a:ago(52),c:null,x:null,rem:""}],cls:null,log:[],cause:{main:"",sub:""},dmg:{yes:null,what:""},notes:[]},
  {id:"N0000122",t:ago(22),sec:"NLEX Mainline",zone:"",km:44.8,dir:"Southbound",type:"Security",sub:"Stray Animal",loc:"Carriageway",sloc:"",det:"Direct",wx:"Fair",post:"Post 3",status:"open",media:["IMG_0420.jpg"],
   vehicles:[],people:[],resp:[],cls:null,log:[],cause:{main:"",sub:""},dmg:{yes:null,what:""},notes:[]},
- {id:"N0000118",t:ago(300),sec:"NLEX Mainline",zone:"",km:67.0,dir:"Northbound",type:"Other Incidents",sub:"Object On Carriageway",loc:"Carriageway",sloc:"",det:"CCTV",wx:"Fair",post:"Post 5",status:"final",media:[],
+ {id:"N0000118",t:ago(300),sec:"NLEX Mainline",zone:"",km:67.0,dir:"Northbound",type:"Other Incidents",sub:"Object On Carriageway",loc:"Carriageway",sloc:"",det:"CCTV",wx:"Fair",post:"Post 5",status:"final",media:["IMG_0398.jpg","IMG_0399.jpg"],
   vehicles:[],people:[],resp:[{unit:"Looping",d:ago(295),a:ago(285),c:ago(270),x:null,rem:"Tire tread removed from lane 2"}],cls:"Minor",log:[],cause:{main:"",sub:""},dmg:{yes:false,what:""},notes:[]}
 ];
 incidents.forEach(i=>{i.by=postBy(i.post);i.crew=[...POSTS[i.post]];i.noPeople=false;i.pick=null;i.fin=null;i.subm=null;i.returnNote=null;
@@ -1298,12 +1301,9 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(
  else if(a==="forgot")startForgot()});
 function simpleDlg(title,sub,body,footer){dlg.innerHTML=`<form class="dlg-in" novalidate onsubmit="return false"><div class="dlg-h"><h2 id="dlgT">${title}</h2>${sub?`<p class="sub">${sub}</p>`:""}</div><div class="dlg-b">${body}</div><div class="dlg-f">${footer}</div></form>`;dlg.showModal()}
 function startAbout(){simpleDlg("About Omni","Traffic Incident Management System",
- `<dl class="sum"><div><dt>Version</dt><dd>Preview 10 · 20 November 2026</dd></div><div><dt>Prepared by</dt><dd>CivicGrid Software Development Services</dd></div><div><dt>Prepared for</dt><dd>NLEX Corporation, Project OMNI</dd></div><div><dt>Data</dt><dd>Demo data only. Nothing you enter is saved; reloading the page resets it.</dd></div><div><dt>Based on</dt><dd>The sample user interface shown at the 19 November 2026 pre-bid, the Terms of Reference and the Functional Requirements Document (12 November 2026).</dd></div></dl>`,
+ `<dl class="sum"><div><dt>Version</dt><dd>Preview 11 · 26 November 2026</dd></div><div><dt>Prepared by</dt><dd>CivicGrid Software Development Services</dd></div><div><dt>Prepared for</dt><dd>NLEX Corporation, Project OMNI</dd></div><div><dt>Data</dt><dd>Demo data only. Nothing you enter is saved; reloading the page resets it.</dd></div><div><dt>Based on</dt><dd>The sample user interface shown at the 19 November 2026 pre-bid, the Terms of Reference and the Functional Requirements Document (12 November 2026).</dd></div></dl>`,
  `<button type="button" class="btn btn-primary" id="abOk">Close</button>`);$("abOk").addEventListener("click",()=>dlg.close())}
-function startLogout(){simpleDlg("Log out?","You will go back to the log-in screen. Anything not saved on this screen stays as it is in this preview.","",
- `<button type="button" class="btn btn-outline" id="loNo">No, stay</button><button type="button" class="btn btn-primary" id="loYes">Yes, log out</button>`);
- $("loNo").addEventListener("click",()=>dlg.close());
- $("loYes").addEventListener("click",()=>{const y=$("loYes");y.disabled=true;$("loNo").disabled=true;y.innerHTML=`${ico("loader","i sm spin")}Logging out…`;setTimeout(()=>{dlg.close();setViewer("field");go("login");toast("Logged out.")},500)})}
+function startLogout(){setViewer("field");go("login");toast("Logged out.")}
 function startForgot(){simpleDlg("Forgot Password","Enter your username. Your Administrator gets a reset request and sends you a temporary password.",
  `<div><label for="fpUser">Username <span class="req">*</span></label><input id="fpUser" autocomplete="username" aria-describedby="fpErr"><div class="err" id="fpErr" hidden>Enter your username.</div></div>`,
  `<button type="button" class="btn btn-outline" id="fpNo">Cancel</button><button type="button" class="btn btn-primary" id="fpYes">Send reset request</button>`);
@@ -1357,6 +1357,7 @@ function checkKm(show){
  const msg=kmMsg(sec,zone,raw,show);
  err.textContent=msg;err.hidden=!msg;$("pKm").setAttribute("aria-invalid",msg?"true":"false");
  $("pLoop").textContent=(!msg&&raw!=="")?loopLine(sec,v,zone):"Loop: enter the km post";
+ renderPMap(!msg&&raw!==""?lineKey({sec,zone}):null,v);
  return !msg&&raw!=="";
 }
 $("pSection").addEventListener("change",syncDir);
@@ -1379,21 +1380,27 @@ function pShow(s){const H={home:"pHome",form:"pForm",done:"pDone",upd:"pUpd"};
  $("pNav").hidden=s!=="form";$("pStrip").hidden=s!=="form";$("pMineBox").hidden=s!=="home";
  if(s==="home")renderResume();
  if(s==="form")pGoPage(pPage)}
-function renderResume(){let r=$("pResume");if(!r){r=document.createElement("button");r.type="button";r.id="pResume";r.className="btn btn-outline";r.addEventListener("click",()=>pShow("form"));$("pHome").appendChild(r)}
+function renderResume(){let r=$("pResume");if(!r){r=document.createElement("button");r.type="button";r.id="pResume";r.className="btn btn-outline";r.addEventListener("click",()=>pShow("form"));$("pHome").insertBefore(r,$("pHomeBar"))}
  r.hidden=!pStarted;r.textContent=`Continue the ${pType?typeNx(pType):"open"} incident`}
 function pGoPage(n){pPage=n;[1,2,3].forEach(k=>$("pPg"+k).hidden=k!==n);
- $("pBack").hidden=n===1;$("pNext").hidden=n===3;if(n===3)renderPTab()}
-function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pStarted=false;
+ $("pBack").hidden=n===1;$("pNext").hidden=false;if(n===3)renderPTab()}
+function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pStarted=false;renderPMap(null);
  clearTimeout(gps.timer);gps.applied=null;gps.base=null;gps.state="idle";gpsMark(false);gpsRender();
  $("pType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));fillSub("p",null);syncPCause(true);
- $("pMediaHint").textContent="Optional. Attach what the crew can see.";$("pDmgW").hidden=true;$("pAddBox").hidden=true;syncDir();fillPResp()}
+ $("pMediaHint").textContent="Optional. Attach what the crew can see.";syncDmg();$("pAddBox").hidden=true;syncDir();fillPResp()}
 function fillPResp(){opts($("pVeh"),Object.values(PV));$("pVeh").value=PV[shift.post]||"01";$("pCrewTxt").value=shift.crew.map(pcName).join(", ")}
 $("pCiBtn").addEventListener("click",()=>{const l=$("pCiList"),o=l.hidden;l.hidden=!o;$("pCiBtn").setAttribute("aria-expanded",String(o))});
 $("pCiList").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;
  pReset();setPType(b.dataset.ci);pStarted=true;pPage=1;pShow("form");gpsFind();window.scrollTo(0,0)});
 $("pHomeBtn").addEventListener("click",()=>{pShow("home");if(pStarted)toast("The incident stays on this page. Tap Continue to finish it.")});
+/* v12: the menu page shows the same Home icon as NLEX's sample; on Home it opens the Create Incident list and says where you are */
+$("pHomeBtn2").addEventListener("click",()=>{$("pCiList").hidden=false;$("pCiBtn").setAttribute("aria-expanded","true");window.scrollTo(0,0);$("pCiBtn").focus();toast("You are on Home. Choose the type of incident.")});
 $("pBack").addEventListener("click",()=>pGoPage(Math.max(1,pPage-1)));
 $("pNext").addEventListener("click",()=>{
+ if(pPage===3){/* v12: Next walks the tabs (Vehicle Info, Injured, Fatality, Medical Case); on the last tab it takes the crew to Send to TCR */
+  const order=["veh","Injured","Fatality","Medical case"],k=order.indexOf(pTab);$("pAddBox").hidden=true;
+  if(k<order.length-1){pTab=order[k+1];renderPTab();window.scrollTo(0,0);return}
+  $("pSend").scrollIntoView({block:"center"});$("pSend").focus();toast("Last tab. Tap Send to TCR when the details are complete.");return}
  if(pPage===1){if(!checkKm(true)){$("pKm").focus();return}}
  if(pPage===2){if(!pType){$("pTypeErr").hidden=false;return}const ex=readExtras("p");if(ex.specMissing){$("pSpecErr").hidden=false;$("pSpec").focus();return}}
  pGoPage(pPage+1);window.scrollTo(0,0)});
@@ -1404,10 +1411,11 @@ opts($("pCMain"),["",...MAINCAUSE]);$("pCMain").options[0].textContent="Choose";
 function syncPCause(rebuild){const crash=pType==="Road Crash";$("pCauseW").hidden=!crash;
  if(rebuild){$("pCMain").value="";}
  const L=CAUSES[$("pCMain").value]||[];
- if(rebuild||$("pCSub").dataset.m!==$("pCMain").value){$("pCSub").innerHTML=`<option value="">Choose</option>`+L.map(v=>`<option>${esc(v)}</option>`).join("");$("pCSub").dataset.m=$("pCMain").value}
- $("pCSubW").hidden=!L.length}
+ if(rebuild||$("pCSub").dataset.m!==$("pCMain").value){$("pCSub").innerHTML=`<option value="">${L.length?"Choose":$("pCMain").value?"Not needed":"Choose the main cause first"}</option>`+L.map(v=>`<option>${esc(v)}</option>`).join("");$("pCSub").dataset.m=$("pCMain").value}
+ $("pCSub").disabled=!L.length}/* v12: Sub Cause is always shown, as on NLEX's sample, and is switched on by the main cause */
 $("pCMain").addEventListener("change",()=>syncPCause(false));
-$("pDmg").addEventListener("change",()=>{$("pDmgW").hidden=$("pDmg").value!=="Yes"});
+function syncDmg(){const y=$("pDmg").value==="Yes";$("pDmgWhat").disabled=!y;$("pDmgWhat").placeholder=y?"e.g. Guardrails":"Choose Yes first";if(!y)$("pDmgWhat").value=""}
+$("pDmg").addEventListener("change",syncDmg);/* v12: Property Damaged is always shown and switched on by Damage to Property = Yes */
 /* page 3 tabs: Vehicle Info, Injured, Fatality, Medical Case (fields as on NLEX's sample) */
 const TABLBL={veh:["Vehicle Number","Add Vehicle"],Injured:["Injured","Add Injured"],Fatality:["Fatality","Add Fatality"],"Medical case":["Medical Case","Add Medical Case"]};
 $("pTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;pTab=b.dataset.tab;$("pAddBox").hidden=true;renderPTab()});
@@ -1421,24 +1429,25 @@ function renderPTab(){
   confirmDlg({title:"Remove this entry?",sub:"It is taken off this incident before it is sent. You can add it again.",danger:true,
    body:`<div style="color:var(--ink-2)">${esc(kind==="v"?`${it.make} (${it.plate})`:`${it.name}, ${it.cat.toLowerCase()}`)}</div>`,yes:"Yes, remove",onConfirm:()=>{arr.splice(+ix,1);renderPTab();toast("Entry removed.")}})}))}
 $("pAddBtn").addEventListener("click",()=>{const box=$("pAddBox");if(!box.hidden){box.hidden=true;return}
- const veh=pTab==="veh",dead=pTab==="Fatality",vnums=`<option value="">—</option>`+pVehs.map((v,k)=>`<option>${k+1}</option>`).join("");
+ const veh=pTab==="veh",dead=pTab==="Fatality";
  const yn=id=>`<select id="${id}"><option value="">—</option><option>Yes</option><option>No</option></select>`;
  box.innerHTML=veh?`<div class="grid-f">
    <div><label for="aCls">Vehicle Class</label><select id="aCls"><option>Class 1</option><option>Class 2</option><option>Class 3</option></select></div>
    <div><label for="aVt">Vehicle Type</label><select id="aVt"><option>Sedan/Car</option><option>SUV</option><option>Van</option><option>Pick-up</option><option>Truck</option><option>Bus</option><option>Motorcycle</option></select></div>
    <div><label for="aMake">Vehicle Make <span class="req">*</span></label><input id="aMake" placeholder="e.g. Toyota Vios"></div>
    <div><label for="aYear">Vehicle Model</label><input id="aYear" inputmode="numeric" placeholder="e.g. 2019"></div>
-   <div><label for="aPlate">Plate No. <span class="req">*</span></label><input id="aPlate" placeholder="e.g. NAB 1234"></div>
+   <div><label for="aPlate">Plate No. <span class="req">*</span> <span class="included">Already included</span></label><input id="aPlate" placeholder="e.g. NAB 1234"></div>
    <div><label for="aDen">Denomination</label><select id="aDen">${DENOM.map(d=>`<option>${d}</option>`).join("")}</select></div>
    <div><label for="aDrv">Driver</label><input id="aDrv" placeholder="Full name"></div>
    <div><label for="aPax">Passenger Number</label><input id="aPax" type="number" min="0" inputmode="numeric" value="0"></div>
    <div><label for="aSpd">Vehicle Speed</label><input id="aSpd" inputmode="numeric" placeholder="kph"></div>
    <div><label for="aBelt">Seatbelt/Helmet</label>${yn("aBelt")}</div>
    <div><label for="aOwn">Vehicle Owner</label><input id="aOwn" placeholder="Name or company"></div>
+   <div><label for="aOwn2">Vehicle Owner</label><input id="aOwn2" aria-label="Vehicle Owner (second field in NLEX's sample)" placeholder="Second owner, optional"></div>
    <div><label for="aOad">Owner Address</label><input id="aOad" placeholder="City"></div>
-   <div><label for="aLoad">Vehicle Load</label><select id="aLoad">${LOADS.map(d=>`<option>${d}</option>`).join("")}</select></div></div>`
+   <div><label for="aLoad">Vehicle Load</label><input id="aLoad" list="aLoadList" autocomplete="off" placeholder="e.g. None, Light, Heavy"><datalist id="aLoadList">${LOADS.map(d=>`<option value="${d}">`).join("")}</datalist></div></div>`
   :`<div class="grid-f">
-   <div><label for="aVn">Vehicle Number</label><select id="aVn">${vnums}</select></div>
+   <div><label for="aVn">Vehicle Number</label><input id="aVn" type="number" min="1" max="${Math.max(pVehs.length,1)}" inputmode="numeric" placeholder="${pVehs.length?`1 to ${pVehs.length}`:"Add the vehicle first"}"></div>
    <div><label for="aRole">Person Involved</label><select id="aRole"><option>Driver</option><option>Passenger</option><option>Pedestrian</option></select></div>
    <div><label for="aName">Name <span class="req">*</span></label><input id="aName" placeholder="Full name"></div>
    <div><label for="aAge">Age</label><input id="aAge" inputmode="numeric" placeholder="e.g. 35"></div>
@@ -1457,9 +1466,10 @@ $("pAddBtn").addEventListener("click",()=>{const box=$("pAddBox");if(!box.hidden
  box.hidden=false;(veh?$("aMake"):$("aName")).focus();
  $("aCancel").addEventListener("click",()=>{box.hidden=true});
  $("aSave").addEventListener("click",()=>{const v=id=>($(id)?$(id).value.trim():"");
-  const miss=veh?(!v("aMake")?"Enter the vehicle make.":!v("aPlate")?"Enter the plate number.":""):(!v("aName")?"Enter the name.":dead&&!v("aDecl")?"Enter who declared the death.":"");
+  const vnErr=()=>{const n=v("aVn");if(!n)return"";return(!/^\d+$/.test(n)||+n<1||+n>pVehs.length)?(pVehs.length?`Vehicle number must be from 1 to ${pVehs.length}.`:"Add the vehicle first, or leave the vehicle number empty."):""};
+  const miss=veh?(!v("aMake")?"Enter the vehicle make.":!v("aPlate")?"Enter the plate number.":""):(!v("aName")?"Enter the name.":dead&&!v("aDecl")?"Enter who declared the death.":vnErr());
   if(miss){$("aErr").textContent=miss;$("aErr").hidden=false;return}
-  if(veh)pVehs.push(V(v("aCls"),v("aMake")+(v("aVt")?` (${v("aVt")})`:""),v("aPlate").toUpperCase(),{year:v("aYear"),dsex:"",denom:v("aDen"),pax:v("aPax"),owner:v("aOwn"),oaddr:v("aOad"),load:v("aLoad"),speed:v("aSpd"),belt:v("aBelt"),driver:v("aDrv")}));
+  if(veh)pVehs.push(V(v("aCls"),v("aMake")+(v("aVt")?` (${v("aVt")})`:""),v("aPlate").toUpperCase(),{year:v("aYear"),dsex:"",denom:v("aDen"),pax:v("aPax"),owner:v("aOwn"),owner2:v("aOwn2"),oaddr:v("aOad"),load:v("aLoad")||"None",speed:v("aSpd"),belt:v("aBelt"),driver:v("aDrv")}));
   else pPeople.push(P(pTab,v("aName"),v("aRole"),dead?{age:v("aAge"),sex:v("aSex"),addr:v("aAddr"),belt:v("aBelt"),decl:v("aDecl"),cod:v("aCod"),veh:v("aVn")}
    :{age:v("aAge"),sex:v("aSex"),addr:v("aAddr"),belt:v("aBelt"),contact:v("aTel"),ext:v("aExt"),endorsed:v("aEnd"),cc:v("aCc"),waiver:v("aWv"),rem:v("aRem"),veh:v("aVn")}));
   box.hidden=true;renderPTab();toast("Saved to this incident.")})});
@@ -1640,7 +1650,7 @@ $("eAppr").addEventListener("submit",e=>{e.preventDefault();const pl=$("eApPlate
  const miss=!pl?"Enter the plate number.":!act?"Choose the action taken.":act==="Verbal warning"&&!rem?"State the reason for the verbal warning in Remarks.":"";
  if(miss){$("eApErr").textContent=miss;$("eApErr").hidden=false;(!pl?$("eApPlate"):!act?$("eApAct"):$("eApRem")).focus();return}$("eApErr").hidden=true;
  quickSave(e.target,()=>slog(shift.post).appr.push({t:hhmm($("eApT").value),ref:$("eApRef").value.trim(),plate:pl.toUpperCase(),vt:$("eApVt").value.trim(),sex:$("eApSex").value,loc:$("eApLoc").value.trim(),act,rem}))});
-const tick=()=>{const d=new Date(),m=mil(d);$("clock").textContent=m;$("clock2").textContent=m;$("nxTime").textContent=`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};setInterval(tick,1000);tick();
+const tick=()=>{const d=new Date(),m=mil(d);$("clock").textContent=`${pad(d.getMonth()+1)}/${pad(d.getDate())}/${d.getFullYear()} ${m}`;$("clock2").textContent=m;$("nxTime").textContent=`${ymd(d)} ${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`};setInterval(tick,1000);tick();
 
 /* sign in */
 opts($("lPost"),Object.keys(POSTS));$("lPost").value=shift.post;
@@ -1712,6 +1722,17 @@ function geoAt(key,km){const L=GEO[key];if(!L)return null;if(km<=L[0][0])return 
 const MAPCOL={alarm:"#b91c1c",open:"#b45309",pending:"#1d4ed8",done:"#15803d"};
 /* sample-week heat along the loops (same 178 incidents as the reports) */
 const HEATPTS=[["NLEX Mainline",[9.6,13,17,21.4,25]],["NLEX Mainline",[30,33.2,38,42]],["NLEX Mainline",[48,55,62]],["NLEX Mainline",[70,80]],["SCTEX S",[95,105]],["SCTEX S",[125]],["SCTEX N",[100,112]],["Segment 9",[16.5]]];
+function renderPMap(key,km){
+ const el=$("pMap");if(!el)return;
+ try{GEO.length}catch(e){return}
+ const pts=L=>L.map(p=>px(p[1],p[2]).join(",")).join(" ");
+ let h="";
+ Object.entries(GEO).forEach(([k,L])=>{const main=k==="NLEX Mainline"||k.startsWith("SCTEX");h+=`<polyline points="${pts(L)}" fill="none" stroke="#334155" stroke-width="${main?7:4}" stroke-linecap="round" stroke-linejoin="round"/>`});
+ Object.entries(GEO).forEach(([k,L])=>{h+=`<polyline points="${pts(L)}" fill="none" stroke="#facc15" stroke-width="1.2" stroke-dasharray="4 5"/>`});
+ const g=key?geoAt(key,km):null;
+ if(g){const [x,y]=px(g[0],g[1]);h+=`<g transform="translate(${x} ${y}) scale(3)"><path d="M0 0C-13 -19 -13 -38 0 -38C13 -38 13 -19 0 0Z" fill="#dc2626" stroke="#fff" stroke-width="2.5"/><circle cx="0" cy="-27" r="5" fill="#fff"/></g>`}
+ el.innerHTML=h;
+}
 function renderMap(el,heat){
  el=el||$("map");
  let h="";
@@ -1939,7 +1960,7 @@ function renderIncident(){
  else fin=`<div class="hint">Your access level can view this record only.</div>`;
  const sel=(id,arr,v,blank)=>`<select id="${id}">${blank?`<option value="">${blank}</option>`:""}${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
  const yn=(id,blank="—")=>`<select id="${id}"><option value="">${blank}</option><option>Yes</option><option>No</option></select>`;
- const vehRows=i.vehicles.map(v=>`<tr><td>${v.cls}</td><td>${esc(v.make)}${v.owner?`<div class="sub">Owner: ${esc(v.owner)}${v.oaddr?`, ${esc(v.oaddr)}`:""}</div>`:""}</td><td class="mono">${esc(v.plate)}</td><td>${esc(v.year||"—")}</td><td>${esc(v.dsex||"—")}</td><td>${esc(v.denom)}</td><td class="mono">${esc(v.pax||"—")}</td><td>${esc(v.load)}</td><td class="mono">${v.speed?esc(v.speed)+" kph":"—"}</td><td>${esc(v.belt||"—")}</td></tr>`).join("");
+ const vehRows=i.vehicles.map(v=>`<tr><td>${v.cls}</td><td>${esc(v.make)}${(v.owner||v.owner2)?`<div class="sub">Owner: ${esc([v.owner,v.owner2].filter(Boolean).join(" / "))}${v.oaddr?`, ${esc(v.oaddr)}`:""}</div>`:""}</td><td class="mono">${esc(v.plate)}</td><td>${esc(v.year||"—")}</td><td>${esc(v.dsex||"—")}</td><td>${esc(v.denom)}</td><td class="mono">${esc(v.pax||"—")}</td><td>${esc(v.load)}</td><td class="mono">${v.speed?esc(v.speed)+" kph":"—"}</td><td>${esc(v.belt||"—")}</td></tr>`).join("");
  const pplRows=i.people.map(p=>`<tr><td>${esc(p.name)}<div class="sub">${[p.age&&`${esc(p.age)} yrs`,p.sex&&esc(p.sex),p.addr&&esc(p.addr),p.contact&&esc(p.contact)].filter(Boolean).join(" · ")||""}</div></td><td><span class="badge ${p.cat==="Fatality"?"b-alarm":p.cat==="Medical case"?"b-info":"b-open"}">${p.cat}</span></td><td>${p.role}<div class="sub">Seatbelt: ${esc(p.belt||"—")}</div></td><td>${p.cat==="Fatality"?`Declared by ${esc(p.decl||"—")}<div class="sub">${esc(p.cod||"Cause of death not recorded")}</div>`:`${esc(p.ext||"—")}<div class="sub">${esc(p.cc||"No chief complaint recorded")}</div>`}</td><td>${p.cat==="Fatality"?`<span class="sub">—</span>`:`Endorsed: ${esc(p.endorsed||"—")}<div class="sub">Waiver: ${esc(p.waiver||"—")}${p.rem?` · ${esc(p.rem)}`:""}</div>`}</td></tr>`).join("");
  const noteRows=i.notes.map((n,ix)=>`<li data-ix="${ix}"><span class="mono">${mil(n.t)}</span><span><span class="ntext">${esc(n.text)}</span><div class="who">${esc(n.who)}${n.edited?` · edited ${mil(n.edited)}`:""}</div></span>${edit?`<span class="row-btns"><button class="btn btn-outline btn-sm" data-nedit="${ix}" aria-label="Edit this entry">${ico("edit")}Edit</button><button class="btn btn-danger btn-sm" data-ndel="${ix}" aria-label="Delete this entry">${ico("trash")}Delete</button></span>`:"<span></span>"}</li>`).join("");
  $("incBody").innerHTML=`<div class="pstrip" style="border-radius:6px;margin-bottom:14px;font-size:13.5px;padding:9px 14px"><span>Incident No.: <b class="mono">${i.id}</b></span><span>Incident Type: <b>${esc(typeNx(i.type))}</b></span><span class="mono">${dt16(i.t)}</span></div>${band}
