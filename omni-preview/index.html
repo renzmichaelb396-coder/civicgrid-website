@@ -586,7 +586,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             <button class="fp" type="button" data-act="forgot">Forgot Password</button>
             <div class="signin-or" style="margin:6px 0">or</div>
             <button class="btn btn-outline" type="button" id="adBtn"><svg class="i sm"><use href="#i-lock"/></svg>Log in with NLEX company account</button>
-            <div class="hint" style="text-align:center">Company account uses NLEX's directory (Active Directory). To be confirmed with NLEX IT. <span class="included">Already included</span></div>
+            <div class="hint" style="text-align:center">Company account uses NLEX's directory (Active Directory). To be confirmed with NLEX IT. <span class="included">Planned</span></div>
           </form>
         </div>
         <div class="phone" aria-label="Mobile application log-in">
@@ -611,7 +611,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             <div class="err" id="lCrewErr" hidden>Tick at least one crew member who is on board.</div>
             <button class="btn btn-primary" type="submit" id="lBtn">Log in</button>
             <button class="linkbtn" type="button" data-act="forgot" style="align-self:center">Forgot Password</button>
-            <div class="hint" style="text-align:center">Crew on board: each incident is credited to everyone listed. <span class="included">Already included</span></div>
+            <div class="hint" style="text-align:center">Crew on board: each incident is credited to everyone listed. <span class="included">Planned</span></div>
           </form>
         </div>
       </div>
@@ -620,7 +620,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 
     <!-- PATROL -->
     <section id="v-patrol" class="view">
-      <p class="lede">Laid out like NLEX's sample mobile screens: Create Incident (Road Crash, Breakdown, Security, Others), then the incident pages with Next and Save, and the Vehicle Info, Injured, Fatality and Medical Case tabs. Already included on top of the sample: GPS suggests the km post and the crew confirms it, the loop fills in by itself, and with no signal the report is saved on the phone and sends by itself later.</p>
+      <p class="lede">Laid out like NLEX's sample mobile screens: Create Incident (Road Crash, Breakdown, Security, Others), then the incident pages with Next and Save, and the Vehicle Info, Injured, Fatality and Medical Case tabs. Planned on top of the sample, to be built in increments 1 to 4: GPS suggests the km post and the crew confirms it, the loop fills in by itself, and with no signal the report is saved on the phone and sends by itself later.</p>
       <div class="cols c-ph">
         <div class="phone" aria-label="Mobile application">
           <div class="phone-top"><span class="nx-mark">NL<i>E</i>X</span><span class="pt-c"><svg viewBox="0 0 108 32" aria-hidden="true" style="color:#fff"><use href="#wm-omni"/></svg><span>Traffic Incident Management System</span></span><span class="pt-u"><svg class="i"><use href="#i-user"/></svg><span id="pHead">Post 3</span></span></div>
@@ -820,14 +820,14 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 
     <!-- BOARD -->
     <section id="v-board" class="view" hidden>
-      <p class="lede">The incident list in NLEX's sample layout, with the same columns and the Search Incident panel. Red rows have been open for more than 2 hours; blue rows wait for a TCR Supervisor. Click a row to open the record. The red alarm, the status and next-step columns, the km strip and the map are already included on top of the sample.</p>
+      <p class="lede">The incident list in NLEX's sample layout, with the same columns and the Search Incident panel. Red rows have been open for more than 2 hours; blue rows wait for a TCR Supervisor. Click a row to open the record. The red alarm, the status and next-step columns, the km strip and the map are planned on top of the sample.</p>
       <p class="hint" style="margin:-10px 0 18px;max-width:80ch">From NLEX's event flow: Field Personnel create the incidents they catch directly on patrol. TCR Personnel create the ones spotted on CCTV or reported through the hotline, dispatch resources in the field, and update and complete the event form. TCR Specialists finalize all incident types except road crashes and major incidents; TCR Supervisors finalize all types.</p>
       <div class="alarm" id="alarm" hidden role="alert"></div>
       <div class="card">
         <div class="secbar"><span class="lbl">Incident Info</span><button class="btn btn-nx btn-sm" type="button" id="logBtn">Create Incident</button></div>
         <div class="chips" id="chips" role="group" aria-label="Filter incidents" hidden></div>
         <div class="tbl"><table class="nx">
-          <thead><tr><th>Incident No.</th><th>Patrol Vehicle</th><th>Patrol Crew</th><th>KM Post</th><th>Direction</th><th>Location</th><th>Sub Location</th><th>Incident Type</th><th>Creation Date</th><th>Last Saved</th><th>Status <span class="included">Included</span></th><th>Next step <span class="included">Included</span></th></tr></thead>
+          <thead><tr><th>Incident No.</th><th>Patrol Vehicle</th><th>Patrol Crew</th><th>KM Post</th><th>Direction</th><th>Location</th><th>Sub Location</th><th>Incident Type</th><th>Creation Date</th><th>Last Saved</th><th>Status <span class="included">Planned</span></th><th>Next step <span class="included">Planned</span></th></tr></thead>
           <tbody id="rows"></tbody>
         </table></div>
         <form class="srch" id="sForm" novalidate>
@@ -848,7 +848,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             <div><label for="sSavTo">To</label><input id="sSavTo" type="datetime-local" disabled></div>
           </div>
           <div class="box">
-            <h3>Any detail <span class="included">Included</span></h3>
+            <h3>Any detail <span class="included">Planned</span></h3>
             <div class="search" style="max-width:none"><svg class="i sm"><use href="#i-search"/></svg><input id="q" placeholder="Number, plate, name, km, place" aria-label="Search incidents by any detail on the incident form"></div>
             <div class="hint" style="margin:0">Searches every field on the incident form as you type.</div>
             <div class="err" id="sErr" hidden></div>
@@ -1011,7 +1011,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
       <div class="next"><button data-go="reports">Next: Reports <svg class="i sm"><use href="#i-arrow"/></svg></button></div>
     </section>
 
-    <div class="foot">Preview prepared by CivicGrid Software Development Services for NLEX Corporation, with demo data. Screens follow the sample user interface shown at the 19 November 2026 pre-bid; fields follow NLEX's Terms of Reference and Functional Requirements Document (Annex B), both dated 12 November 2026. Items marked "Already included" are in our system on top of the sample.</div>
+    <div class="foot">Preview prepared by CivicGrid Software Development Services for NLEX Corporation, with demo data. Screens follow the sample user interface shown at the 19 November 2026 pre-bid; fields follow NLEX's Terms of Reference and Functional Requirements Document (Annex B), both dated 12 November 2026. Items marked "Planned" are additions on top of the sample that we will build in increments 1 to 4.</div>
   </main>
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"><svg class="i sm"><use href="#i-check-c"/></svg><span id="toastTxt"></span></div>
@@ -1436,7 +1436,7 @@ $("pAddBtn").addEventListener("click",()=>{const box=$("pAddBox");if(!box.hidden
    <div><label for="aVt">Vehicle Type</label><select id="aVt"><option>Sedan/Car</option><option>SUV</option><option>Van</option><option>Pick-up</option><option>Truck</option><option>Bus</option><option>Motorcycle</option></select></div>
    <div><label for="aMake">Vehicle Make <span class="req">*</span></label><input id="aMake" placeholder="e.g. Toyota Vios"></div>
    <div><label for="aYear">Vehicle Model</label><input id="aYear" inputmode="numeric" placeholder="e.g. 2019"></div>
-   <div><label for="aPlate">Plate No. <span class="req">*</span> <span class="included">Already included</span></label><input id="aPlate" placeholder="e.g. NAB 1234"></div>
+   <div><label for="aPlate">Plate No. <span class="req">*</span> <span class="included">Planned</span></label><input id="aPlate" placeholder="e.g. NAB 1234"></div>
    <div><label for="aDen">Denomination</label><select id="aDen">${DENOM.map(d=>`<option>${d}</option>`).join("")}</select></div>
    <div><label for="aDrv">Driver</label><input id="aDrv" placeholder="Full name"></div>
    <div><label for="aPax">Passenger Number</label><input id="aPax" type="number" min="0" inputmode="numeric" value="0"></div>
@@ -2169,7 +2169,7 @@ const WEEK={days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
 function renderDash(){
  const act=incidents.filter(i=>!isDone(i));
  $("dKpis").innerHTML=`<div class="kpi"><span class="label">Open now</span><b>${act.length}</b><span class="sub">From the live incident list</span></div>
-  <div class="kpi bad"><span class="label">Open over 2 hours</span><b>${act.filter(isAlarm).length}</b><span class="sub">Shown in red <span class="included">Included</span></span></div>
+  <div class="kpi bad"><span class="label">Open over 2 hours</span><b>${act.filter(isAlarm).length}</b><span class="sub">Shown in red <span class="included">Planned</span></span></div>
   <div class="kpi info"><span class="label">Waiting for supervisor</span><b>${incidents.filter(i=>i.status==="pending").length}</b><span class="sub">Road crashes and major incidents</span></div>`;
  /* line chart */
  const W=560,H=230,L=36,B=26,T=14,mx=16,xs=k=>L+k*((W-L-14)/6),ys=v=>T+(H-T-B)*(1-v/mx);
