@@ -1,1072 +1,177 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CivicGrid: Emergency Operations Center Software for Philippine LGUs</title>
-    <meta name="description" content="Emergency operations center software for Philippine LGUs: citizen reports, cluster dispatch and an audit-logged record of every response. Live at Mandaluyong City CDRRMD since July 2026.">
-    <meta name="keywords" content="CivicGrid, EOC, emergency operations center, disaster response, DRRMO, CDRRMD, Mandaluyong, Philippine local government, LGU, barangay">
-    <meta name="author" content="CivicGrid Software Development Services">
-    <meta property="og:title" content="CivicGrid: Emergency Operations Center Software for Philippine LGUs">
-    <meta property="og:description" content="Citizen reports, cluster dispatch and an audit-logged record of every response. Live at Mandaluyong City CDRRMD since July 2026.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://www.civicgrid.dev/">
-    <meta property="og:image" content="https://www.civicgrid.dev/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CivicGrid: Emergency Operations Center Software for Philippine LGUs">
-    <meta name="twitter:description" content="Citizen reports, cluster dispatch and an audit-logged record of every response. Live at Mandaluyong City CDRRMD since July 2026.">
-    <meta name="twitter:image" content="https://www.civicgrid.dev/og-image.png">
-    <meta name="theme-color" content="#0b1424">
-    <link rel="canonical" href="https://www.civicgrid.dev/">
-    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-    <link rel="manifest" href="/site.webmanifest">
-    <script type="application/ld+json">
-    {"@context":"https://schema.org","@type":"Organization","name":"CivicGrid Software Development Services","url":"https://www.civicgrid.dev/","logo":"https://www.civicgrid.dev/logo-512.png","email":"contact@civicgrid.dev","description":"Emergency operations software for Philippine LGUs.","address":{"@type":"PostalAddress","addressLocality":"City of Manila","addressCountry":"PH"},"areaServed":"PH"}
-    </script>
-
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@600&family=IBM+Plex+Mono:wght@400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"><!-- taste-skill-ignore: brand faces (DESIGN.md); Plex Mono is for data only -->
-
-
-    <style>
-/* Hallmark · shape: Split Studio · genre: modern-minimal · theme: brand · redesign: full · job: hire · draw: 184fb6
- * paper: oklch(15% 0.035 255) · accent: oklch(78% 0.16 75) · display: IBM Plex Sans · body: Plus Jakarta Sans · hero: Stage · nav: masthead · footer: colophon block · signature: the record, one sample incident shown as its own audit trail
- * axes: dark/grotesk-sans/warm · posture: Full palette (field: navy and civic blue, signal: gold, seal: flag red, ink) · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · colour pass by Impeccable colorize + bolder · Philippine flag palette: navy and civic blue grounds, gold for action, red only for the emergency moment */
-/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: P, the page argued nothing a buyer could disagree with; the record now says the system keeps names and times, the one thing a template cannot show */
-/* Hallmark · swapped hero Corridor for Stage · the product record is the strongest material and needs the right half */
-/* Hallmark · dismissed 49 · the four step buttons each carry a title and a one-line description by design, so they wrap inside a full-width control */
-/* Hallmark · dropped gridLoop · the moving grid behind the form was decoration and left the empty band under the form Renz flagged */
-/* Hallmark · reworded "Know who responded, and when." to "Emergency operations software for Philippine LGUs." · Renz approved 2026-11-06: the headline says what the product is, the old line moves under it */
-/* Hallmark · reworded "The commander closes it" to "Your approver reviews it" and "The record is locked" · the walkthrough now shows the real six-step lifecycle, review included */
-/* Hallmark · dismissed 23 · the one large gold control is the film's play button, about 400 by 64px over the video, the section's single action */
-/* Hallmark · dismissed F4 · the filled circle on the chosen step is a state marker on the step rail, not a second button style */
-/* Hallmark · answered F5 · the record's circles are timeline nodes joined by a line, and the play disc is the play control itself */
-/* Hallmark · reworded "Free. Nothing to install." to "Free, 20 minutes, at your office or online." and "Coordinates" to "Covers" · review round 2026-11-06: say what the walkthrough is at the button, and plain words for the cluster fact */
-/* Hallmark · copy: verbatim · every line is Renz-approved wording carried over from the live page */
-@import url("./tokens.css");
-@import url("./base.css");
-
-:root {
-    --color-blue-field: oklch(22% 0.07 262);
-    --color-blue-deep: oklch(28% 0.10 262);
-    --color-blue: oklch(62% 0.17 263);
-    --color-blue-lit: oklch(72% 0.13 263);
-    --color-red: oklch(55% 0.21 25);
-    --color-red-ink: oklch(74% 0.16 25);
-    --color-light: oklch(97% 0.006 255);
-    --color-card: oklch(99.5% 0.002 255);
-    --color-light-2: oklch(93% 0.01 255);
-    --color-light-3: oklch(90% 0.012 255);
-    --color-light-ink: oklch(22% 0.035 255);
-    --color-light-ink-2: oklch(38% 0.025 255);
-    --color-light-muted: oklch(42% 0.02 255);
-    --color-light-rule: oklch(86% 0.012 255);
-    --color-light-rule-strong: oklch(76% 0.015 255);
-    --color-light-red: oklch(46% 0.19 25);
-    --color-light-blue: oklch(42% 0.17 263);
-    --color-today-bg: oklch(95.5% 0.018 25);
-    --color-today-edge: oklch(85% 0.06 25);
-    --color-with-bg: oklch(94.5% 0.025 263);
-    --color-with-edge: oklch(82% 0.07 263);
-    --color-film-shadow: oklch(10% 0.02 255 / 0.35);
-    --color-link-line: var(--color-blue);
-    --nav-h: 76px;
-    --radius-btn: 6px;
-}
-
-/* Light text on navy reads firmer at medium weight; the light surfaces reset to regular. */
-body { background: var(--color-paper); font-weight: 500; }
-.data { font-family: var(--font-outlier); font-variant-numeric: tabular-nums; letter-spacing: 0; }
-.lead { color: var(--color-ink-2); }
-.muted { color: var(--color-muted); }
-
-/* Controls: one filled primary per screen; everything else quiet or typographic */
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 48px; padding: 0 var(--space-lg); border: 1px solid var(--color-accent); border-radius: var(--radius-btn); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-md)/1 var(--font-body); white-space: nowrap; text-decoration: none; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.btn:hover { background: var(--color-accent-hover); border-color: var(--color-accent-hover); }
-.btn:active { transform: translateY(1px); }
-.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.55; cursor: not-allowed; transform: none; }
-.btn[aria-busy="true"] { cursor: progress; }
-.btn-lg { min-height: 56px; padding: 0 var(--space-xl); }
-.btn--quiet { background: transparent; color: var(--color-ink); border-color: var(--color-muted); }
-.btn--quiet:hover { background: var(--color-paper-3); border-color: var(--color-muted); }
-.link { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-link-line); text-decoration-thickness: 1px; text-underline-offset: 0.22em; transition: color var(--dur-short) var(--ease-out); }
-.link:hover { color: var(--color-accent); }
-.link:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-@media (prefers-reduced-motion: reduce) { .btn, .link { transition: none; } }
-
-/* Masthead: the wordmark centred like a letterhead, links either side, one rule under */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: var(--color-paper); border-bottom: 1px solid var(--color-rule); }
-.nav-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; height: var(--nav-h); gap: var(--space-xl); }
-.brand { display: inline-flex; align-items: center; gap: var(--space-sm); min-height: 44px; color: var(--color-ink); text-decoration: none; font: 600 var(--text-xl)/1 var(--font-display); letter-spacing: -0.02em; }
-.brand img { width: 34px; height: 34px; flex-shrink: 0; }
-.brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; border-radius: 4px; }
-.nav-side { display: flex; align-items: center; gap: var(--space-lg); min-width: 0; }
-.nav-side--end { justify-content: flex-end; }
-.nav-side a:not(.btn) { color: var(--color-ink-2); text-decoration: none; font: 500 var(--text-sm)/1 var(--font-body); white-space: nowrap; padding-block: var(--space-sm); transition: color var(--dur-short) var(--ease-out); }
-.nav-side a:not(.btn):hover { color: var(--color-ink); }
-.nav-side a:not(.btn):focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-.nav .btn { min-height: 44px; padding: 0 var(--space-md); font-size: var(--text-sm); }
-.nav:not(.past) .btn { background: transparent; color: var(--color-ink); border-color: var(--color-muted); }
-.nav:not(.past) .btn:hover { background: var(--color-paper-3); }
-.nav-compact { display: none; align-items: center; gap: var(--space-sm); justify-self: end; }
-.menu-toggle { min-height: 44px; padding: 0 var(--space-md); background: transparent; color: var(--color-ink); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-btn); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out); }
-.menu-toggle:hover { background: var(--color-paper-3); }
-.menu-toggle:active { transform: translateY(1px); }
-.menu-toggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.menu-toggle:disabled { opacity: 0.55; cursor: not-allowed; }
-.nav-drawer { display: none; }
-
-/* Sections */
-.section { padding-block: var(--section-gap); }
-.section--s { padding-block: var(--section-gap-s); }
-#start { padding-bottom: var(--section-gap-s); }
-.band { background: var(--color-paper-2); color: var(--color-ink); }
-.split { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); align-items: center; }
-.split > .text { grid-column: 1 / span 5; display: grid; gap: var(--space-lg); align-content: center; min-width: 0; }
-.split > .proof { grid-column: 7 / -1; min-width: 0; }
-.split--4-8 > .text { grid-column: 1 / span 4; }
-.split--4-8 > .proof { grid-column: 6 / -1; }
-.split--6-6 > .text { grid-column: 1 / span 6; }
-.split--6-6 > .proof { grid-column: 8 / -1; }
-.split--top { align-items: start; }
-.text > p:not([class]) { color: var(--color-ink-2); }
-
-/* Hero: Stage, the head on five columns, the record on seven */
-.hero { min-height: calc(100svh - var(--nav-h)); display: grid; align-items: center; padding-block: var(--space-2xl); }
-/* The head starts at the top so the headline and the Book button share the first screen on an office laptop;
-   on a taller screen it eases down to sit mid-screen beside the record. */
-.hero .split { align-items: start; }
-.hero .split > .text { padding-top: clamp(0px, calc((100svh - 48rem) / 2), 7.5rem); }
-.hero h1 { max-width: 12ch; }
-.hero-sub { font-size: var(--text-lead); line-height: 1.45; color: var(--color-ink-2); max-width: 36ch; }
-.hero-go { display: grid; gap: var(--space-md); justify-items: start; margin-top: var(--space-md); }
-.hero-note { font-size: var(--text-sm); color: var(--color-ink-2); max-width: 40ch; }
-
-/* The record: one sample incident's audit trail, the page's signature */
-.record { margin: 0; border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); background: var(--color-paper-2); overflow: hidden; }
-.record-head { display: flex; justify-content: space-between; align-items: flex-start; gap: var(--space-md); padding: var(--space-lg) var(--space-xl); border-bottom: 1px solid var(--color-rule); }
-.record-title { display: grid; gap: var(--space-2xs); font: 600 var(--text-title)/1.2 var(--font-display); letter-spacing: -0.01em; }
-.record-title small { font: 500 var(--text-sm)/1.45 var(--font-body); letter-spacing: 0; color: var(--color-muted); }
-.record-state { display: inline-flex; align-items: center; gap: var(--space-xs); font: 600 var(--text-sm)/1 var(--font-body); color: var(--color-accent); white-space: nowrap; }
-.record-state svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; flex-shrink: 0; }
-.record-list { list-style: none; margin: 0; padding: var(--space-xs) var(--space-xl) var(--space-lg); }
-.record-list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-lg); padding-block: var(--space-sm); border-bottom: 1px solid var(--color-rule); position: relative; }
-.record-list li:last-child { border-bottom: 0; }
-.record-list time { font-family: var(--font-outlier); font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-3xs); font-variant-numeric: tabular-nums; }
-.record-step { display: grid; gap: var(--space-2xs); }
-.record-step strong { font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); }
-.record-step span { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.5; }
-.record-step em { font-style: normal; font-size: var(--text-sm); color: var(--color-muted); }
-.record-list li.is-final strong { color: var(--color-accent); }
-.record figcaption { padding: var(--space-md) var(--space-xl); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); background: var(--color-paper); }
-.js .record-list li { opacity: 0; transform: translateY(8px); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); transition-delay: calc(var(--i, 0) * 80ms + 80ms); }
-.js .record.is-in .record-list li { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .js .record-list li { opacity: 1; transform: none; transition: none; } }
-
-/* The Mandaluyong case: the facts beside the film */
-.facts { margin: var(--space-xl) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap-columns); }
-.facts > div { display: grid; align-content: start; gap: var(--space-xs); padding-top: var(--space-md); border-top: 1px solid var(--color-rule-strong); }
-.facts dt { font-size: var(--text-sm); color: var(--color-muted); padding-top: var(--space-3xs); }
-.facts dd { margin: 0; display: grid; gap: var(--space-3xs); }
-.facts dd b { font: 600 var(--text-lg)/1.2 var(--font-display); color: var(--color-ink); }
-.facts dd span { font-size: var(--text-sm); color: var(--color-ink-2); }
-/* The film keeps its whole picture; its two controls sit in a bar under it, never over the footage. */
-.film-frame { margin: 0; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
-.film-frame video { width: 100%; height: auto; aspect-ratio: 2400 / 1100; object-fit: cover; }
-.film-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm) var(--space-md); padding: var(--space-md) var(--space-lg); border-top: 1px solid var(--color-blue-deep); }
-.ctl { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-md); border: 1px solid var(--color-rule-strong); border-radius: var(--radius-btn); background: color-mix(in oklab, var(--color-paper) 88%, transparent); color: var(--color-ink); font: 600 var(--text-sm)/1 var(--font-body); cursor: pointer; white-space: nowrap; transition: background-color var(--dur-short) var(--ease-out); }
-.ctl svg { width: 16px; height: 16px; fill: currentColor; stroke: currentColor; stroke-width: 1.5; flex-shrink: 0; }
-.ctl:hover { background: var(--color-paper-3); }
-.ctl:active { transform: translateY(1px); }
-.ctl:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.ctl:disabled { opacity: 0.55; cursor: not-allowed; }
-.film-note { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
-.room { margin-top: var(--space-lg); aspect-ratio: 16 / 10; border-radius: var(--radius-card); }
-
-/* Where reports get lost: a two-column table */
-.pain { width: 100%; border-collapse: collapse; }
-.pain th { text-align: left; font: 400 var(--text-sm)/1.3 var(--font-body); color: var(--color-muted); padding: 0 0 var(--space-md); white-space: nowrap; }
-.pain td { vertical-align: top; padding: var(--space-lg) var(--space-lg) var(--space-lg) 0; border-top: 1px solid var(--color-rule); color: var(--color-ink-2); line-height: 1.5; width: 50%; }
-.pain td + td { color: var(--color-ink); padding-left: var(--space-lg); border-left: 1px solid var(--color-rule); padding-right: 0; }
-.pain-ask { font: 600 var(--text-title)/1.3 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); max-width: 24ch; }
-
-/* How your team uses it: steps beside their clip */
-.step-list { display: grid; gap: var(--space-xs); }
-.step-btn { position: relative; display: grid; gap: var(--space-2xs); width: 100%; text-align: left; padding: var(--space-md) var(--space-lg); background: transparent; color: var(--color-ink-2); border: 1px solid var(--color-rule); border-radius: var(--radius-btn); cursor: pointer; overflow: hidden; transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
-.step-btn:hover { background: var(--color-paper-2); }
-.step-btn:active { transform: translateY(1px); }
-.step-btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.step-btn:disabled { opacity: 0.55; cursor: not-allowed; }
-.step-btn[aria-pressed="true"] { background: var(--color-paper-2); border-color: var(--color-rule-strong); color: var(--color-ink); }
-.seg-t { font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); }
-.step-btn[aria-pressed="true"] .seg-t { color: var(--color-ink); }
-.seg-n { font-size: var(--text-sm); line-height: 1.5; }
-.step-bar { position: absolute; left: 0; bottom: 0; height: 2px; width: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
-.step-btn[aria-pressed="false"] .step-bar { opacity: 0; }
-.step-pause { justify-self: start; margin-top: var(--space-xs); }
-.step-film { margin: 0 auto; width: min(100%, 360px); aspect-ratio: 9 / 16; border-radius: var(--radius-card); overflow: hidden; border: 1px solid var(--color-rule); background: var(--color-paper-2); }
-.step-film video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.18); transform-origin: 50% 30%; }
-.step-cap { margin-top: var(--space-sm); text-align: center; font-size: var(--text-sm); color: var(--color-muted); }
-
-/* Custom systems */
-.custom-list { list-style: none; margin: 0; padding: 0; display: grid; }
-.custom-list li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: var(--space-lg); padding-block: var(--space-lg); border-top: 1px solid var(--color-rule); }
-.custom-list li:last-child { border-bottom: 1px solid var(--color-rule); }
-.custom-list h3 { font-size: var(--text-lg); }
-.custom-list p { color: var(--color-ink-2); }
-
-/* The founder */
-.said { margin: 0; font: 600 var(--text-title)/1.35 var(--font-display); letter-spacing: -0.01em; color: var(--color-ink); text-indent: -0.4em; max-width: 34ch; }
-.about-say { color: var(--color-ink-2); max-width: 52ch; }
-.about-media { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--gap-columns); align-items: start; }
-.portrait, .film { margin: 0; }
-.portrait img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: var(--radius-card); outline: 1px solid var(--color-rule); outline-offset: -1px; }
-.portrait figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-ink-2); display: grid; gap: var(--space-3xs); }
-.portrait figcaption strong { font: 600 var(--text-md)/1.3 var(--font-display); color: var(--color-ink); }
-.film video { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius-card); background: var(--color-paper-2); }
-.film figcaption { margin-top: var(--space-sm); font-size: var(--text-sm); color: var(--color-muted); }
-
-/* Questions */
-.faq { display: grid; }
-.faq details { border-top: 1px solid var(--color-rule); }
-.faq details:last-child { border-bottom: 1px solid var(--color-rule); }
-.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); min-height: 64px; padding-block: var(--space-md); cursor: pointer; list-style: none; font: 600 var(--text-lg)/1.3 var(--font-display); color: var(--color-ink); }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary:hover { color: var(--color-ink-2); }
-.faq summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-.faq summary svg { width: 20px; height: 20px; flex-shrink: 0; stroke: currentColor; stroke-width: 2; fill: none; transition: transform var(--dur-short) var(--ease-in-out); }
-.faq details[open] summary svg { transform: rotate(45deg); }
-.faq-a { padding-bottom: var(--space-lg); display: grid; gap: var(--space-sm); color: var(--color-ink-2); max-width: 65ch; }
-.faq-a ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2xs); }
-@media (prefers-reduced-motion: reduce) { .faq summary svg { transition: none; } }
-
-/* The close: the offer beside the form */
-.offer { list-style: none; margin: 0; padding: 0; counter-reset: offer; display: grid; }
-.offer li { counter-increment: offer; display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-md); border-top: 1px solid var(--color-rule); }
-.offer li:last-child { border-bottom: 1px solid var(--color-rule); }
-.offer li::before { content: counter(offer); font: 400 var(--text-lg)/1.3 var(--font-outlier); color: var(--color-muted); }
-.offer h3 { font-size: var(--text-lg); line-height: 1.3; }
-.offer p { color: var(--color-ink-2); margin-top: var(--space-2xs); }
-.price-line { font-size: var(--text-md); color: var(--color-ink); }
-.direct { display: grid; gap: var(--space-sm); padding-top: var(--space-md); }
-.direct > div { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: var(--space-md); align-items: center; }
-.direct .k { color: var(--color-muted); }
-.fil { color: var(--color-ink-2); }
-
-/* The booking form is a white card on the navy section: the brightest thing at the end of the page. */
-.form-card { border: 1px solid var(--color-rule-strong); border-radius: var(--radius-card); padding: var(--space-xl); display: grid; gap: var(--space-lg); }
-.form-card h2 { font-size: var(--text-2xl); max-width: 22ch; }
-.form-card #contactLede { color: var(--color-ink-2); margin-top: var(--space-xs); }
-#contactForm { display: grid; gap: var(--space-md); }
-.who { border: 0; margin: 0; padding: 0; display: grid; gap: var(--space-xs); }
-.who legend, .field label { font-size: var(--text-sm); font-weight: 600; color: var(--color-ink); }
-.who legend { padding: 0; margin-bottom: var(--space-xs); }
-.who-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-xs); }
-.who-opts input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.who-opts label { display: flex; align-items: center; justify-content: center; min-height: 52px; padding: var(--space-xs) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-card); color: var(--color-ink-2); font-size: var(--text-sm); line-height: 1.3; text-align: center; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
-.who-opts label:hover { background: var(--color-paper-2); }
-.who-opts input:checked + label { border-color: var(--color-light-blue); box-shadow: inset 0 0 0 1px var(--color-light-blue); background: var(--color-with-bg); color: var(--color-ink); font-weight: 600; }
-.who-opts input:focus-visible + label { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.field { display: grid; gap: var(--space-xs); }
-.field input, .field textarea { width: 100%; min-height: 52px; padding: var(--space-sm) var(--space-md); border: 1px solid var(--color-muted); border-radius: var(--radius-input); background: var(--color-card); color: var(--color-ink); font-size: var(--text-md); transition: border-color var(--dur-short) var(--ease-out); }
-.field textarea { min-height: 120px; resize: vertical; }
-.field input::placeholder, .field textarea::placeholder { color: var(--color-muted); opacity: 1; }
-.field input:hover, .field textarea:hover { border-color: var(--color-ink); }
-.field input:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 0; }
-.field input:disabled, .field textarea:disabled { opacity: 0.55; cursor: not-allowed; }
-.form-submit { width: 100%; }
-.form-msg { display: none; padding: var(--space-md); border-radius: var(--radius-input); font-size: var(--text-sm); }
-.form-msg.show { display: block; }
-.form-ok { background: var(--color-paper-3); color: var(--color-ink); border: 1px solid var(--color-success); }
-.form-bad { background: var(--color-paper-3); color: var(--color-ink); border: 1px solid var(--color-error); }
-.form-bad a { color: var(--color-ink); }
-.form-note { font-size: var(--text-sm); color: var(--color-muted); }
-
-/* Privacy, directly under the form */
-.privacy-box { margin-top: var(--space-xl); border-top: 1px solid var(--color-rule); }
-.privacy-box summary { display: inline-flex; align-items: center; min-height: 44px; margin-top: var(--space-md); cursor: pointer; color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-link-line); text-underline-offset: 0.22em; font-size: var(--text-sm); list-style: none; }
-.privacy-box summary::-webkit-details-marker { display: none; }
-.privacy-box summary:hover { color: var(--color-accent); }
-.privacy-box summary:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
-.privacy-body { display: grid; gap: var(--space-lg); padding-block: var(--space-lg); }
-.privacy-body .lede { color: var(--color-ink-2); max-width: 65ch; }
-.privacy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-columns); }
-.privacy-grid h3 { font-size: var(--text-md); margin-bottom: var(--space-xs); }
-.privacy-grid p, .privacy-grid li { font-size: var(--text-sm); color: var(--color-ink-2); line-height: 1.55; }
-.privacy-grid ul { margin: 0; padding-left: 1.1em; display: grid; gap: var(--space-xs); }
-
-/* Footer: a colophon block */
-footer { border-top: 1px solid var(--color-rule); padding-block: var(--space-3xl) var(--space-xl); }
-.colophon { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-2xl) var(--gap-columns); }
-.colophon-text { grid-column: 1 / span 6; display: grid; gap: var(--space-lg); align-content: start; }
-.colophon-text p { color: var(--color-ink-2); max-width: 56ch; }
-.foot { grid-column: 8 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-columns); }
-.foot .k { font-size: var(--text-sm); color: var(--color-muted); margin-bottom: var(--space-sm); }
-.foot div { display: grid; align-content: start; gap: var(--space-xs); }
-.foot a { color: var(--color-ink-2); text-decoration: none; font-size: var(--text-sm); padding-block: var(--space-2xs); transition: color var(--dur-short) var(--ease-out); }
-.foot a:hover { color: var(--color-ink); }
-.foot a:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; border-radius: 2px; }
-.foot-last { grid-column: 1 / -1; display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); padding-top: var(--space-lg); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); color: var(--color-muted); }
-
-/* Under 77.5rem the six links no longer fit beside the centred wordmark: Book and a Menu button instead */
-@media (max-width: 77.5rem) {
-    .nav-in { grid-template-columns: minmax(0, 1fr) auto; }
-    .nav-side { display: none; }
-    .nav-compact { display: flex; }
-    .nav-drawer.open { display: grid; gap: var(--space-2xs); padding: var(--space-sm) var(--gutter) var(--space-lg); border-top: 1px solid var(--color-rule); }
-    .nav-drawer a:not(.btn) { color: var(--color-ink); text-decoration: none; padding-block: var(--space-sm); font-size: var(--text-md); }
-    .nav-drawer .btn { margin-top: var(--space-sm); justify-self: start; }
-}
-
-/* Under 60rem: one column, the head first */
-@media (max-width: 60rem) {
-    :root { --nav-h: 64px; }
-    .split > .text, .split > .proof, .split--4-8 > .text, .split--4-8 > .proof, .split--6-6 > .text, .split--6-6 > .proof { grid-column: 1 / -1; }
-    .split { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl) 0; }
-    .hero { min-height: 0; padding-block: var(--space-2xl); }
-    .record-head, .record-list, .record figcaption { padding-inline: var(--space-lg); }
-    .about-media { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-    .privacy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .colophon-text, .foot { grid-column: 1 / -1; }
-}
-@media (max-width: 40rem) {
-    .brand { font-size: var(--text-lg); }
-    .nav-compact .btn { padding: 0 var(--space-sm); }
-    .record-list li { grid-template-columns: 3.5rem minmax(0, 1fr); gap: var(--space-md); }
-    .record-head { flex-direction: column; gap: var(--space-sm); }
-    .pain thead { display: none; }
-    .pain, .pain tbody, .pain tr, .pain td { display: block; width: 100%; }
-    .pain tr { border-top: 1px solid var(--color-rule); padding-block: var(--space-md); }
-    .pain td { border: 0; padding: var(--space-2xs) 0; }
-    .pain td + td { border: 0; padding: var(--space-xs) 0 0; }
-    .pain td:first-child::before { content: "Today: "; color: var(--color-muted); }
-    .pain td + td::before { content: "With CivicGrid: "; color: var(--color-muted); }
-    .custom-list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-xs); }
-    .about-media { grid-template-columns: minmax(0, 1fr); }
-    .who-opts { grid-template-columns: minmax(0, 1fr); }
-    .form-card { padding: var(--space-lg); }
-    .privacy-grid, .foot { grid-template-columns: minmax(0, 1fr); }
-    .foot-last { flex-direction: column; align-items: flex-start; }
-}
-
-/* Case: the facts sit above the film on the proof side */
-.case .proof { display: grid; gap: var(--space-lg); }
-.case .facts { margin: 0; order: 0; }
-.case .film-frame { order: 1; }
-.case .film-note { order: 2; margin-top: calc(var(--space-sm) - var(--space-lg)); }
-.case .room { order: 3; margin: 0; }
-@media (max-width: 60rem) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-/* Questions: the head and the registration stay in view while the answers scroll */
-.faq-side { position: sticky; top: calc(var(--nav-h) + var(--space-xl)); display: grid; gap: var(--space-xl); }
-.reg { margin: 0; display: grid; }
-.reg > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-top: 1px solid var(--color-rule); font-size: var(--text-sm); }
-.reg > div:last-of-type { border-bottom: 1px solid var(--color-rule); }
-.reg dt { color: var(--color-muted); }
-.reg dd { margin: 0; color: var(--color-ink); }
-.reg-note { margin-top: var(--space-md); font-size: var(--text-sm); color: var(--color-ink-2); }
-@media (max-width: 60rem) { .faq-side { position: static; } }
-
-/* Phones: the film is the upright cut, and its two controls stack full width under it */
-@media (max-width: 47.5rem) { .film-frame video { aspect-ratio: 1080 / 1350; } .film-bar { flex-direction: column; align-items: stretch; padding: var(--space-sm); } .film-bar .ctl { justify-content: center; } }
-
-/* Problem: a full-width table under a split head, a break from the split rhythm */
-.wide { display: grid; gap: var(--space-2xl); }
-.wide-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: end; }
-.wide-head h2 { grid-column: 1 / span 6; }
-.wide-head .pain-ask, .wide-head > p:last-child { grid-column: 8 / -1; }
-@media (max-width: 60rem) { .wide-head { grid-template-columns: minmax(0, 1fr); } .wide-head h2, .wide-head .pain-ask, .wide-head > p:last-child { grid-column: 1 / -1; } }
-
-/* ===== Colour pass ===== */
-
-/* A thin flag line at the very top: civic blue and red, split, no blend */
-.nav { border-bottom-color: var(--color-blue-deep); }
-.nav::before { content: ""; display: block; height: 3px; background: linear-gradient(90deg, var(--color-blue) 0 50%, var(--color-red) 50% 100%); }
-
-/* Hero: the signal field behind the record, dark where the headline sits */
-.hero { position: relative; isolation: isolate; overflow: hidden; }
-.hero-field { position: absolute; inset: 0; z-index: -1; background: var(--color-paper) url("img/hero-field.webp") 70% 50% / cover no-repeat; }
-.hero-field video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 58% 50%; opacity: 0.75; }
-.hero-field::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--color-paper) 0% 30%, color-mix(in oklab, var(--color-paper) 55%, transparent) 62%, color-mix(in oklab, var(--color-paper) 20%, transparent) 100%); }
-/* The background's pause control sits under the head, clear of the record */
-.field-ctl { position: absolute; left: max(var(--gutter), calc((100% - var(--container)) / 2 + var(--gutter))); bottom: var(--space-md); z-index: var(--z-raised); }
-html:not(.js) .field-ctl { display: none; }
-
-/* The record: a lit civic-blue edge; the report arrives in red, the close in gold */
-.record { border-color: var(--color-blue-deep); border-top: 2px solid var(--color-blue); background: color-mix(in oklab, var(--color-paper-2) 80%, transparent); }
-.record figcaption, .record-head { background: transparent; }
-.record-list li:first-child time, .record-list li:first-child strong { color: var(--color-red-ink); }
-
-/* The Mandaluyong case owns the civic blue field; its key figures in gold */
-#proof { background: var(--color-blue-field); }
-.case .facts > div { border-top-color: var(--color-blue); }
-.case .facts dd b { color: var(--color-accent); }
-.case .film-frame { border-color: var(--color-blue-deep); }
-
-/* Light surfaces (two sections and the booking card): the same tokens, remapped to paper */
-.light, .form-card { background: var(--color-light); color: var(--color-light-ink); font-weight: 400;
-    --color-ink: var(--color-light-ink); --color-ink-2: var(--color-light-ink-2); --color-muted: var(--color-light-muted);
-    --color-rule: var(--color-light-rule); --color-rule-strong: var(--color-light-rule-strong);
-    --color-paper: var(--color-light); --color-paper-2: var(--color-light-2); --color-paper-3: var(--color-light-3);
-    --color-red-ink: var(--color-light-red); --color-link-line: var(--color-light-blue); --color-focus: var(--color-light-blue); }
-.light .link:hover { color: var(--color-link-line); }
-
-/* Where reports get lost: red marks today's problem, blue marks the fix */
-#problem h2::before { content: ""; display: block; width: 56px; height: 4px; margin-bottom: var(--space-lg); background: var(--color-red); border-radius: 2px; }
-.pain th { padding-bottom: var(--space-sm); border-bottom: 2px solid var(--color-red); color: var(--color-red-ink); font-weight: 600; }
-.pain th + th { border-bottom-color: var(--color-link-line); color: var(--color-link-line); padding-left: var(--space-lg); }
-.pain td { border-top: 0; border-bottom: 1px solid var(--color-rule); }
-.pain td + td { border-left-color: var(--color-rule-strong); }
-
-/* How it works: progress in civic blue */
-.step-bar { background: var(--color-blue); }
-.step-btn[aria-pressed="true"] { border-color: var(--color-blue); }
-
-/* The close: the offer counted in blue, the form edged in gold */
-.offer li::before { color: var(--color-blue-lit); }
-.form-card { border-top: 2px solid var(--color-accent); }
-
-/* Footer: a civic-blue seam */
-footer { border-top-color: var(--color-blue-deep); }
-
-/* Bolder: the seams between dark and light read as decisions */
-.light h2 { font-size: var(--text-section); }
-@media (max-width: 40rem) { .pain th + th { padding-left: 0; } .pain td:first-child::before { color: var(--color-red-ink); font-weight: 600; } .pain td + td::before { color: var(--color-link-line); font-weight: 600; } }
-
-/* ===== v3: show the reason to book ===== */
-.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
-
-/* Hero: the headline says what it is */
-.hero h1 { font-size: clamp(2.5rem, 3.4vw + 1rem, 4.5rem); max-width: 14ch; }
-.hero-sub { max-width: 40ch; }
-
-/* The record: six steps on a timeline, played once */
-.record-state .ico { width: 16px; height: 16px; }
-.record-state.is-open { color: var(--color-blue-lit); }
-.record-state.is-open .ico { display: none; }
-.record-list { padding-top: var(--space-sm); }
-.record-list li { grid-template-columns: 32px 3.75rem minmax(0, 1fr); gap: var(--space-md); padding-block: var(--space-sm); border-bottom: 0; align-items: start; }
-.js .record-list li, .js .record.is-in .record-list li { opacity: 1; transform: none; transition: opacity var(--dur-long) var(--ease-out); transition-delay: 0s; }
-.js .record.is-playing .record-list li:not(.is-done) { opacity: 0.5; }
-.record-list li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: calc(var(--space-sm) + 32px); bottom: calc(-1 * var(--space-sm)); width: 1px; background: var(--color-rule-strong); }
-.record-list time { padding-top: var(--space-2xs); }
-.rec-ico { position: relative; z-index: 1; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--color-blue-deep); background: var(--color-paper); color: var(--color-blue); }
-.rec-ico .ico { width: 16px; height: 16px; }
-.record-list li.is-alert .rec-ico { border-color: var(--color-red); color: var(--color-red-ink); }
-.record-list li.is-final .rec-ico { border-color: var(--color-accent); color: var(--color-accent); }
-.record-list li.is-current .rec-ico { background: var(--color-blue-deep); border-color: var(--color-blue); color: var(--color-ink); }
-.record-foot { display: flex; justify-content: flex-end; padding: 0 var(--space-xl) var(--space-md); }
-.record-foot:has(.record-replay[hidden]) { display: none; }
-
-/* The Mandaluyong case, full width: facts, then the film large */
-.case-wide { display: grid; gap: var(--space-xl); }
-.case-head { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); align-items: end; }
-.case-head h2 { grid-column: 1 / span 7; }
-.case-head p { grid-column: 9 / -1; color: var(--color-ink-2); }
-.case-wide .facts { margin: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.case-wide .facts > div { border-top-color: var(--color-blue); }
-.case-wide .facts dd b { color: var(--color-accent); }
-.film-wide { border-color: var(--color-blue-deep); }
-.film-play { display: inline-flex; align-items: center; gap: var(--space-md); min-height: 64px; padding: var(--space-xs) var(--space-xl) var(--space-xs) var(--space-xs); border: 0; border-radius: var(--radius-pill); background: var(--color-accent); color: var(--color-accent-ink); font: 600 var(--text-lg)/1.2 var(--font-body); text-align: left; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
-.film-play:hover { background: var(--color-accent-hover); }
-.film-play:active { transform: translateY(1px); }
-.film-play:focus-visible { outline: 3px solid var(--color-ink); outline-offset: 3px; }
-.film-play:disabled { opacity: 0.55; cursor: not-allowed; }
-.film-play-ico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--color-accent-ink); color: var(--color-accent); flex-shrink: 0; }
-.film-play-ico svg { width: 22px; height: 22px; fill: currentColor; margin-left: var(--space-3xs); }
-.film-play.is-sound { min-height: 44px; padding: var(--space-2xs) var(--space-md) var(--space-2xs) var(--space-2xs); font-size: var(--text-sm); }
-.film-play.is-sound .film-play-ico { width: 32px; height: 32px; }
-.film-play.is-sound .film-play-ico svg { width: 16px; height: 16px; }
-.case-wide .film-note { margin-top: calc(-1 * var(--space-lg)); }
-
-/* Where reports get lost: each problem beside its fix */
-.compare { display: grid; gap: var(--space-sm); }
-.compare-head { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: var(--space-md); font: 600 var(--text-md)/1.3 var(--font-body); padding-bottom: var(--space-xs); }
-.ch-today { color: var(--color-red-ink); }
-.ch-with { color: var(--color-link-line); }
-.compare-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-sm); }
-.compare-list li { display: grid; grid-template-columns: minmax(0, 1fr) 48px minmax(0, 1fr); gap: var(--space-md); align-items: stretch; }
-.cmp { margin: 0; max-width: none; display: flex; gap: var(--space-md); align-items: flex-start; padding: var(--space-lg); border-radius: var(--radius-card); font-size: var(--text-md); line-height: 1.5; }
-.cmp-today { background: var(--color-light-2); color: var(--color-light-ink-2); }
-.cmp-with { background: var(--color-with-bg); color: var(--color-light-ink); }
-.cmp-ico { display: grid; place-items: center; flex-shrink: 0; padding-top: var(--space-3xs); }
-.cmp-ico .ico { width: 24px; height: 24px; }
-.cmp-today .cmp-ico { color: var(--color-light-muted); }
-.cmp-with .cmp-ico { color: var(--color-light-blue); }
-.cmp-arrow { display: grid; place-items: center; color: var(--color-muted); }
-.cmp-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-
-/* How it works: a compact six-step rail; the chosen step opens with what your office gets */
-.step-btn { grid-template-columns: 36px minmax(0, 1fr); column-gap: var(--space-md); row-gap: var(--space-2xs); align-items: center; }
-.step-btn > .seg-t, .step-btn > .seg-n, .step-btn > .seg-gain { grid-column: 2; }
-.step-n { grid-row: 1 / span 3; align-self: start; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--color-rule-strong); color: var(--color-ink-2); }
-.step-n .ico { width: 18px; height: 18px; }
-.step-btn[aria-pressed="true"] .step-n { border-color: var(--color-blue); background: var(--color-blue-deep); color: var(--color-ink); }
-.step-btn[aria-pressed="false"] .seg-n, .step-btn[aria-pressed="false"] .seg-gain { display: none; }
-.seg-gain { display: flex; gap: var(--space-xs); align-items: flex-start; margin-top: var(--space-2xs); color: var(--color-ink); font-size: var(--text-sm); font-weight: 600; line-height: 1.45; }
-.seg-gain .ico { width: 16px; height: 16px; margin-top: var(--space-3xs); color: var(--color-accent); }
-.step-film { width: min(100%, 520px); aspect-ratio: 4 / 5; }
-.step-film video { transform: none; object-position: 50% 0; }
-
-@media (max-width: 60rem) {
-    .case-head { grid-template-columns: minmax(0, 1fr); }
-    .case-head h2, .case-head p { grid-column: 1 / -1; }
-    .case-wide .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 47.5rem) {
-    .film-play { font-size: var(--text-md); padding-right: var(--space-lg); }
-}
-@media (max-width: 40rem) {
-    .compare-head { display: none; }
-    .compare-list { gap: var(--space-lg); }
-    .compare-list li { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
-    .cmp-arrow { height: 24px; transform: rotate(90deg); }
-    .cmp { padding: var(--space-md); }
-    .cmp-k { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; display: block; margin-bottom: var(--space-2xs); }
-    .cmp-today .cmp-k { color: var(--color-light-ink-2); }
-    .cmp-with .cmp-k { color: var(--color-link-line); }
-    .film-play { gap: var(--space-sm); min-height: 56px; }
-    .film-play-ico { width: 40px; height: 40px; }
-}
-
-/* Stand-alone text links and footer links: a comfortable click height, and a full 44px on touch screens and narrow windows */
-:is(.hero-alt, .wide-head .link, .reg-note .link, .direct .link, .faq-a p > .link:only-child, .foot a) { display: inline-flex; align-items: center; min-height: 32px; }
-@media (pointer: coarse), (max-width: 60rem) {
-    :is(.hero-alt, .wide-head .link, .reg-note .link, .direct .link, .faq-a p > .link:only-child, .foot a) { min-height: 44px; }
-}
-@media (max-width: 60rem) { #how .split > .text { display: contents; } #how .split > .text > h2 { order: -2; } #how .split > .proof { order: -1; } #how .step-film { width: min(100%, 360px); } }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CivicGrid: Emergency Operations Center Software for Philippine LGUs</title>
+<meta name="description" content="Know who responded to each emergency, and when. Used every day by Mandaluyong City since July 2026. Book a free 20-minute demo.">
+<meta name="author" content="CivicGrid Software Development Services">
+<meta property="og:title" content="CivicGrid: Emergency Operations Center Software for Philippine LGUs">
+<meta property="og:description" content="Know who responded to each emergency, and when. Used every day by Mandaluyong City since July 2026. Book a free 20-minute demo.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.civicgrid.dev/">
+<meta property="og:image" content="https://www.civicgrid.dev/og-board.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://www.civicgrid.dev/og-board.png">
+<meta name="theme-color" content="#050B1E">
+<link rel="canonical" href="https://www.civicgrid.dev/">
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="preload" href="/fonts/host-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"CivicGrid Software Development Services","url":"https://www.civicgrid.dev/","logo":"https://www.civicgrid.dev/logo-512.png","email":"contact@civicgrid.dev","description":"Emergency operations software for Philippine LGUs.","address":{"@type":"PostalAddress","addressLocality":"City of Manila","addressCountry":"PH"},"areaServed":"PH"}</script>
+<script>document.documentElement.classList.add('js')</script>
 </head>
-<body>
-    <script>document.documentElement.classList.add('js');</script>
+<body id="top">
+<header class="nav"><div class="wrap"><div class="in">
+<a class="logo" href="/#top"><img src="/logo.svg" alt="">CivicGrid</a>
+<a class="l" href="/#demo">Try it now</a><a class="l" href="/#price">Price</a><a class="l" href="/#start">How we start</a><a class="l" href="/#questions">Questions</a>
+<a class="btn white navbook" href="#book">Book a free demo</a><button class="btn menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
+</div><nav class="sheet" id="sheet" aria-label="Menu"><a href="/#demo">Try it now</a><a href="/#price">Price</a><a href="/#start">How we start</a><a href="/#questions">Questions</a></nav></div></header>
+<main>
+<section class="deep hero"><div class="wrap">
+<div class="top">
+<h1>Know who responded to each emergency, and when.</h1>
+<div><p class="lines">Reports from hotline, radio and group chat can get lost. CivicGrid keeps every step on one board. <strong>Mandaluyong City uses it every day.</strong></p>
+<div class="act"><a class="btn gold" href="#book">Book a free demo</a><a class="btn glass" href="#demo">Try it now</a></div>
+<p class="mins"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path class="hand" d="M14 14V7.5"/><path d="M14 14l4 2.4"/></svg><span>20 minutes. Where do you want it?</span></p>
+<div class="meet"><a class="glass" href="#book" data-meet="office"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24V6.5L15 3.5V24M15 10h8v14M3 24h22M8.5 9.5h3M8.5 14h3M8.5 18.500h3M19 14.500v0M19 19v0"/></svg><span><b>At your office</b>Metro Manila</span></a><a class="glass" href="#book" data-meet="online"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="22" height="14.500" rx="2.500"/><path d="M10 24h8M12.500 9.500l4.500 2.800-4.500 2.800z"/></svg><span><b>Online</b>Anywhere</span></a></div></div>
+</div>
+<div class="wall glass" id="wall" data-s="6">
+<div class="track"><span class="label">Demo system, sample data</span>
+<ol class="stages" aria-label="Stages of one emergency"><li>Reported</li><li>Dispatched</li><li>Acknowledged</li><li>Responding</li><li>Review</li><li>Resolved</li></ol>
+<button class="pause" id="pause" type="button" hidden>Pause</button></div>
+<div class="panes">
+<div class="pane p1"><h3>The report lands</h3><div class="scr"><img src="img/app/board.jpg" width="1442" height="956" alt="Sample emergency on the demo system. The board shows 5 active sample incidents, with a new flood report from Sample Barangay on top, status Reported."></div></div>
+<div class="pane p2"><h3>Your team responds</h3><div class="scr stack"><img src="img/app/stage1.jpg" alt=""><img src="img/app/stage2.jpg" alt=""><img src="img/app/stage3.jpg" alt=""><img src="img/app/stage4.jpg" alt=""><img src="img/app/stage5.jpg" alt=""><img class="on" src="img/app/stage6.jpg" alt="The same sample flood report, DEMO-2026-00721, moving through six stages from Reported to Resolved."></div></div>
+<div class="pane p3"><h3>The record is ready</h3><div class="scr rec"><img src="img/app/report-head.jpg" alt="After-action report for December 24, 2026, City Government of Demo City."><picture><img src="img/app/report-row-phone.jpg" alt="The sample flood report with its reported, acknowledged and resolved times on record."></picture></div></div>
+</div></div>
+</div></section>
 
-    <header class="nav" id="top">
-        <div class="container nav-in">
-            <nav class="nav-side" aria-label="Main">
-                <a href="#how">How it works</a>
-                <a href="#start">How to start</a>
-                <a href="#custom">Custom systems</a>
-            </nav>
-            <a class="brand" href="#top" aria-label="CivicGrid, back to top"><img src="logo.svg" alt="" width="34" height="34">CivicGrid</a>
-            <div class="nav-side nav-side--end">
-                <a href="#about">The founder</a>
-                <a href="#questions">Questions</a>
-                <a href="#contact" class="btn" data-mode="lgu">Book a free walkthrough</a>
-            </div>
-            <div class="nav-compact">
-                <a href="#contact" class="btn nav-book" data-mode="lgu">Book</a>
-                <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
-            </div>
-        </div>
-        <nav class="nav-drawer" id="navLinks" aria-label="Main, small screens">
-            <a href="#how">How it works</a>
-            <a href="#start">How to start</a>
-            <a href="#custom">Custom systems</a>
-            <a href="#about">The founder</a>
-            <a href="#questions">Questions</a>
-            <a href="#contact" class="btn" data-mode="lgu">Book a free walkthrough</a>
-        </nav>
-    </header>
+<section class="proof" id="proof"><div class="wrap">
+<h2>Tested by the city’s own team.</h2>
+<div class="scene"><figure><img src="img/room.jpg" loading="lazy" width="1600" height="1200" alt="Staff at their desks in the City of Mandaluyong Emergency Operations Center, facing a wall-size screen."><figcaption>City of Mandaluyong Emergency Operations Center. Photo: Mandaluyong CDRRMD</figcaption></figure>
+<dl><div><dt>Mandaluyong: signed April&nbsp;9, accepted&nbsp;June&nbsp;29,&nbsp;2026.</dt><dd>In daily use since July 1, 2026.</dd></div>
+<div><dt>55-point test</dt><dd>The city’s team checked the system before they accepted it.</dd></div>
+<div><dt>15 clusters</dt><dd>All 15 official response clusters are covered.</dd></div>
+<div><dt>Certificate of Satisfactory Performance</dt><dd>Issued by the city’s disaster department in November 2026.</dd></div></dl></div>
+<dl class="reg"><div><dt>DTI business name</dt><dd>7980659</dd></div><div><dt>PhilGEPS</dt><dd>476941</dd></div><div><dt>BIR</dt><dd>Registered</dd></div><div><dt>IPOPHL copyright</dt><dd>2026-07124-N</dd></div></dl>
+</div></section>
 
-    <main>
-        <!-- Icon set: Lucide (ISC/MIT), one stroke weight sitewide -->
-        <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-            <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
-            <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></symbol>
-            <symbol id="i-check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
-            <symbol id="i-activity" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
-            <symbol id="i-clipboard-check" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></symbol>
-            <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
-            <symbol id="i-messages" viewBox="0 0 24 24"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
-            <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/></symbol>
-            <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
-            <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
-            <symbol id="i-user-x" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m17 8 5 5"/><path d="m22 8-5 5"/></symbol>
-            <symbol id="i-user-check" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="m16 11 2 2 4-4"/></symbol>
-            <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></symbol>
-            <symbol id="i-file-check" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></symbol>
-            <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
-            <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
-            <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
-        </svg>
+<section class="deep demo" id="demo"><div class="wrap">
+<h2>Try it now. Handle a flood.</h2>
+<p class="intro">Two families need help. Tap the white button to move to the next step. This is a sample emergency on the demo system. Nothing is sent or saved.</p>
+<ol class="steps">
+<li class="step"><h3><button type="button"><span class="n">1</span>A resident reports a flood</button></h3><p class="say">They tap “Rescue Assistance” on any phone. It lands on your board with its place and time.</p>
+<div class="view glass"><span class="label">Demo system, sample data</span><div class="s"><div class="duo"><img loading="lazy" src="img/app/phone.jpg" alt="The resident’s phone: Rescue Assistance is selected, above a Report Emergency button."><img loading="lazy" src="img/app/board.jpg" alt="The new flood report on top of the board. Status: Reported."></div></div></div><button class="btn white go" type="button">Send the team</button></li>
+<li class="step"><h3><button type="button"><span class="n">2</span>Your EOC sends the team</button></h3><p class="say">The right lead office gets the report. In daily use, they also get a text message.</p>
+<div class="view glass"><span class="label">Demo system, sample data</span><div class="s"><img loading="lazy" src="img/app/stage2.jpg" alt="Status: Dispatched, waiting to be acknowledged."></div></div><button class="btn white go" type="button">Confirm as the lead office</button></li>
+<li class="step"><h3><button type="button"><span class="n">3</span>The lead office confirms</button></h3><p class="say">You know exactly who has it. No one has to call around and ask.</p>
+<div class="view glass"><span class="label">Demo system, sample data</span><div class="s"><img loading="lazy" src="img/app/stage3.jpg" alt="Status: Acknowledged, waiting for on-scene confirmation."></div></div><button class="btn white go" type="button">Team is on scene</button></li>
+<li class="step"><h3><button type="button"><span class="n">4</span>The team responds</button></h3><p class="say">Each update is saved with a name and a time while the work goes on.</p>
+<div class="view glass"><span class="label">Demo system, sample data</span><div class="s"><img loading="lazy" src="img/app/stage4.jpg" alt="Status: Responding, on scene."></div></div><button class="btn white go" type="button">Approve and close it</button></li>
+<li class="step"><h3><button type="button"><span class="n">5</span>Your approver closes it</button></h3><p class="say">The record is locked, and the after-action report is ready. No retyping.</p>
+<div class="view glass"><span class="label">Demo system, sample data</span><div class="s"><img loading="lazy" src="img/app/stage6.jpg" alt="All six stages are done. This incident is resolved."><picture><source media="(max-width:1100px)" srcset="img/app/report-row-phone.jpg"><img loading="lazy" src="img/app/report-row.jpg" alt="After-action report row for DEMO-2026-00721: reported 10:25, acknowledged 10:26, resolved 10:26."></picture></div></div><div class="go end"><a class="btn gold" href="#book">Book a free demo</a><button class="btn glass again" type="button">Start again</button></div></li>
+</ol></div></section>
 
-        <!-- FIRST SCREEN: what this is, and the record it keeps -->
-        <section class="hero" aria-labelledby="hero-title">
-            <div class="hero-field" aria-hidden="true">
-                <video id="fieldFilm" muted playsinline loop preload="none" poster="img/hero-field.webp" width="1600" height="900" tabindex="-1"></video>
-            </div>
-            <button type="button" class="ctl field-ctl" id="fieldPause" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><span>Pause background</span></button>
-            <div class="container split">
-                <div class="text">
-                    <h1 id="hero-title">Emergency operations software for Philippine LGUs.</h1>
-                    <p class="hero-sub">Know who responded, and when. In daily use at Mandaluyong City since July 2026.</p>
-                    <div class="hero-go">
-                        <a href="#contact" class="btn btn-lg" data-mode="lgu">Book a free walkthrough</a>
-                        <p class="hero-note">Free, 20 minutes, at your office or online. Renz, the founder, replies within one working day.</p>
-                        <a href="#custom" class="link hero-alt">Not an LGU? Custom systems</a>
-                    </div>
-                </div>
-                <figure class="proof record" data-slot="record" data-kind="product" aria-label="Diagram of how the CivicGrid system records one incident from report to locked record, shown with sample data">
-                    <div class="record-head" data-keep>
-                        <span class="record-title">Flooded street<small>Sample incident from the demo system. Every step keeps a role and a time.</small></span>
-                        <span class="record-state" id="recordState"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span id="recordStateText">Closed and locked</span></span>
-                    </div>
-                    <ol class="record-list" data-keep>
-                        <li data-state="Reported" class="is-alert"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg></span><time datetime="14:02">14:02</time><span class="record-step"><strong>Reported</strong><span>A resident’s phone report, with its approximate location.</span><em>Resident</em></span></li>
-                        <li data-state="Dispatched"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-send"/></svg></span><time datetime="14:04">14:04</time><span class="record-step"><strong>Dispatched</strong><span>Confirmed and sent to the right lead office, with a text message.</span><em>EOC operator</em></span></li>
-                        <li data-state="Acknowledged"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-check-check"/></svg></span><time datetime="14:06">14:06</time><span class="record-step"><strong>Acknowledged</strong><span>The lead office confirms it has the report.</span><em>Lead office</em></span></li>
-                        <li data-state="Responding"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-activity"/></svg></span><time datetime="14:19">14:19</time><span class="record-step"><strong>Responding</strong><span>Each update is logged as it happens.</span><em>Lead office</em></span></li>
-                        <li data-state="Reviewed"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-clipboard-check"/></svg></span><time datetime="15:31">15:31</time><span class="record-step"><strong>Reviewed</strong><span>Checked and approved before anything closes.</span><em>Approver</em></span></li>
-                        <li data-state="Closed and locked" class="is-final"><span class="rec-ico"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span><time datetime="15:40">15:40</time><span class="record-step"><strong>Closed and locked</strong><span>The after-action report is ready.</span><em>Approver</em></span></li>
-                    </ol>
-                    <div class="record-foot" data-keep>
-                        <button type="button" class="ctl record-replay" id="recordReplay" hidden><svg class="ico" aria-hidden="true"><use href="#i-replay"/></svg><span>Replay</span></button>
-                    </div>
-                </figure>
-            </div>
-        </section>
+<section class="have" id="have"><div class="wrap cols">
+<div><h2>Already have a system?</h2><p class="under">Keep your 911, hotline, radio and group chats. Your dispatcher logs each report on one board, and the record builds from there.</p></div>
+<fieldset class="check"><legend>Tick what your system can do today.</legend>
+<label><input type="checkbox"><span>Take a report from any phone, with no app</span></label>
+<label><input type="checkbox"><span>Show the approximate location on a map</span></label>
+<label><input type="checkbox"><span>Text the lead office when you dispatch</span></label>
+<label><input type="checkbox"><span>Show who accepted it, and when</span></label>
+<label><input type="checkbox"><span>Lock the record after your approver signs off</span></label>
+<label><input type="checkbox"><span>Make the after-action report with no retyping</span></label>
+<p class="score" id="score" role="status">With CivicGrid, your office gets all six, plus setup and training.</p></fieldset>
+</div></section>
 
-        <!-- THE MANDALUYONG CASE: the facts, then the system at work, full width -->
-        <section class="section band" id="proof" aria-labelledby="proof-title">
-            <div class="container case-wide">
-                <div class="case-head">
-                    <h2 id="proof-title">Tested by the city’s own team. Running every day.</h2>
-                    <p>Mandaluyong City’s disaster risk reduction and management department uses it every day to support its emergency operations.</p>
-                </div>
-                <dl class="facts" aria-label="The Mandaluyong deployment, in order">
-                    <div><dt>Accepted</dt><dd><b>June 29, 2026</b><span>After a 55-point test by the city’s own team</span></dd></div>
-                    <div><dt>Live</dt><dd><b>July 1, 2026</b><span>In daily use by the city’s disaster office</span></dd></div>
-                    <div><dt>Covers</dt><dd><b>15 clusters</b><span>All 15 official response clusters</span></dd></div>
-                    <div><dt>Today</dt><dd><b>Still running</b><span>Every day since go-live</span></dd></div>
-                </dl>
-                <figure class="film-frame film-wide" aria-label="Short film of the CivicGrid demo system with sample data: a report from a phone, dispatch to a lead office, response, approval, and the audit trail">
-                    <video id="heroFilm" muted playsinline loop preload="none" poster="video/case-poster.jpg" width="2400" height="1100"></video>
-                    <div class="film-bar">
-                        <button type="button" class="film-play" id="filmSound" aria-pressed="false"><span class="film-play-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span class="film-play-text">Watch the 33-second demo, with sound</span></button>
-                        <button type="button" class="ctl" id="filmPause" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><span>Pause</span></button>
-                    </div>
-                </figure>
-                <p class="film-note">The demo system with sample data, never Mandaluyong’s live screens.</p>
-                <!-- Photo slot: EOC room (approved by the CDRRMD head, no incident details, no staff names). Landscape, 2000px wide or more. Remove "hidden" when the file is in img/. -->
-                <figure class="room" data-slot="eoc-room" data-alt="The emergency operations center room" hidden></figure>
-            </div>
-        </section>
+<section class="deep price" id="price"><div class="wrap">
+<div class="ptop"><h2>How much is it?</h2><p>Every office gets every feature. Only your size changes the price. Tap yours.</p></div>
+<div class="pgrid"><div class="ask">
+<fieldset><legend>1. Who are you?</legend><div class="opts"><label><input type="radio" name="q_type" value="City"><span>City</span></label><label><input type="radio" name="q_type" value="Municipality"><span>Municipality</span></label><label><input type="radio" name="q_type" value="Province"><span>Province</span></label><label><input type="radio" name="q_type" value="Barangay"><span>Barangay</span></label></div></fieldset>
+<fieldset><legend>2. How many offices respond?</legend><div class="opts"><label><input type="radio" name="q_size" value="1 to 3"><span>1 to 3</span></label><label><input type="radio" name="q_size" value="4 to 6"><span>4 to 6</span></label><label><input type="radio" name="q_size" value="7 to 10"><span>7 to 10</span></label><label><input type="radio" name="q_size" value="More than 10"><span>More than 10</span></label></div></fieldset>
+<a class="btn gold" href="#book" id="getPrice">Get my price</a>
+<p class="note">You hear the price at the free demo. Then you get it in writing.</p></div>
+<div class="quote" aria-live="polite"><p class="qh">What your written quote will show</p>
+<dl><div><dt>For</dt><dd id="qType" class="empty">Tap your LGU type</dd></div>
+<div><dt>Offices</dt><dd id="qSize" class="empty">Tap how many</dd></div>
+<div><dt>Year one</dt><dd>Setup, training and support</dd></div>
+<div><dt>Each year after</dt><dd>One yearly fee for hosting, updates and support</dd></div>
+<div><dt>Text messages</dt><dd>On your own SMS account</dd></div></dl>
+<p class="seal">The last payment comes only after your team accepts it.</p></div></div>
+</div></section>
 
-        <!-- WHERE REPORTS GET LOST: today beside CivicGrid, one row per problem -->
-        <section class="section light" id="problem" aria-labelledby="problem-title">
-            <div class="container wide">
-                <div class="wide-head">
-                    <h2 id="problem-title">Where does a report get lost in your office?</h2>
-                    <p class="pain-ask">How long did your last big incident report take to put together?</p>
-                    <p><a href="#contact" class="link" data-mode="lgu">Tell me in a walkthrough</a></p>
-                </div>
-                <div class="compare">
-                    <div class="compare-head" aria-hidden="true"><span class="ch-today">What happens today</span><span></span><span class="ch-with">With CivicGrid</span></div>
-                    <ol class="compare-list">
-                        <li><p class="cmp cmp-today"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-messages"/></svg></span><span><b class="cmp-k">Today:</b> Reports come in by hotline, radio and group chat, and end up in different places.</span></p><span class="cmp-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span><p class="cmp cmp-with"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-list"/></svg></span><span><b class="cmp-k">With CivicGrid:</b> Every report sits in one live list, whether a resident sent it or your dispatcher logged the call.</span></p></li>
-                        <li><p class="cmp cmp-today"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg></span><span><b class="cmp-k">Today:</b> The caller can’t say exactly where they are.</span></p><span class="cmp-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span><p class="cmp cmp-with"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg></span><span><b class="cmp-k">With CivicGrid:</b> A report from a resident’s phone comes with its approximate location.</span></p></li>
-                        <li><p class="cmp cmp-today"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-user-x"/></svg></span><span><b class="cmp-k">Today:</b> After dispatch, nobody can say who received it or who has arrived.</span></p><span class="cmp-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span><p class="cmp cmp-with"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-user-check"/></svg></span><span><b class="cmp-k">With CivicGrid:</b> The lead office acknowledges it and logs each update. Every step shows a name and a time.</span></p></li>
-                        <li><p class="cmp cmp-today"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-pencil"/></svg></span><span><b class="cmp-k">Today:</b> The report for COA and the Mayor gets retyped from notes and chats.</span></p><span class="cmp-arrow" aria-hidden="true"><svg class="ico"><use href="#i-arrow"/></svg></span><p class="cmp cmp-with"><span class="cmp-ico"><svg class="ico" aria-hidden="true"><use href="#i-file-check"/></svg></span><span><b class="cmp-k">With CivicGrid:</b> The after-action report comes from the same record, with no retyping.</span></p></li>
-                    </ol>
-                </div>
-            </div>
-        </section>
+<section class="start" id="start"><div class="wrap">
+<h2>How we start.</h2>
+<ol class="path"><li><span class="n">1</span><h3>Free demo</h3><p>We run one emergency from start to finish.</p></li>
+<li><span class="n">2</span><h3>One-page note</h3><p>Within two working days. Your gaps, and what would fit.</p></li>
+<li><span class="n">3</span><h3>Setup and training</h3><p>Around your own forms and offices.</p></li>
+<li><span class="n">4</span><h3>Your team tests it</h3><p>Mandaluyong used a 55&#8209;point checklist.</p></li>
+<li><span class="n">5</span><h3>Daily use</h3><p>Support terms are written in your contract.</p></li></ol>
+</div></section>
 
-        <!-- HOW IT WORKS: six steps, each with its real clip and what your office gets -->
-        <section class="section band" id="how" aria-labelledby="how-title">
-            <div class="container split split--top">
-                <div class="text">
-                    <h2 id="how-title">How your team uses it.</h2>
-                    <div class="step-list" role="group" aria-label="Choose a step">
-                        <button type="button" class="step-btn" data-step="report" aria-pressed="true"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-phone"/></svg></span><span class="seg-t">A resident reports</span><span class="seg-n">They open a link on any phone and pick what is happening. No app, no login.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Every report lands in one live list, with its location.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="step-btn" data-step="dispatch" aria-pressed="false"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-send"/></svg></span><span class="seg-t">Your EOC dispatches</span><span class="seg-n">Operators at your emergency operations center (EOC) confirm it and send it to the right lead office, with a text message.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>The right lead office gets it right away, by text.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="step-btn" data-step="respond" aria-pressed="false"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-check-check"/></svg></span><span class="seg-t">The lead office acknowledges</span><span class="seg-n">They confirm they have it.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>You know exactly who has it.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="step-btn" data-step="responding" aria-pressed="false"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-activity"/></svg></span><span class="seg-t">The lead office responds</span><span class="seg-n">They log each update as it happens.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Every update is logged with a name and a time.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="step-btn" data-step="close" aria-pressed="false"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-clipboard-check"/></svg></span><span class="seg-t">Your approver reviews it</span><span class="seg-n">They check the record and approve it.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>Nothing closes until your approver signs off.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="step-btn" data-step="closed" aria-pressed="false"><span class="step-n" aria-hidden="true"><svg class="ico"><use href="#i-lock"/></svg></span><span class="seg-t">The record is locked</span><span class="seg-n">The after-action report and export are ready.</span><span class="seg-gain"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg>The report for COA and the Mayor comes straight from the record.</span><i class="step-bar" aria-hidden="true"></i></button>
-                        <button type="button" class="btn btn--quiet step-pause" id="stepPause"><span>Pause clips</span></button>
-                    </div>
-                </div>
-                <div class="proof">
-                <figure class="step-film">
-                    <video id="stepFilm" muted playsinline preload="none" poster="video/step-report-phone.webp" width="1080" height="1350" aria-label="The selected step, shown in the demo system with sample data"></video>
-                </figure>
-                </div>
-            </div>
-        </section>
+<section class="founder" id="founder"><div class="wrap">
+<div class="who"><h2>You work directly with the founder.</h2>
+<p>The head of Mandaluyong’s disaster office asked me to build a digital tool for the city’s emergency operations. I learned their process first, then put it online.</p>
+<p class="more">I was cabin crew before I taught myself to build software. The person who learns your process is the person who builds your system.</p>
+<p class="sig">Renz Michael Bautista<span>Founder, CivicGrid Software Development Services</span></p>
+<p lang="fil">Puwede po tayong mag-usap sa Filipino.</p></div>
+<img class="face" src="img/renz-portrait.webp" width="1000" height="1000" loading="lazy" alt="Renz Michael Bautista, founder of CivicGrid">
+<figure><video controls playsinline preload="none" poster="img/founder-cover.webp" width="720" height="1280" aria-label="Founder story, 83 seconds, with captions"><source src="founder-video.mp4" type="video/mp4"></video><figcaption>How it started, in 83 seconds. With captions.</figcaption></figure>
+</div></section>
 
-        <!-- CUSTOM SYSTEMS -->
-        <section class="section" id="custom" aria-labelledby="custom-title">
-            <div class="container split split--6-6">
-                <div class="text">
-                    <h2 id="custom-title">Not an LGU? I also build custom systems.</h2>
-                    <p>For companies and organizations that run on logbooks, spreadsheets and group chats. I learn your process first, then build the software that puts it online: the same method behind Mandaluyong’s system.</p>
-                    <p><a href="#contact" class="btn btn--quiet btn-lg" data-mode="org">Tell me what you need</a></p>
-                </div>
-                <ul class="proof custom-list">
-                    <li><h3>Requests and approvals</h3><p>Who asked, who signed, and when, without paper or chat threads.</p></li>
-                    <li><h3>Field work</h3><p>Assign the job, follow each update, and close it.</p></li>
-                    <li><h3>One closed record</h3><p>Every step logged, with reports that need no retyping.</p></li>
-                </ul>
-            </div>
-        </section>
+<section class="faq" id="questions"><div class="wrap cols"><h2>What offices ask first.</h2><div>
+<details><summary>Will this add work for my staff?</summary><p>I learn your forms, clusters and steps first, then build around them. Residents install nothing. It is a link on any phone.</p></details>
+<details><summary>Do we have to replace our 911 or hotline?</summary><p>No. Keep them. Your dispatcher logs each call on the board, next to the reports residents send.</p></details>
+<details><summary>Does it work without internet?</summary><p>No. It needs an internet connection, so keep your hotline and radio in place.</p></details>
+<details><summary>What if CivicGrid closes, or Renz is not available?</summary><p>The system runs on cloud servers, not on my computer, so your team keeps working. You can export all your records anytime. If your office wants a copy of the source code, ask for it before we sign, and we write it into the contract.</p></details>
+<details><summary>Who can change a closed record?</summary><p>Only an EOC commander or system administrator can reopen an incident. Every step shows who did what, and when.</p></details>
+<details><summary>Who owns the data?</summary><p>Your records stay yours. You can export them whenever you need them.</p></details>
+<details><summary>We have no budget yet. Should we still talk?</summary><p>Yes. Tell me when next year’s budget is decided. A demo now commits you to nothing.</p></details>
+<details><summary>What can you give our procurement office?</summary><p>DTI, BIR and PhilGEPS certificates on request. The full address appears on your procurement documents. <a href="civicgrid-company-profile.pdf" download>Download the one-page company profile (PDF)</a></p></details>
+</div></div></section>
 
-        <!-- THE FOUNDER -->
-        <section class="section band" id="about" aria-labelledby="about-title">
-            <div class="container split split--4-8">
-                <div class="text">
-                    <h2 id="about-title">Work directly with the founder.</h2>
-                    <blockquote class="said">“The head of Mandaluyong’s disaster office asked me to develop a customized digital tool to support Mandaluyong City’s existing emergency operations.”</blockquote>
-                    <p class="about-say">The person who learns your process is the person who builds your system. With Mandaluyong I didn’t change the way their team works: I learned their process first, then put it online. I was cabin crew before I taught myself to build software.</p>
-                    <p><a href="#contact" class="btn btn--quiet" data-mode="lgu">Book a free walkthrough</a></p>
-                </div>
-                <div class="proof about-media">
-                    <figure class="portrait">
-                        <img src="img/renz-portrait.webp" width="1000" height="1000" loading="lazy" alt="Portrait of Renz Michael Bautista, founder of CivicGrid">
-                        <figcaption><strong>Renz Michael Bautista</strong>Founder, CivicGrid Software Development Services</figcaption>
-                    </figure>
-                    <figure class="film">
-                        <video controls playsinline preload="none" poster="img/founder-cover.webp" width="720" height="1280" aria-label="Founder story video, 1 minute 23 seconds, captions built in">
-                            <source src="founder-video.mp4" type="video/mp4">
-                        </video>
-                        <figcaption>How Mandaluyong’s system came to be, in 83 seconds. Captions are built in.</figcaption>
-                    </figure>
-                </div>
-            </div>
-        </section>
-
-        <!-- QUESTIONS -->
-        <section class="section light" id="questions" aria-labelledby="questions-title">
-            <div class="container split split--4-8 split--top">
-                <div class="text faq-side">
-                    <h2 id="questions-title">What offices ask first.</h2>
-                    <div>
-                        <dl class="reg" aria-label="Registered Philippine business">
-                            <div><dt>Registered in</dt><dd>City of Manila, Philippines</dd></div>
-                            <div><dt>DTI business name</dt><dd class="data">7980659</dd></div>
-                            <div><dt>PhilGEPS supplier</dt><dd class="data">476941</dd></div>
-                            <div><dt>BIR</dt><dd>Registered, certificate on request</dd></div>
-                        </dl>
-                        <p class="reg-note"><a class="link" href="civicgrid-company-profile.pdf" download>Download the one-page company profile (PDF)</a></p>
-                    </div>
-                </div>
-                <div class="proof faq">
-                    <details open><summary>Will this add work for my staff?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>I learn your forms, clusters and steps first, then build around them. Residents install nothing: it’s a link on any phone. Your team gets updates by text as an incident moves, and the command dashboard is made for your large EOC screens.</p></div></details>
-                    <details><summary>What if something goes wrong during a disaster?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>The system runs on cloud servers, not on my computer, so your team keeps working even when I’m offline. During an emergency, messages from your office come first. What support covers is written in your contract.</p></div></details>
-                    <details><summary>Does it work without internet?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>No. It needs an internet connection, so keep your hotline and radio in place.</p></div></details>
-                    <details><summary>Who can change a closed record?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>Only an EOC commander or system administrator can reopen an incident. Every step shows who did what, and when.</p></div></details>
-                    <details><summary>Who owns the data?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>Your records stay yours. You can export them whenever you need them.</p></div></details>
-                    <details><summary>How much does it cost?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>It depends on your users and what you need. The walkthrough is free, and the exact price comes in writing after you’ve seen the system.</p></div></details>
-                    <details><summary>We have no budget yet. Should we still talk?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>Yes. Tell me when next year’s budget is decided. A walkthrough now commits you to nothing.</p></div></details>
-                    <details id="procurement"><summary>What can you give our procurement office?<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary><div class="faq-a"><p>CivicGrid Software Development Services is a registered Philippine business in the City of Manila.</p><ul><li>DTI business name: <span class="data">7980659</span></li><li>PhilGEPS supplier: <span class="data">476941</span>, registered since June 2026</li><li>BIR: registered, certificate on request</li></ul><p>DTI, BIR and PhilGEPS certificates are available on request. The full address appears on your procurement documents.</p><p><a class="link" href="civicgrid-company-profile.pdf" download>Download the one-page company profile (PDF)</a></p></div></details>
-                </div>
-            </div>
-        </section>
-
-        <!-- THE CLOSE: the offer beside the form -->
-        <section class="section band" id="start" aria-labelledby="start-title">
-            <div class="container split split--top">
-                <div class="text">
-                    <h2 id="start-title">See it first. Decide after.</h2>
-                    <ol class="offer">
-                        <li><div><h3>A free 20-minute walkthrough</h3><p>At your office or online. I ask how your office handles reports today, then run one incident from report to closed record.</p></div></li>
-                        <li><div><h3>A one-page note within two working days</h3><p>Where your current process has gaps, and what would fit. It’s yours to keep, whatever you decide.</p></div></li>
-                        <li><div><h3>Your team tests it before you accept it</h3><p>I set it up around your forms, clusters and steps. Your team tests it, the way Mandaluyong’s did against a 55-point checklist.</p></div></li>
-                    </ol>
-                    <p class="price-line">The price comes in writing, only after you’ve seen it.</p>
-                    <div class="direct">
-                        <div><span class="k">Email</span><a class="link" href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a></div>
-                        <div><span class="k">LinkedIn</span><a class="link" href="https://www.linkedin.com/in/renz-michael-bautista-926724232/" target="_blank" rel="noopener">Renz Michael Bautista</a></div>
-                        <div><span class="k">Location</span><span>City of Manila, Philippines</span></div>
-                    </div>
-                    <p class="fil" lang="fil">Puwede po tayong mag-usap sa Filipino.</p>
-                </div>
-                <div class="proof" id="contact">
-                    <div class="form-card">
-                        <div>
-                            <h2 id="contact-title">Book a free walkthrough.</h2>
-                            <p id="contactLede">Tell me your office and how you’d like to meet. I reply within one working day.</p>
-                        </div>
-                        <form id="contactForm" novalidate>
-                            <p class="form-msg form-ok" id="formSuccess" role="status">Thank you. Renz will reply within one working day.</p>
-                            <fieldset class="who">
-                                <legend>Who is this for?</legend>
-                                <div class="who-opts">
-                                    <input type="radio" name="inquiry" id="modeLgu" value="LGU or government office" checked><label for="modeLgu">LGU or government office</label>
-                                    <input type="radio" name="inquiry" id="modeOrg" value="Company or organization"><label for="modeOrg">Company or organization</label>
-                                </div>
-                            </fieldset>
-                            <div class="field"><label for="fullName">Your name</label><input id="fullName" name="fullName" autocomplete="name" placeholder="Juan dela Cruz" required></div>
-                            <div class="field"><label for="agency" id="agencyLabel">Office or LGU</label><input id="agency" name="agency" autocomplete="organization" placeholder="City DRRM Office, Barangay …" required></div>
-                            <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required></div>
-                            <div class="field"><label for="phone">Viber or mobile number (optional)</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX"></div>
-                            <div class="field"><label for="challenge" id="challengeLabel">How does your office handle reports today? (optional)</label><textarea id="challenge" name="challenge" placeholder="For example: hotline calls logged on paper, dispatch over radio and group chat"></textarea></div>
-                            <button type="submit" class="btn btn-lg form-submit">Book my free walkthrough</button>
-                            <p class="form-msg form-bad" id="formError" role="alert">That didn’t send. Please email <a href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a> instead.</p>
-                            <p class="form-note">Fields are required unless marked optional. No sales pressure, just a straight conversation.</p>
-                        </form>
-                    </div>
-
-                    <!-- PRIVACY (RA 10173), right under the form -->
-                    <details class="privacy-box" id="privacy">
-                        <summary id="privacy-title">How your data is handled</summary>
-                        <div class="privacy-body privacy-text">
-                            <p class="lede">What is collected on this site and through the citizen report page, why, and your rights under the Data Privacy Act of 2012 (RA 10173).</p>
-                            <div class="privacy-grid">
-                                <div><h3>What is collected</h3><ul><li><strong>Citizen report page:</strong> your approximate location, a description of the incident, and an optional photo. No account or login is needed.</li><li><strong>This site’s form:</strong> your name, office, email, any number you choose to give, and anything you write in the message.</li></ul></div>
-                                <div><h3>Why</h3><p>Citizen reports are routed to the right response cluster and kept as an auditable incident record for the LGU you’re reporting to. Form data is used only to reply to your inquiry, and reaches us through the form service Formspree.</p></div>
-                                <div><h3>Retention</h3><p>Incident reports are kept as part of the LGU’s official incident record, in line with government recordkeeping practice. Form messages are kept only as long as needed to reply, in Formspree and in email.</p></div>
-                                <div><h3>Your rights</h3><p>You can ask to see or correct your personal data, and to delete what you sent through this form. Incident reports follow the LGU’s records rules, so the LGU decides those requests. Write to Renz Michael Bautista at <a class="link" href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a>.</p></div>
-                            </div>
-                        </div>
-                    </details>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <footer>
-        <div class="container colophon">
-            <div class="colophon-text">
-                <a class="brand foot-brand" href="#top" aria-label="CivicGrid, back to top"><img src="logo.svg" alt="" width="34" height="34">CivicGrid</a>
-                <p>CivicGrid Software Development Services builds emergency operations software for Philippine LGUs, and custom systems for organizations. A registered Philippine business in the City of Manila: DTI business name <span class="data">7980659</span>, PhilGEPS supplier <span class="data">476941</span>, BIR-registered.</p>
-            </div>
-            <div class="foot">
-                <div><p class="k">The system</p><a href="#how">How it works</a><a href="#start">How to start</a><a href="#proof">Mandaluyong</a><a href="#custom">Custom systems</a></div>
-                <div><p class="k">About</p><a href="#about">The founder</a><a href="#questions">Questions</a><a href="#procurement">Procurement</a><a href="#privacy">Privacy</a></div>
-                <div><p class="k">Contact</p><a href="mailto:contact@civicgrid.dev">Email</a><a href="https://www.linkedin.com/in/renz-michael-bautista-926724232/" target="_blank" rel="noopener">LinkedIn</a></div>
-            </div>
-            <div class="foot-last"><span>&copy; 2026 CivicGrid Software Development Services</span><a href="#contact" class="btn" data-mode="lgu">Book a free walkthrough</a></div>
-        </div>
-    </footer>
-
-    <script>
-        // The record writes itself once, the first time it is seen; it is fully visible without this script.
-
-        // Top-bar button turns amber once the first-screen button is out of view.
-        const navBar = document.getElementById('top');
-        const goldSeen = new Set();
-        const navSync = () => navBar.classList.toggle('past', goldSeen.size === 0);
-        const goldIO = new IntersectionObserver((entries) => {
-            entries.forEach((e) => (e.isIntersecting ? goldSeen.add(e.target) : goldSeen.delete(e.target)));
-            navSync();
-        }, { rootMargin: '-76px 0px 0px 0px' });
-        [document.querySelector('.hero-go .btn'), document.getElementById('filmSound'), document.querySelector('.form-submit'), document.querySelector('.foot-last .btn')].forEach((el) => el && goldIO.observe(el));
-
-        // Films: nothing moves for reduced-motion or data-saver visitors until they ask.
-        const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator.connection && navigator.connection.saveData);
-        const whenSeen = (el, on, off) => new IntersectionObserver((entries) => {
-            entries[0].isIntersecting ? on() : off();
-        }, { threshold: 0.25 }).observe(el);
-
-        // The record plays its six steps in order, once, then offers a replay.
-        // Without script, or with reduced motion, the whole record is simply there.
-        const record = document.querySelector('.record');
-        const recSteps = [...record.querySelectorAll('.record-list li')];
-        const recState = document.getElementById('recordStateText');
-        const recBox = document.getElementById('recordState');
-        const recReplay = document.getElementById('recordReplay');
-        let recTimer = null;
-        const recShow = (n) => {
-            recSteps.forEach((li, i) => { li.classList.toggle('is-done', i < n); li.classList.toggle('is-current', i === n - 1 && n < recSteps.length); });
-            recState.textContent = recSteps[Math.max(0, n - 1)].dataset.state;
-            recBox.classList.toggle('is-open', n < recSteps.length);
-        };
-        const recEnd = () => { clearInterval(recTimer); record.classList.remove('is-playing'); recShow(recSteps.length); recReplay.hidden = false; };
-        const recPlay = () => {
-            clearInterval(recTimer);
-            let n = 1;
-            record.classList.add('is-playing');
-            recReplay.hidden = true;
-            recShow(n);
-            recTimer = setInterval(() => { n += 1; if (n >= recSteps.length) recEnd(); else recShow(n); }, 1000);
-        };
-        recReplay.addEventListener('click', recPlay);
-        if (calm) recEnd(); else recPlay();
-
-        // Hero background: an abstract dispatch pulse, desktop only, still for reduced motion and data saver.
-        const field = document.getElementById('fieldFilm');
-        const fieldBtn = document.getElementById('fieldPause');
-        const wideQ = matchMedia('(min-width: 60rem)');
-        let fieldHeld = false;
-        const fieldLabel = () => {
-            fieldBtn.querySelector('span').textContent = field.paused ? 'Play background' : 'Pause background';
-            fieldBtn.querySelector('svg').innerHTML = field.paused ? '<path d="M8 5l11 7-11 7z"/>' : '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>';
-        };
-        const fieldOn = () => {
-            if (calm || !wideQ.matches) return;
-            if (!field.src) { field.src = 'video/hero-pulse.mp4'; fieldBtn.hidden = false; }
-            if (!fieldHeld) field.play().catch(() => {});
-        };
-        field.addEventListener('play', fieldLabel);
-        field.addEventListener('pause', fieldLabel);
-        fieldBtn.addEventListener('click', () => { fieldHeld = !field.paused; field.paused ? field.play().catch(() => {}) : field.pause(); });
-        whenSeen(field, fieldOn, () => field.pause());
-
-        // Case film: muted on arrival (browsers block sound until a visitor asks for it).
-        const hero = document.getElementById('heroFilm');
-        const smallQ = matchMedia('(max-width: 760px)');
-        const heroSource = () => {
-            hero.poster = smallQ.matches ? 'video/hero-phone-poster.webp' : 'video/case-poster.jpg';
-            hero.src = smallQ.matches ? 'video/hero-phone.mp4' : 'video/hero.mp4';
-        };
-        heroSource();
-        // The muted loop opens on the product, past the film's title card; Play with sound still starts at 0.
-        let skippedTitle = false;
-        hero.addEventListener('playing', () => { if (!skippedTitle && hero.muted && hero.currentTime < 1) { skippedTitle = true; hero.currentTime = 10; } });
-        smallQ.addEventListener('change', () => {
-            const at = hero.currentTime;
-            const playing = !hero.paused;
-            heroSource();
-            hero.addEventListener('loadedmetadata', () => { hero.currentTime = at; }, { once: true });
-            if (playing) hero.play().catch(() => {});
-        });
-        const pauseBtn = document.getElementById('filmPause');
-        const soundBtn = document.getElementById('filmSound');
-        let userPaused = !!calm;
-        const setPause = () => {
-            const paused = hero.paused;
-            pauseBtn.querySelector('span').textContent = paused ? 'Play' : 'Pause';
-            pauseBtn.querySelector('svg').innerHTML = paused ? '<path d="M8 5l11 7-11 7z"/>' : '<path d="M8 5h3v14H8zM13 5h3v14h-3z"/>';
-            pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        };
-        const setSound = () => {
-            soundBtn.querySelector('.film-play-text').textContent = hero.muted ? 'Watch the 33-second demo, with sound' : 'Mute';
-            soundBtn.classList.toggle('is-sound', !hero.muted);
-            soundBtn.setAttribute('aria-pressed', hero.muted ? 'false' : 'true');
-        };
-        hero.addEventListener('play', setPause);
-        hero.addEventListener('pause', setPause);
-        setPause();
-        pauseBtn.addEventListener('click', () => {
-            userPaused = !hero.paused;
-            hero.paused ? hero.play().catch(() => {}) : hero.pause();
-        });
-        soundBtn.addEventListener('click', () => {
-            if (hero.muted) { hero.currentTime = 0; hero.muted = false; hero.loop = false; userPaused = false; hero.play().catch(() => {}); }
-            else { hero.muted = true; hero.loop = true; }
-            setSound();
-        });
-        hero.addEventListener('ended', () => { hero.muted = true; hero.loop = true; hero.currentTime = 0; setSound(); hero.play().catch(() => {}); });
-        whenSeen(hero, () => { if (!userPaused) hero.play().catch(() => {}); }, () => hero.pause());
-        const founder = document.querySelector('.film video');
-        founder.addEventListener('play', () => { userPaused = true; hero.pause(); });
-        hero.addEventListener('play', () => { if (!hero.muted) founder.pause(); });
-
-        // How it works: one clip per step; each runs on to the next while in view.
-        const stepFilm = document.getElementById('stepFilm');
-        const stepBtns = [...document.querySelectorAll('.step-btn')];
-        const stepPause = document.getElementById('stepPause');
-        let stepVisible = false;
-        let stepHeld = !!calm;
-        let stepStopped = !!calm;
-        const stepLabel = () => { stepPause.querySelector('span').textContent = stepStopped ? 'Play clips' : 'Pause clips'; };
-        stepLabel();
-        const showStep = (btn, play) => {
-            stepBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
-            stepFilm.poster = 'video/step-' + btn.dataset.step + '-phone.webp';
-            stepFilm.src = 'video/step-' + btn.dataset.step + '-phone.mp4';
-            if (play) stepFilm.play().catch(() => {});
-        };
-        stepBtns.forEach((b) => b.addEventListener('click', () => { stepHeld = true; stepStopped = false; stepLabel(); showStep(b, true); }));
-        stepPause.addEventListener('click', () => {
-            stepStopped = !stepStopped;
-            stepLabel();
-            if (stepStopped) stepFilm.pause();
-            else { stepHeld = false; if (!stepFilm.src) showStep(stepBtns[0], false); stepFilm.play().catch(() => {}); }
-        });
-        stepFilm.addEventListener('timeupdate', () => {
-            const bar = document.querySelector('.step-btn[aria-pressed="true"] .step-bar');
-            if (bar && stepFilm.duration) bar.style.transform = 'scaleX(' + stepFilm.currentTime / stepFilm.duration + ')';
-        });
-        stepFilm.addEventListener('ended', () => {
-            if (stepHeld && !stepStopped) { stepStopped = true; stepLabel(); }
-            if (!stepVisible || stepHeld || stepStopped) return;
-            const i = stepBtns.findIndex((b) => b.getAttribute('aria-pressed') === 'true');
-            showStep(stepBtns[(i + 1) % stepBtns.length], true);
-        });
-        whenSeen(stepFilm, () => {
-            stepVisible = true;
-            if (stepStopped) return;
-            if (!stepFilm.src) showStep(stepBtns[0], false);
-            stepFilm.play().catch(() => {});
-        }, () => { stepVisible = false; stepFilm.pause(); });
-
-        // Mobile menu
-        const toggle = document.getElementById('menuToggle');
-        const links = document.getElementById('navLinks');
-        toggle.addEventListener('click', () => {
-            const open = links.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', open);
-            toggle.textContent = open ? 'Close' : 'Menu';
-        });
-        const closeMenu = () => { links.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'Menu'; };
-        links.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeMenu));
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && links.classList.contains('open')) { closeMenu(); toggle.focus(); } });
-
-        // Privacy and procurement live in closed panels: open them when linked to.
-        const openFromHash = () => {
-            const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-            if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView({ block: 'start' }); }
-        };
-        window.addEventListener('hashchange', openFromHash);
-        openFromHash();
-        document.querySelectorAll('a[href="#privacy"], a[href="#procurement"]').forEach((a) => a.addEventListener('click', () => {
-            const el = document.getElementById(a.getAttribute('href').slice(1));
-            if (el) el.open = true;
-        }));
-
-        // Contact form wording follows who is asking.
-        const modes = {
-            lgu: { title: 'Book a free walkthrough.', lede: 'Tell me your office and how you’d like to meet. I reply within one working day.', who: 'Office or LGU', whoHint: 'City DRRM Office, Barangay …', ask: 'How does your office handle reports today? (optional)', askHint: 'For example: hotline calls logged on paper, dispatch over radio and group chat', send: 'Book my free walkthrough' },
-            org: { title: 'Tell me what you need.', lede: 'Tell me what your team runs on today and what keeps going wrong. I reply within one working day.', who: 'Company or organization', whoHint: 'Your company or organization', ask: 'What do you need? (optional)', askHint: 'For example: approvals on paper, jobs tracked in a spreadsheet and group chat', send: 'Send my request' },
-        };
-        const setMode = (name) => {
-            const m = modes[name];
-            document.getElementById(name === 'org' ? 'modeOrg' : 'modeLgu').checked = true;
-            document.getElementById('contact-title').textContent = m.title;
-            document.getElementById('contactLede').textContent = m.lede;
-            document.getElementById('agencyLabel').textContent = m.who;
-            document.getElementById('agency').placeholder = m.whoHint;
-            document.getElementById('challengeLabel').textContent = m.ask;
-            document.getElementById('challenge').placeholder = m.askHint;
-            document.querySelector('.form-submit').textContent = m.send;
-        };
-        document.getElementById('modeLgu').addEventListener('change', () => setMode('lgu'));
-        document.getElementById('modeOrg').addEventListener('change', () => setMode('org'));
-        document.querySelectorAll('[data-mode]').forEach((a) => a.addEventListener('click', () => setMode(a.dataset.mode)));
-
-        // Contact form (Formspree -> contact@civicgrid.dev)
-        const form = document.getElementById('contactForm');
-        const ok = document.getElementById('formSuccess');
-        const bad = document.getElementById('formError');
-        form.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            if (!form.reportValidity()) { const first = form.querySelector(':invalid'); if (first) first.focus(); return; }
-            const btn = form.querySelector('.form-submit');
-            const label = btn.textContent;
-            btn.disabled = true; btn.setAttribute('aria-busy', 'true'); btn.textContent = 'Sending…';
-            ok.classList.remove('show'); bad.classList.remove('show');
-            try {
-                const res = await fetch('https://formspree.io/f/xrenylap', { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } });
-                if (!res.ok) throw new Error('send failed');
-                ok.classList.add('show'); form.reset(); setMode('lgu');
-            } catch (err) {
-                bad.classList.add('show');
-            } finally {
-                btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = ok.classList.contains('show') ? modes.lgu.send : label;
-            }
-        });
-    </script>
-    <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
-document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
-</body>
-</html>
+<section class="book" id="book"><div class="wrap">
+<div><h2>Book a free demo.</h2>
+<ol class="next"><li><span class="n">1</span><p><strong>Send your name and number.</strong> It takes one minute.</p></li>
+<li><span class="n">2</span><p><strong>Renz replies within one working day.</strong> You agree on a day and time.</p></li>
+<li><span class="n">3</span><p><strong>See one emergency, start to finish.</strong> Ask anything. You decide after.</p></li></ol>
+<p class="under">Office visits in Metro Manila and nearby. Online anywhere in the Philippines.</p></div>
+<form id="contactForm" action="https://formspree.io/f/xrenylap" method="POST">
+<fieldset class="pick"><legend>Where do you want the 20-minute demo?</legend>
+<label><input type="radio" name="demo_place" value="At our office" id="m-office"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24V6.5L15 3.5V24M15 10h8v14M3 24h22M8.5 9.5h3M8.5 14h3M8.5 18.500h3M19 14.500v0M19 19v0"/></svg><span><b>At your office</b>Metro Manila</span></label>
+<label><input type="radio" name="demo_place" value="Online" id="m-online"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="22" height="14.500" rx="2.500"/><path d="M10 24h8M12.500 9.500l4.500 2.800-4.500 2.800z"/></svg><span><b>Online</b>Anywhere</span></label></fieldset>
+<p class="carry" id="carry" hidden><span>Price for</span><b id="carryText"></b></p><input type="hidden" name="price_for" id="priceFor">
+<input type="hidden" name="inquiry" value="LGU or government office"><input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<label>Your name<input name="fullName" autocomplete="name" required></label>
+<label>Office name<input name="agency" autocomplete="organization" placeholder="City DRRM Office" required></label>
+<label>Mobile number or email<input id="reach" name="contact" required aria-describedby="reachHint"></label>
+<p class="hint" id="reachHint" role="alert" hidden>Please type a full mobile number or email address.</p>
+<label>How do you handle reports today? (optional)<textarea name="challenge" rows="2"></textarea></label>
+<button class="btn gold" type="submit">Send my request</button>
+<p class="msg ok" id="formOk" role="status" tabindex="-1" hidden>Thank you. Renz will reply within one working day.</p>
+<p class="msg bad" id="formBad" role="alert" hidden>That did not send. Please email contact@civicgrid.dev instead.</p>
+<p class="calm">Renz replies within one working day.<br>No payment. No commitment.</p>
+<p class="calm">Or email <a class="mail" href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">
+<div class="fcols"><div><a class="logo" href="/#top"><img src="/logo-dark.svg" alt="">CivicGrid</a><p>CivicGrid Software Development Services. A registered Philippine business in the City of Manila.</p></div>
+<nav aria-label="Footer"><a href="/#demo">Try it now</a><a href="/#price">Price</a><a href="/#start">How we start</a><a href="/#questions">Questions</a></nav>
+<nav aria-label="More"><a href="/custom-systems.html">For companies</a><a href="mailto:contact@civicgrid.dev">Email</a><a href="https://www.linkedin.com/in/renz-michael-bautista-926724232/" target="_blank" rel="noopener">LinkedIn</a></nav></div>
+<details class="priv" id="privacy"><summary>How your data is handled</summary>
+<p>Your rights under the Data Privacy Act of 2012 (RA 10173).</p>
+<h3>What is collected</h3><p>This site’s form: your name, office, mobile number or email, and anything you write. The resident report page: approximate location, a description, and an optional photo. No login is needed.</p>
+<h3>Why</h3><p>Form details are used only to reply to you, and reach us through the form service Formspree. Resident reports go to the right response cluster and stay as an incident record for the LGU.</p>
+<h3>How long</h3><p>Form messages are kept only as long as needed to reply, in Formspree and in email. Incident reports are part of the LGU’s official record.</p>
+<h3>Your rights</h3><p>You can ask to see, correct or delete what you sent through this form. The LGU decides requests about incident reports. Write to Renz Michael Bautista at contact@civicgrid.dev.</p></details>
+<p class="copy">© 2026 CivicGrid Software Development Services</p></div></footer>
+<div class="bar" id="bar"><a class="btn gold" href="#book">Book a free demo</a></div>
+<script src="/site.js"></script>
+</body></html>
