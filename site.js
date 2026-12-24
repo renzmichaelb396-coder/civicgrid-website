@@ -24,8 +24,14 @@ function meet(){ml.forEach(function(a){a.classList.toggle('on',!!(document.getEl
 ml.forEach(function(a){a.addEventListener('click',function(){document.getElementById('m-'+a.dataset.meet).checked=true;meet()})});mr.forEach(function(x){x.onchange=meet});
 /* price: their two taps fill the quote and travel to the form */
 var pt={q_type:'qType',q_size:'qSize'},pv={};
-function carry(){var t=[pv.q_type,pv.q_size&&pv.q_size+' offices'].filter(Boolean).join(', '),c=document.getElementById('carry');document.getElementById('priceFor').value=t;document.getElementById('carryText').textContent=t;c.hidden=!t}
-Object.keys(pt).forEach(function(k){document.querySelectorAll('[name='+k+']').forEach(function(x){x.checked=false;x.onchange=function(){pv[k]=x.value;var d=document.getElementById(pt[k]);d.textContent=x.value;d.className='';void d.offsetWidth;d.className='set';carry()}})});meet();
+var lr=document.getElementById('lguRow'),lo=false;
+function carry(){var t=[pv.q_type,pv.q_size&&pv.q_size+' offices'].filter(Boolean).join(', '),c=document.getElementById('carry');document.getElementById('priceFor').value=t;document.getElementById('carryText').textContent=t;
+/* form: show the short type row if they skipped the price, or tapped Change; else one summary line */
+var open=lo||!pv.q_type;c.hidden=!t||open;lr.hidden=!open;document.querySelectorAll('[name=f_type]').forEach(function(x){x.checked=x.value===pv.q_type});marks()}
+function setType(v){pv.q_type=v;var d=document.getElementById('qType');d.textContent=v;d.className='set';document.querySelectorAll('[name=q_type]').forEach(function(x){x.checked=x.value===v})}
+document.querySelectorAll('[name=f_type]').forEach(function(x){x.onchange=function(){lo=true;setType(x.value);carry()}});
+lr&&(document.getElementById('carryChange').onclick=function(){lo=true;carry();(lr.querySelector('input:checked')||lr.querySelector('input')).focus()});
+Object.keys(pt).forEach(function(k){document.querySelectorAll('[name='+k+']').forEach(function(x){x.checked=false;x.onchange=function(){lo=false;pv[k]=x.value;var d=document.getElementById(pt[k]);d.textContent=x.value;d.className='';void d.offsetWidth;d.className='set';carry()}})});meet();
 /* six checks: counts only on this screen */
 var sc=document.getElementById('score'),cb=[].slice.call(document.querySelectorAll('.check input'));
 cb.forEach(function(c){c.onchange=function(){var k=cb.filter(function(x){return x.checked}).length;sc.textContent=!k?'With CivicGrid, your office gets all six, plus setup and training.':k===6?'Your system does all six. See how ours compares in a demo.':'Your system does '+k+' of 6. CivicGrid does all six, plus setup and training.'}});
@@ -34,7 +40,7 @@ var f=document.getElementById('contactForm'),ok=document.getElementById('formOk'
 re.oninput=function(){hi.hidden=true;re.removeAttribute('aria-invalid')};
 f.addEventListener('submit',function(e){e.preventDefault();var v=re.value.trim(),mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),num=/^[+()\d\s.-]+$/.test(v)&&v.replace(/\D/g,'').length>=7;
 if(!mail&&!num){hi.hidden=false;re.setAttribute('aria-invalid','true');re.focus();return}
-var b=f.querySelector('[type=submit]'),t=b.textContent,d=new FormData(f);d.append(mail?'email':'phone',v);b.disabled=true;b.textContent='Sending…';ok.hidden=bad.hidden=true;
-fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();document.getElementById('priceFor')&&(pv={},carry(),Object.keys(pt).forEach(function(k){var d=document.getElementById(pt[k]);d.className='empty';d.textContent=k=='q_type'?'Tap your LGU type':'Tap how many'}),document.querySelectorAll('.opts input').forEach(function(x){x.checked=false}));meet();ok.hidden=false;ok.focus()}).catch(function(){bad.hidden=false}).then(function(){b.disabled=false;b.textContent=t})});
+var b=f.querySelector('[type=submit]'),t=b.textContent,d=new FormData(f);d.delete('f_type');d.append(mail?'email':'phone',v);b.disabled=true;b.textContent='Sending…';ok.hidden=bad.hidden=true;
+fetch(f.action,{method:'POST',body:d,headers:{Accept:'application/json'}}).then(function(r){if(!r.ok)throw 0;f.reset();document.getElementById('priceFor')&&(pv={},lo=false,carry(),Object.keys(pt).forEach(function(k){var d=document.getElementById(pt[k]);d.className='empty';d.textContent=k=='q_type'?'Tap your LGU type':'Tap how many'}),document.querySelectorAll('.opts input').forEach(function(x){x.checked=false}));meet();ok.hidden=false;ok.focus()}).catch(function(){bad.hidden=false}).then(function(){b.disabled=false;b.textContent=t})});
 document.querySelectorAll('a[href$="#privacy"]').forEach(function(a){a.onclick=function(){document.getElementById('privacy').open=true}});
 })();
