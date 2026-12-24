@@ -6,6 +6,7 @@ s.forEach(function(e,i){e.querySelector('h3 button').onclick=function(){show(i)}
 var seen=new Set(),fm=document.querySelector('.book form'),io=new IntersectionObserver(function(x){x.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});document.documentElement.classList.toggle('follow',!seen.size);document.documentElement.classList.toggle('atform',seen.has(fm))},{rootMargin:'-80px 0px 0px 0px'});
 document.querySelectorAll('main .gold,.book form').forEach(function(e){io.observe(e)});
 var m=document.querySelector('.menu'),sh=document.getElementById('sheet');m.onclick=function(){m.setAttribute('aria-expanded',sh.classList.toggle('open'))};sh.onclick=function(){sh.classList.remove('open');m.setAttribute('aria-expanded',false)};
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open')){sh.classList.remove('open');m.setAttribute('aria-expanded',false);m.focus()}});
 var w=document.getElementById('wall');if(w)(function(){/* the wall plays one emergency once, then rests on the finished record */
 var li=[].slice.call(w.querySelectorAll('.stages li')),im=[].slice.call(w.querySelectorAll('.stack img')),p3=w.querySelector('.p3'),pb=document.getElementById('pause'),n=6,t=0;
 function draw(){w.setAttribute('data-s',n);li.forEach(function(e,k){e.className=k===Math.min(n,5)?'now':k<n?'was':''});im.forEach(function(e,k){e.className=k===Math.min(n,5)?'on':''});p3.classList.toggle('on',n===6)}
@@ -38,6 +39,7 @@ cb.forEach(function(c){c.onchange=function(){var k=cb.filter(function(x){return 
 /* form: Formspree to contact@civicgrid.dev */
 var f=document.getElementById('contactForm'),ok=document.getElementById('formOk'),bad=document.getElementById('formBad'),re=document.getElementById('reach'),hi=document.getElementById('reachHint');
 re.oninput=function(){hi.hidden=true;re.removeAttribute('aria-invalid')};
+f.addEventListener('input',function(){ok.hidden=true});f.addEventListener('change',function(){ok.hidden=true});
 f.addEventListener('submit',function(e){e.preventDefault();var v=re.value.trim(),mail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),num=/^[+()\d\s.-]+$/.test(v)&&v.replace(/\D/g,'').length>=7;
 if(!mail&&!num){hi.hidden=false;re.setAttribute('aria-invalid','true');re.focus();return}
 var b=f.querySelector('[type=submit]'),t=b.textContent,d=new FormData(f);d.delete('f_type');d.append(mail?'email':'phone',v);b.disabled=true;b.textContent='Sending…';ok.hidden=bad.hidden=true;
