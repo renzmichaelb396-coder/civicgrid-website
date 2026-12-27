@@ -31,7 +31,7 @@
 <a class="logo" href="/#top"><img src="/logo.svg" alt="">CivicGrid</a>
 <div class="links"><a class="l" href="/">For LGUs</a></div>
 <a class="btn white navbook" href="#book">Tell me what you need<svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button class="btn menu" type="button" aria-expanded="false" aria-controls="sheet">Menu</button>
-</div><nav class="sheet" id="sheet" aria-label="Menu"><a href="/">For LGUs</a><a href="#book">Tell me what you need</a></nav></div></header>
+</div><nav class="sheet" id="sheet" aria-label="Menu"><a href="/">For LGUs</a><a class="sbook" href="#book">Tell me what you need</a></nav></div></header>
 <main>
 <section class="deep hero small panel navy"><div class="wrap"><h1>Your process, put online.</h1>
 <p class="lines">For companies and organizations that run on logbooks, spreadsheets and group chats. I learn your process first, then build the software. <strong>The same way I built Mandaluyong City’s system.</strong></p>
@@ -49,14 +49,14 @@
 <form id="contactForm" action="https://formspree.io/f/xrenylap" method="POST">
 
 <input type="hidden" name="inquiry" value="Company or organization"><input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-<label>Your name<input name="fullName" autocomplete="name" required></label>
-<label>Company name<input name="agency" autocomplete="organization" placeholder="" required></label>
-<label>Mobile, Viber or email<input id="reach" name="contact" required aria-describedby="reachHint"></label>
+<label data-step="name">Your name<input name="fullName" autocomplete="name" enterkeyhint="next" required></label>
+<label data-step="office">Company name<input name="agency" autocomplete="organization" placeholder="" enterkeyhint="next" required></label>
+<label data-step="reach">Mobile, Viber or email<input id="reach" name="contact" autocapitalize="off" required></label>
 <p class="hint" id="reachHint" role="alert" hidden>Please type a full mobile number or email address.</p>
 <label>What do you want to put online? (optional)<textarea name="challenge" rows="2"></textarea></label>
 <button class="btn gold" type="submit">Send my request</button>
 <p class="msg ok" id="formOk" role="status" tabindex="-1" hidden>Thank you. Renz will reply within one working day.</p>
-<p class="msg bad" id="formBad" role="alert" hidden>That did not send. Please email contact@civicgrid.dev instead.</p>
+<p class="msg bad" id="formBad" role="alert" hidden>That did not send. Please email <a id="badMail" href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a> instead.</p>
 <p class="calm">No payment. No commitment.</p>
 <p class="calm">Or email <a class="mail" href="mailto:contact@civicgrid.dev">contact@civicgrid.dev</a></p>
 </form>

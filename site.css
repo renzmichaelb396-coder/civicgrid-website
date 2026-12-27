@@ -388,3 +388,60 @@ main>.dawnbg.navy.panel>.wrap{padding-bottom:170px}
 .lost .logo{display:inline-flex;min-height:48px}
 @media(max-width:599px){.founder video,.founder .face{grid-column:1/-1}.founder .face{aspect-ratio:1}}
 @media(min-width:1101px) and (max-width:1300px){.scene{align-items:center}.scene figure{grid-area:1/1/2/8}.scene dl{margin:0 0 0 20px}}
+
+/* booking guide (2026-12-27): the next box is outlined, finished ones ticked, mistakes explain themselves */
+form [data-step]{position:relative;scroll-margin-block:120px}
+label.filled::after{content:"✓";content:"✓" / "";position:absolute;right:4px;top:0;color:#0F7A43;font-weight:800;font-size:20px;line-height:1.3}
+fieldset.filled>legend::after{content:" ✓";content:" ✓" / "";color:#0F7A43;font-weight:800}
+label.upnext>input{border-color:#2F6BD8;box-shadow:0 0 0 4px rgba(47,107,216,.25)}
+fieldset.upnext>label{box-shadow:inset 0 0 0 1px #2F6BD8,0 0 0 3px rgba(47,107,216,.25)}
+label.miss>input{border:2px solid #9B1111;box-shadow:0 0 0 4px rgba(155,17,17,.16)}
+fieldset.miss>label{box-shadow:inset 0 0 0 2px #9B1111}
+form .err,form .hint{grid-column:1/-1;margin:8px 0 0;text-align:left;font-size:18px;font-weight:500;line-height:1.35;color:#9B1111}
+form .hint{margin:-8px 0 16px}
+#badMail{font-weight:700;display:inline-block;padding:10px 0}
+.sheet .sbook{justify-content:center;margin-top:8px;border-radius:99px;background:#fff;color:var(--ink);font-weight:500}
+@media(max-width:599px){
+.panel.book .wrap{padding-top:24px;gap:14px}
+.panel.book .wrap>div:first-child{display:contents}
+.panel.book .wrap>div:first-child>h2{order:0}
+.book form,.book .done{order:1}
+.book .under{order:2}.book .boss{order:3}
+.book{scroll-margin-top:-16px}
+.pick.place{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+.pick.place legend{font-size:17px}
+.pick.place label{min-height:60px;padding:8px 26px 8px 10px;gap:0}.pick.place svg{display:none}.pick.place label::after{right:8px;width:14px;height:14px;margin-top:-7px}
+.pick.place label.on::after{box-shadow:inset 0 0 0 4px var(--ink)}
+.book form label{margin-bottom:12px}.book input{min-height:52px}
+.two label{margin-bottom:12px}
+.dawn .bg{height:calc((100vw - 12px) * 1.7778)}
+}
+@media(min-width:1101px){.book{scroll-margin-top:-60px}}
+/* the demo board has its final size before the script runs, so nothing jumps */
+.js .wall .track{min-height:62px}
+@media(max-width:1100px){.js .wall .track{min-height:56px}.js .wall:not(.live) .pane:not(.p1){display:none}}
+
+/* toast */
+.toast{position:fixed;z-index:30;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:14px;width:max-content;max-width:min(520px,calc(100vw - 24px));padding:10px 8px 10px 10px;border:1.5px solid;border-radius:20px;color:#2F3A4D;box-shadow:0 14px 34px -16px rgba(8,16,38,.35),0 2px 8px rgba(8,16,38,.08);transform:translate(-50%,calc(100% + 48px));visibility:hidden;transition:transform .3s cubic-bezier(.2,.8,.2,1),visibility .3s}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast[data-kind=ok]{background:#EEF8F0;border-color:#C2E3C8}.toast[data-kind=info]{background:#E9F0FA;border-color:#B5CCEA}.toast[data-kind=bad]{background:#FBEEEB;border-color:#EFC6BC}
+.toast .ti{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:15px;box-shadow:0 8px 16px -8px rgba(8,16,38,.35)}
+.toast .ti svg{width:32px;height:32px}
+[data-kind=ok] .ti{background:linear-gradient(180deg,#66BD74,#4FA85E)}[data-kind=info] .ti{background:linear-gradient(180deg,#3479E0,#2A68D2)}[data-kind=bad] .ti{background:linear-gradient(180deg,#E0654A,#D2533A)}
+.toast p{flex:1;min-width:0;font-size:18px;line-height:1.35;text-align:left}.toast p b{display:block;font-weight:500}.toast p span{display:block}.toast p span:empty{display:none}
+.toast button{flex:none;width:48px;height:48px;border:0;border-radius:14px;background:none;color:#5C6778;font-size:30px;line-height:1;cursor:pointer}.toast button:hover{background:#fff;color:#2F3A4D}
+.follow:not(.atform) .toast{bottom:calc(88px + env(safe-area-inset-bottom))}
+@media(min-width:1101px){.toast,.follow:not(.atform) .toast{left:auto;right:24px;bottom:24px;transform:translateY(calc(100% + 48px))}.toast.show,.follow:not(.atform) .toast.show{transform:none}}
+@media(prefers-reduced-motion:reduce){.toast{transition:none}}
+@media print{.toast{display:none}}
+
+/* soft buttons: white pill, colored icon circle with a glow */
+.boss .btn.soft{justify-content:flex-start;gap:14px;min-height:68px;padding:8px 26px 8px 10px;color:var(--ink);background:linear-gradient(180deg,#fff,#F4F6FA);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px #D3DAE6,0 10px 20px -12px rgba(8,30,90,.35),0 2px 5px rgba(8,30,90,.08)}
+.soft .chip{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:50%}
+.soft .chip svg{width:26px;height:26px}
+.soft.send .chip{color:#0B6FE8;background:#DCECFF;box-shadow:inset 0 0 0 1.5px #A9CEFA,0 0 16px 3px rgba(31,128,242,.32)}
+.soft.print .chip{color:#15821F;background:#DBFADD;box-shadow:inset 0 0 0 1.5px #A5E8AC,0 0 16px 3px rgba(38,190,60,.32)}
+.boss .btn.soft:hover{background:#fff;filter:none;transform:translateY(-1px)}.boss .btn.soft:active{transform:scale(.97)}
+.boss div{gap:14px}
+@media(max-width:1100px){.sum dl div,.done dl div{grid-template-columns:72px minmax(0,1fr);gap:8px}.sum button{gap:8px}.sum{padding-inline:14px}}
+@media(min-width:1101px){.boss .btn.soft{padding-right:22px}.boss div{gap:12px}}
