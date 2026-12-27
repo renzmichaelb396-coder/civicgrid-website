@@ -9,8 +9,6 @@ pa.forEach(function(e,i){var b=e.querySelector('.nxt,.again');b.onclick=function
 /* show the following button only when no other gold button is on screen */
 var seen=new Set(),fm=document.querySelector('.book'),io=new IntersectionObserver(function(x){x.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});document.documentElement.classList.toggle('follow',!seen.size);document.documentElement.classList.toggle('atform',seen.has(fm))},{rootMargin:'-80px 0px 0px 0px'});
 document.querySelectorAll('main .hero .gold,main .price .gold,.pend .gold,.pans,.book').forEach(function(e){io.observe(e)});
-/* once scrolled, the floating menu pills become one solid bar */
-function past(){document.documentElement.classList.toggle('past',window.scrollY>24)}window.addEventListener('scroll',past,{passive:true});past();
 var m=document.querySelector('.menu'),sh=document.getElementById('sheet');m.onclick=function(){m.setAttribute('aria-expanded',sh.classList.toggle('open'))};sh.onclick=function(){sh.classList.remove('open');m.setAttribute('aria-expanded',false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open')){sh.classList.remove('open');m.setAttribute('aria-expanded',false);m.focus()}});
 var w=document.getElementById('wall');if(w)(function(){/* the wall plays one emergency once, then rests on the finished record */
