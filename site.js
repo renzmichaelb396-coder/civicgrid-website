@@ -9,7 +9,9 @@ ra.forEach(function(e,i){e.firstChild.onclick=function(){show(i)}});
 var hd=pa.map(function(p){return p.querySelector('.head')});
 function fit(){pa.forEach(function(p){p.style.display='flex'});hd.forEach(function(h){h.style.minHeight=''});var m=Math.max.apply(null,hd.map(function(h){return h.offsetHeight}));hd.forEach(function(h){h.style.minHeight=m+'px'});pa.forEach(function(p){p.style.display=''})}
 window.addEventListener('resize',fit);if(document.fonts)document.fonts.ready.then(fit);fit();
-pa.forEach(function(e,i){var b=e.querySelector('.nxt,.again');b.onclick=function(){show((i+1)%pa.length,true)}});show(0)})();
+pa.forEach(function(e,i){var b=e.querySelector('.nxt,.again');b.onclick=function(){show((i+1)%pa.length,true)}});show(0);
+/* a card on the first screen opens its own step */
+document.querySelectorAll('[data-step]').forEach(function(c){c.addEventListener('click',function(){show(+c.dataset.step)})})})();
 /* show the following button only when no other gold button is on screen */
 var seen=new Set(),fm=document.querySelector('.book'),io=new IntersectionObserver(function(x){x.forEach(function(e){e.isIntersecting?seen.add(e.target):seen.delete(e.target)});document.documentElement.classList.toggle('follow',!seen.size);document.documentElement.classList.toggle('atform',seen.has(fm))},{rootMargin:'-80px 0px 0px 0px'});
 document.querySelectorAll('main .hero .gold,main .price .gold,.pend .gold,.pans,.book').forEach(function(e){io.observe(e)});
@@ -17,17 +19,6 @@ document.querySelectorAll('main .hero .gold,main .price .gold,.pend .gold,.pans,
 function past(){document.documentElement.classList.toggle('past',window.scrollY>24)}window.addEventListener('scroll',past,{passive:true});past();
 var m=document.querySelector('.menu'),sh=document.getElementById('sheet');m.onclick=function(){m.setAttribute('aria-expanded',sh.classList.toggle('open'))};sh.onclick=function(){sh.classList.remove('open');m.setAttribute('aria-expanded',false)};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('open')){sh.classList.remove('open');m.setAttribute('aria-expanded',false);m.focus()}});
-var w=document.getElementById('wall');if(w)(function(){/* the wall plays one emergency once, then rests on the finished record */
-var li=[].slice.call(w.querySelectorAll('.stages li')),im=[].slice.call(w.querySelectorAll('.stack img')),p3=w.querySelector('.p3'),pb=document.getElementById('pause'),n=6,t=0;
-function get(e){if(e&&e.dataset.src){e.src=e.dataset.src;delete e.dataset.src}}
-window.addEventListener('load',function(){im.forEach(get)});
-function draw(){get(im[Math.min(n,5)]);get(im[Math.min(n+1,5)]);w.setAttribute('data-s',n);li.forEach(function(e,k){e.className=k===Math.min(n,5)?'now':k<n?'was':''});im.forEach(function(e,k){e.className=k===Math.min(n,5)?'on':''});p3.classList.toggle('on',n===6)}
-function stop(l){clearInterval(t);t=0;pb.textContent=l}
-function tick(){n++;draw();if(n>=6)stop('Replay')}
-function play(){if(n>=6)n=0;draw();t=setInterval(tick,2200);pb.textContent='Pause'}
-w.classList.add('live');pb.hidden=false;pb.onclick=function(){t?stop('Play'):play()};
-if(matchMedia('(prefers-reduced-motion:reduce)').matches){draw();stop('Play')}else play();
-})();
 /* mark the picked choice (works on older phones too) */
 function marks(){document.querySelectorAll('.pick input,.opts input').forEach(function(x){x.parentNode.classList.toggle('on',x.checked)})}
 document.addEventListener('change',marks);document.addEventListener('keydown',function(){document.documentElement.classList.add('kb')});document.addEventListener('pointerdown',function(){document.documentElement.classList.remove('kb')});
