@@ -284,3 +284,107 @@ form .sumh{margin:0 0 6px;text-align:left;font-size:20px;font-weight:500;color:v
 .past .nav .logo{min-height:48px;padding:0 12px}
 .past .nav .btn{min-height:44px;padding:0 20px}
 }
+
+/* panels (2026-12-27): every section in the first screen's frame, one size scale */
+main>.panel.panel{position:relative;isolation:isolate;overflow:hidden;margin:12px;border-radius:40px}
+main>.panel.panel>.wrap{max-width:1416px;margin:auto;padding:96px 52px}
+main>.light.panel{background:#EDF2FA;color:var(--ink)}
+main>.navy.panel{background:#050B1E;color:#fff}
+main>.navy.panel::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(52% 46% at 80% 36%,rgba(47,98,184,.45) 0,rgba(12,40,108,0) 76%),linear-gradient(180deg,#071538,#050B1E)}
+main>.panel.panel h2{font-size:58px;line-height:1.04;max-width:none;margin:0}
+.panel .under,.panel .intro,.panel .ptop p{max-width:52ch;margin-top:16px;font-size:20px;line-height:1.5}
+/* every tap area at least 48px */
+.nav .in .btn,.nav .in .l,.nav .logo,.pause,.fcols nav a,.mail,.faq details a,.sum button{min-height:48px}
+.fcols nav a{min-width:48px}
+.hero .act .btn{min-height:58px}
+.white:hover,.line:hover{background:#EDF2FA;filter:none}
+.pause:hover{background:rgba(6,16,44,.8)}
+/* problems */
+.prob .plist{margin-top:40px;gap:12px}.prob .plist label{background:#fff}.prob .pb b{font-size:24px}
+.prob .keep{max-width:none;border-color:#C9D2E0}
+/* proof */
+main>.proof.panel h2{margin-bottom:40px}
+.proof figcaption{color:#D3E0F5}
+.proof .scene dl{background:#fff;color:var(--ink)}.proof .scene dt{font-size:24px}
+.proof .reg{gap:12px;margin-top:40px;padding-top:0;border:0}
+.proof .reg div{padding:18px 22px;border-radius:20px;background:rgba(255,255,255,.10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.proof .reg dt{color:#D3E0F5}.proof .reg dd{color:#fff;overflow-wrap:anywhere}
+/* try it */
+.demo .intro{color:var(--ink2);padding-inline:0}
+.demo .play{margin-top:40px;padding:16px;border-radius:32px;color:#fff;background:radial-gradient(60% 70% at 80% 30%,#1A3672 0,rgba(16,44,104,0) 80%),linear-gradient(180deg,#0B1C47,#050B1E)}
+.demo .pans.glass{background:rgba(255,255,255,.08)}.demo .pan h3{font-size:24px}.demo .pan .say2{margin-top:8px}
+.demo .pan .do{margin-top:16px;padding-top:0}
+.js .demo .pan{display:none}.js .demo .pan.on{display:flex}
+/* price */
+.panel.price .pgrid{margin-top:40px;gap:48px;align-items:start}.price .qh{font-size:24px}.price .ask fieldset:first-child legend{padding-top:0}
+/* how we start */
+.start .path{margin-top:40px;gap:12px}.start .path::before{display:none}
+.start .path li{padding:24px;border-radius:24px;background:#fff}
+.start .path .n{box-shadow:none}.start .path h3{margin-top:20px;font-size:24px}
+/* founder */
+.panel.founder .wrap{grid-template-columns:minmax(0,1fr) 290px 290px;column-gap:24px;row-gap:40px;align-items:start}
+.founder.panel h2{grid-column:1/-1}
+.founder .who>p:first-child{margin-top:0}.founder .who p{max-width:52ch;font-size:20px}.founder .who .sig{font-size:24px}
+.founder .sig span,.founder figcaption{color:#D3E0F5}
+.founder .face{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover}
+/* questions */
+.panel.faq .wrap{grid-template-columns:minmax(0,1fr);gap:40px}
+.faq details{margin-top:12px;padding:0 24px;border:0;border-radius:20px;background:#fff}
+.faq details:first-child{margin-top:0}.faq details:last-child{border:0}
+.faq summary{font-size:21px}.faq details p{max-width:70ch}
+.faq summary::after{width:36px;height:36px;border-radius:50%;background-color:#EDF2FA;background-size:16px 2px,2px 16px}
+.faq details[open]>summary::after{background:#EDF2FA linear-gradient(currentColor,currentColor) center/16px 2px no-repeat}
+/* book */
+.panel.book .wrap{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px}
+.book .next{margin-top:32px}.book .next strong{color:#fff;font-size:24px}.book .next p,.book .under{color:#D3E0F5}
+.book .next .n{background:#fff;color:var(--ink)}
+.book form{background:#fff;color:var(--ink);box-shadow:0 40px 80px -40px rgba(0,6,30,.85)}
+.book .done,.book .boss{color:var(--ink)}.book .boss p{color:var(--ink2)}.book .done h3{font-size:24px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two label{display:flex;flex-direction:column}.two input{margin-top:auto}
+.more-q{margin:0 0 10px;border-radius:18px;background:#EDF2FA}
+.more-q>summary{min-height:56px;padding:10px 16px;font-size:18px;letter-spacing:0}
+.more-q .pick{margin:0 0 10px;padding:0 12px}
+.dawnbg>.bg{position:absolute;left:0;right:0;bottom:0;height:460px;z-index:-2;display:block;-webkit-mask-image:linear-gradient(180deg,transparent,#000 46%);mask-image:linear-gradient(180deg,transparent,#000 46%)}
+.dawnbg>.bg img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+main>.dawnbg.navy.panel::before{background:radial-gradient(44% 40% at 82% 22%,rgba(47,98,184,.6) 0,rgba(12,40,108,0) 76%)}
+main>.dawnbg.navy.panel>.wrap{padding-bottom:210px}
+/* companies page and not found */
+main>.hero.small.panel>.wrap{padding:150px 52px 96px}
+.gets .rows li{margin-top:12px;padding:22px 24px;border:0;border-radius:20px;background:#fff}
+.gets .rows li:first-child{margin-top:0}.gets .rows li:last-child{border:0}.gets .rows h3{font-size:24px}
+.lost{margin:12px;border-radius:40px;min-height:calc(100vh - 24px)}
+@media(min-width:1101px){.start .path{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:1100px){
+main>.panel.panel{margin:6px;border-radius:30px}
+main>.panel.panel>.wrap{padding:56px 14px}
+main>.panel.panel h2{font-size:38px;padding-inline:4px}
+.panel .under,.panel .intro,.panel .ptop p{margin-top:12px;padding-inline:4px;font-size:18px}
+.lost{margin:6px;border-radius:30px;min-height:calc(100vh - 12px)}
+.prob .plist{margin-top:24px;gap:10px}.prob .pb b{font-size:21px}
+main>.proof.panel h2{margin-bottom:24px}.proof .scene dt{font-size:21px}.proof .reg{margin-top:12px;gap:10px}.proof .reg div{padding:14px}
+.demo .play{margin-top:24px;padding:8px;border-radius:24px}.demo .pan h3{font-size:21px}
+.panel.price .pgrid{margin-top:24px;gap:24px}.price .qh{font-size:21px}
+.start .path{max-width:none;margin-top:24px;gap:10px}
+.start .path li{padding:16px 16px 16px 68px}.start .path li:not(:last-child)::before{display:none}
+.start .path .n{position:absolute;left:16px;top:16px}.start .path h3{margin-top:4px;font-size:21px}
+.panel.founder .wrap{grid-template-columns:1fr 1fr;column-gap:10px;row-gap:20px}.founder .face{height:auto}.founder .who p{font-size:18px}.founder .who .sig{font-size:21px}
+.panel.faq .wrap{gap:24px}.faq details{margin-top:10px;padding:0 16px}.faq summary{font-size:19px}
+.panel.book .wrap{grid-template-columns:minmax(0,1fr);gap:20px}
+.book .under{margin-top:12px}
+.gets .rows li{margin-top:10px;padding:16px}.gets .rows h3{font-size:21px}
+main>.hero.small.panel>.wrap{padding:110px 14px 56px}
+.dawnbg>.bg{height:340px}
+main>.dawnbg.navy.panel>.wrap{padding-bottom:170px}
+}
+@media(max-width:599px){
+.two{grid-template-columns:minmax(0,1fr);gap:0}
+.dawnbg>.bg img{object-position:50% 60%}
+.book form{padding:18px 14px}
+}
+
+.fcols .logo{min-height:48px}
+@media(max-width:1100px){.proof .reg dd{font-size:18px;white-space:nowrap}}
+@media(max-width:350px){.proof .reg{grid-template-columns:minmax(0,1fr)}}
+.lost .logo{display:inline-flex;min-height:48px}
+@media(max-width:599px){.founder video,.founder .face{grid-column:1/-1}.founder .face{aspect-ratio:1}}
+@media(min-width:1101px) and (max-width:1300px){.scene{align-items:center}.scene figure{grid-area:1/1/2/8}.scene dl{margin:0 0 0 20px}}
