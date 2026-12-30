@@ -118,6 +118,8 @@ input[aria-invalid="true"]{border-color:var(--bad)}
 .seg button:hover{background:var(--surface-2)}
 .seg button[aria-pressed="true"]{background:var(--primary-50);border-color:var(--primary);color:var(--primary)}
 .hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.media-btns{display:flex;gap:8px;margin-top:6px}
+.media-btns .btn{flex:1 1 0;min-width:0}
 
 /* badges (UI law: outline, status pairs) */
 .badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid;white-space:nowrap}
@@ -733,8 +735,13 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <div id="pAddBox" hidden></div>
             </div>
             <div>
-              <label for="pMedia">Photos or video</label>
-              <input id="pMedia" type="file" accept="image/*,video/*" multiple>
+              <div class="label">Photos or video</div>
+              <div class="media-btns">
+                <button type="button" class="btn btn-outline btn-sm" id="pCamBtn"><svg class="i sm"><use href="#i-camera"/></svg>Take photo</button>
+                <button type="button" class="btn btn-outline btn-sm" id="pGalBtn">From gallery</button>
+              </div>
+              <input id="pCam" type="file" accept="image/*" capture="environment" hidden>
+              <input id="pMedia" type="file" accept="image/*,video/*" multiple hidden>
               <div class="hint" id="pMediaHint">Optional. Attach what the crew can see.</div>
             </div>
             <button class="btn btn-primary" type="submit" id="pSend">Send to TCR</button>
@@ -765,8 +772,13 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <textarea id="pUpdNote" rows="3" placeholder="For example: one lane open, tow truck on the way." aria-describedby="pUpdErr"></textarea>
             </div>
             <div>
-              <label for="pUpdMedia">Add photos or video</label>
-              <input id="pUpdMedia" type="file" accept="image/*,video/*" multiple>
+              <div class="label">Add photos or video</div>
+              <div class="media-btns">
+                <button type="button" class="btn btn-outline btn-sm" id="pUpdCamBtn"><svg class="i sm"><use href="#i-camera"/></svg>Take photo</button>
+                <button type="button" class="btn btn-outline btn-sm" id="pUpdGalBtn">From gallery</button>
+              </div>
+              <input id="pUpdCam" type="file" accept="image/*" capture="environment" hidden>
+              <input id="pUpdMedia" type="file" accept="image/*,video/*" multiple hidden>
               <div class="hint" id="pUpdHint">Optional.</div>
             </div>
             <div class="err" id="pUpdErr" hidden>Write a short update or add a photo.</div>
@@ -1248,7 +1260,7 @@ function go(v){
  document.querySelectorAll(".nav button").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  $("pageTitle").textContent=VIEWS[v];
  RENDER[v]();
- closeMenu();window.scrollTo(0,0);
+ closeMenu();window.scrollTo(0,0);fitPhones();
  try{history.replaceState(null,"","#"+v)}catch(e){}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
@@ -1342,7 +1354,25 @@ function setPType(t){pType=t;$("pType").querySelectorAll("button").forEach(x=>x.
 $("pType").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setPType(b.dataset.t)});
 $("pSub").addEventListener("change",()=>syncExtras("p",pType,true));
 $("pExtras").addEventListener("change",e=>{if(e.target.id==="pL3")syncExtras("p",pType,false)});
-$("pMedia").addEventListener("change",()=>{const n=$("pMedia").files.length;$("pMediaHint").textContent=n?`${n} file${n>1?"s":""} attached.`:"Optional. Attach what the crew can see."});
+/* photos: "Take photo" opens the phone camera (capture), "Choose from gallery" opens the picker. Both add to one list per form. */
+const media={p:[],u:[]};
+function mediaWire(key,camBtn,camIn,galBtn,galIn,hintId,empty,after){
+ const hint=()=>{const n=media[key].length;$(hintId).textContent=n?`${n} file${n>1?"s":""} attached.`:empty};
+ [[camBtn,camIn],[galBtn,galIn]].forEach(([b,i])=>{
+  $(b).addEventListener("click",()=>$(i).click());
+  $(i).addEventListener("change",()=>{media[key].push(...$(i).files);$(i).value="";hint();if(media[key].length&&after)after()})})}
+mediaWire("p","pCamBtn","pCam","pGalBtn","pMedia","pMediaHint","Optional. Attach what the crew can see.");
+/* on a desktop screen the whole phone must fit in the window: shrink it (keeps the real phone shape); the form scrolls inside it */
+function fitPhones(){
+ document.querySelectorAll(".phone").forEach(ph=>{
+  ph.style.zoom="";
+  if(window.innerWidth<768)return;
+  const r=ph.getBoundingClientRect();if(!r.height)return;
+  const top=r.top+window.scrollY,z=Math.max(0.55,Math.min(1,(window.innerHeight-top-16)/r.height));
+  if(z<1)ph.style.zoom=z.toFixed(3)})}
+window.addEventListener("resize",fitPhones);
+window.addEventListener("load",fitPhones);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitPhones);
 $("pAgain").addEventListener("click",()=>{doneWaiting=false;pShow("home");window.scrollTo(0,0)});
 syncDir();
 
@@ -1360,7 +1390,7 @@ function pGoPage(n){pPage=n;[1,2,3].forEach(k=>$("pPg"+k).hidden=k!==n);
 function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pStarted=false;renderPMap(null);
  clearTimeout(gps.timer);gps.applied=null;gps.base=null;gps.state="idle";gpsMark(false);gpsRender();
  $("pType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));fillSub("p",null);syncPCause(true);
- $("pMediaHint").textContent="Optional. Attach what the crew can see.";syncDmg();$("pAddBox").hidden=true;syncDir();fillPResp()}
+ media.p.length=0;$("pMediaHint").textContent="Optional. Attach what the crew can see.";syncDmg();$("pAddBox").hidden=true;syncDir();fillPResp()}
 function fillPResp(){opts($("pVeh"),Object.values(PV));$("pVeh").value=PV[shift.post]||"01";$("pCrewTxt").value=shift.crew.map(pcName).join(", ")}
 $("pCiBtn").addEventListener("click",()=>{const l=$("pCiList"),o=l.hidden;l.hidden=!o;$("pCiBtn").setAttribute("aria-expanded",String(o))});
 $("pCiList").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;
@@ -1527,7 +1557,7 @@ $("pForm").addEventListener("submit",e=>{
  const dmg=$("pDmg").value,crash=pType==="Road Crash";
  const rep={t:new Date(),sec:$("pSection").value,zone:pZoneVal(),km:parseKm($("pKm").value),dir:$("pDir").value,type:pType,sub:subOf("p",pType),l3:ex.l3,spec:ex.spec,tire:ex.tire,
   loc:$("pLoc").value,sloc:sl.disabled||sl.selectedIndex===0?"":sl.value,det:$("pDet").value,wx:$("pWx").value,post:shift.post,by:shiftBy(),crew:[...shift.crew],
-  files:[...$("pMedia").files].map(f=>f.name),locNote:gpsNote(),deploy:$("pDeploy").value,pv:$("pVeh").value,
+  files:media.p.map(f=>f.name),locNote:gpsNote(),deploy:$("pDeploy").value,pv:$("pVeh").value,
   cause:crash?{main:$("pCMain").value,sub:$("pCSubW").hidden?"":$("pCSub").value,spec:""}:{main:"",sub:"",spec:""},
   dmg:{yes:dmg===""?null:dmg==="Yes",what:dmg==="Yes"?$("pDmgWhat").value.trim():""},
   counts:{veh:pVehs.length,inj:pPeople.filter(p=>p.cat==="Injured").length,fat:pPeople.filter(p=>p.cat==="Fatality").length,med:pPeople.filter(p=>p.cat==="Medical Case").length},
@@ -1590,16 +1620,16 @@ function renderMine(){
 let updId=null;
 $("pMine").addEventListener("click",e=>{const b=e.target.closest("[data-upd]");if(!b)return;const i=incidents.find(x=>x.id===b.dataset.upd);if(!i)return;
  updId=i.id;$("pUpdId").textContent=i.id;$("pUpdSub").textContent=`${i.type}${i.sub?` · ${i.sub}`:""} · km ${chain(i.km)} · ${i.dir}`;
- $("pUpd").reset();$("pUpdErr").hidden=true;$("pUpdHint").textContent="Optional.";
+ $("pUpd").reset();media.u.length=0;$("pUpdErr").hidden=true;$("pUpdHint").textContent="Optional.";
  pShow("upd");$("pUpdNote").focus()});
-$("pUpdMedia").addEventListener("change",()=>{const n=$("pUpdMedia").files.length;$("pUpdHint").textContent=n?`${n} file${n>1?"s":""} attached.`:"Optional.";if(n)$("pUpdErr").hidden=true});
+mediaWire("u","pUpdCamBtn","pUpdCam","pUpdGalBtn","pUpdMedia","pUpdHint","Optional.",()=>{$("pUpdErr").hidden=true});
 $("pUpdBack").addEventListener("click",()=>pShow("home"));
 function applyUpdate(j,sentAt){const i=incidents.find(x=>x.id===j.id);if(!i)return;
  if(j.note)i.notes.push({t:j.saved,who:j.by,text:j.note});
  if(j.files.length)i.media.push(...j.files);
  i.log.push({t:j.saved,who:j.by,what:`Patrol update${j.note?`: ${j.note}`:""}${j.files.length?` (${j.files.length} media file${j.files.length>1?"s":""} added)`:""}${sentAt?`. Saved offline at ${mil(j.saved)}, sent ${mil(sentAt)}`:""}`});
  i.log.sort((a,b)=>a.t-b.t)}
-$("pUpd").addEventListener("submit",e=>{e.preventDefault();const note=$("pUpdNote").value.trim(),files=[...$("pUpdMedia").files].map(f=>f.name);
+$("pUpd").addEventListener("submit",e=>{e.preventDefault();const note=$("pUpdNote").value.trim(),files=media.u.map(f=>f.name);
  if(!note&&!files.length){$("pUpdErr").hidden=false;$("pUpdNote").focus();return}
  const btn=$("pUpdSend"),job={kind:"update",id:updId,note,files,saved:new Date(),by:shiftBy()},wasOffline=offline;
  btn.disabled=true;btn.innerHTML=`${ico("loader","i sm spin")}${wasOffline?"Saving on phone…":"Sending…"}`;
