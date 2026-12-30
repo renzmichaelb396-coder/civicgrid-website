@@ -513,6 +513,49 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 #incBody .sect-st{margin-left:auto;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
 #incBody .card.is-ok .sect-st{color:var(--ok)} #incBody .card.is-no .sect-st{color:#b45309}
 #incBody .band.final{background:var(--ok-bg);color:var(--ok);border-color:#86efac;box-shadow:0 4px 12px -6px rgba(21,128,61,.4)}
+/* v19 dashboard and reports: one card per section, icon and line under each title */
+.dmain{background:#eaeff8;border-radius:22px;padding:20px;gap:20px}
+.dtop,.dtiles,.kpis{gap:20px}
+.tile,.kpi,#v-reports .card{background:#fff;border:1px solid #dfe6f2;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 24px -14px rgba(15,23,42,.28)}
+.tile{padding:16px;gap:12px}
+.tile h3,#v-reports .card h2{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ink)}
+.tile h3{font-size:14px;line-height:1.25;min-height:46px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dtiles .tile h3{min-height:58px}
+.kpi{position:relative;padding:16px 18px 16px 72px;gap:3px}
+.kpi .ci{position:absolute;left:18px;top:18px}
+.kpi.bad{border-left:4px solid var(--bad)} .kpi.bad .ci{background:#fef2f2;color:var(--bad)}
+.dmain .ci,#v-reports .ci{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--primary-50);color:var(--primary);flex:none}
+.dmain .ci svg,#v-reports .ci svg{width:18px;height:18px}
+#v-reports .card>.card-h:first-child{padding-bottom:14px;border-bottom:1px solid var(--line)}
+#v-reports .cols-2{gap:20px}
+#v-reports>.card+.cols-2,#v-reports>.sheetset{margin-top:20px!important}
+.sheetset{background:#eaeff8;border-radius:22px;padding:20px;display:grid;gap:20px}
+.sheetset .card+.card{margin-top:0}
+.sheetset .cols-2{align-items:start}
+.sheetset .sheet-h{margin-bottom:0}
+.xb{background:#fff;border:1.5px solid currentColor;min-height:40px;padding:6px 14px;font-size:14px;font-weight:700;box-shadow:0 2px 6px -2px rgba(15,23,42,.25)}
+.xb svg.i{width:24px;height:24px}
+.xb.xls{color:#107c41} .xb.csv{color:#1d4ed8} .xb.pdf{color:#b91c1c}
+.xb.xls:hover:not(:disabled){background:#ecfdf3} .xb.csv:hover:not(:disabled){background:#eff6ff} .xb.pdf:hover:not(:disabled){background:#fef2f2}
+/* v19 phone: one large button, where the crew is, and what is still needed */
+.phone .now,.phone .wait-b{min-height:52px;font-size:16px}
+.phone .wait-b{background:#eef2f9;color:var(--primary);border:1.5px dashed #9fb3d9;box-shadow:none}
+.phone .wait-b:hover:not(:disabled){background:#e3e9f5}
+.phone .cimenu .ci-l button{min-height:52px;font-size:16px;border-radius:8px}
+.phone .cimenu .ci-l{padding:8px 16px 0}
+.pfoot>.bigb{display:flex;margin:6px 14px 0;width:calc(100% - 28px)}
+.pstat{margin:8px 14px 0;font-size:12px;line-height:1.35;color:var(--ink-2)}
+.pstat b{color:var(--ok)} .pstat.need b{color:#b45309}
+.pwhere{display:flex;gap:4px;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--line);font-size:11.5px;font-weight:600;color:var(--muted)}
+.pwhere span{flex:1 1 auto;text-align:center;padding:4px 6px;border-radius:999px;white-space:nowrap}
+.pwhere span.on{background:var(--primary);color:#fff}
+.pwhere span.past{background:var(--ok-bg);color:var(--ok)}
+#pUpd{flex:1 0 auto}
+#pUpd>.row-btns{position:sticky;bottom:0;z-index:3;margin:auto -16px -16px;padding:10px 16px;background:#f7f9fc;border-top:1px solid var(--line);flex-wrap:nowrap}
+#pUpd>.row-btns #pUpdSend{flex:1}
+/* presenter's guide: only with ?p=1 in the address */
+.glow{outline:4px solid #f6b80c!important;outline-offset:3px;border-radius:8px;box-shadow:0 0 0 8px rgba(246,184,12,.3),0 0 26px 6px rgba(246,184,12,.75)!important;animation:glow 1.1s ease-in-out infinite alternate}
+@keyframes glow{from{outline-color:#f6b80c}to{outline-color:#fde68a}}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -530,6 +573,9 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+  <symbol id="i-xls" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v5M14 2l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2M14 2v5h5"/><rect x="1" y="10" width="17" height="9" rx="1.8" fill="currentColor" stroke="none"/><text x="9.5" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#fff" stroke="none">XLS</text></symbol>
+  <symbol id="i-csv" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v5M14 2l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2M14 2v5h5"/><rect x="1" y="10" width="17" height="9" rx="1.8" fill="currentColor" stroke="none"/><text x="9.5" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#fff" stroke="none">CSV</text></symbol>
+  <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H7a2 2 0 0 0-2 2v5M14 2l5 5v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2M14 2v5h5"/><rect x="1" y="10" width="17" height="9" rx="1.8" fill="currentColor" stroke="none"/><text x="9.5" y="17" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" font-weight="700" fill="#fff" stroke="none">PDF</text></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
   <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.22-8.56"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
@@ -709,6 +755,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             </div>
             <div class="pnav" id="pHomeBar"><button type="button" class="home" id="pHomeBtn2" aria-label="Home" aria-current="page"><svg class="i"><use href="#i-home"/></svg>Home</button></div>
           </div>
+          <div class="pwhere" id="pWhere" hidden><span>1 Location</span><span>2 Incident Info</span><span>3 Vehicle, Injured</span></div>
           <form class="phone-body" id="pForm" novalidate hidden>
            <div id="pPg1" class="ppg">
             <div class="pgrp"><div class="gl">Respondent</div>
@@ -808,8 +855,9 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
            </div>
           </form>
           <div class="pfoot" id="pNav" hidden>
-            <button class="btn btn-primary now" type="submit" form="pForm" id="pSend" hidden>Send to TCR</button>
-            <div class="pnav">
+            <div class="pstat" id="pStat" aria-live="polite"></div>
+            <button class="btn btn-primary bigb now" type="submit" form="pForm" id="pSend" hidden>Send to TCR</button>
+            <div class="pnav" id="pNavRow">
             <button type="button" class="home" id="pHomeBtn" aria-label="Home"><svg class="i"><use href="#i-home"/></svg>Home</button>
             <button type="button" class="btn btn-outline btn-sm" id="pBack"><svg class="i sm"><use href="#i-back"/></svg>Back</button>
             <span class="sp"></span>
@@ -916,15 +964,15 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
         <div class="dmain">
           <div class="kpis" id="dKpis"></div>
           <div class="dtop">
-            <div class="tile"><h3>Incidents by type · sample week</h3><svg class="ch" id="dLine" viewBox="0 0 560 230" role="img" aria-label="Incidents per day by type"></svg><div class="legend" id="dLineLg" style="margin:0"></div></div>
-            <div class="tile"><h3>Incident Heat Map</h3><div class="map-wrap" style="border:0"><svg id="dMap" viewBox="0 0 590 740" role="group" aria-label="Incident heat map with live incident pins" preserveAspectRatio="xMidYMid meet" style="height:300px"></svg></div><div class="cap">Shaded by the sample week's incidents per loop; numbered pins are live incidents. Tap a pin to open it.</div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Incidents by type · sample week</h3><svg class="ch" id="dLine" viewBox="0 0 560 230" role="img" aria-label="Incidents per day by type"></svg><div class="legend" id="dLineLg" style="margin:0"></div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Incident Heat Map</h3><div class="map-wrap" style="border:0"><svg id="dMap" viewBox="0 0 590 740" role="group" aria-label="Incident heat map with live incident pins" preserveAspectRatio="xMidYMid meet" style="height:300px"></svg></div><div class="cap">Shaded by the sample week's incidents per loop; numbered pins are live incidents. Tap a pin to open it.</div></div>
           </div>
           <div class="dtiles">
-            <div class="tile"><h3>Finalized within 2 hours</h3><svg class="ch" id="dDonut" viewBox="0 0 160 160" role="img"></svg><div class="cap" style="text-align:center">Sample week</div></div>
-            <div class="tile"><h3>Average response time</h3><svg class="ch" id="dResp" viewBox="0 0 200 140" role="img"></svg><div class="cap">Minutes from dispatch to arrival, by day</div></div>
-            <div class="tile"><h3>Incident Type</h3><svg class="ch" id="dBar" viewBox="0 0 200 150" role="img"></svg><div class="cap">Sample week</div></div>
-            <div class="tile"><h3>Incidents by loop</h3><div id="dLoops" style="display:flex;flex-direction:column;gap:8px"></div></div>
-            <div class="tile"><h3>Road crash causes</h3><div id="dCause" style="display:flex;flex-direction:column;gap:8px"></div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-check-c"/></svg></span>Finalized within 2 hours</h3><svg class="ch" id="dDonut" viewBox="0 0 160 160" role="img"></svg><div class="cap" style="text-align:center">Sample week</div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>Average response time</h3><svg class="ch" id="dResp" viewBox="0 0 200 140" role="img"></svg><div class="cap">Minutes from dispatch to arrival, by day</div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-file"/></svg></span>Incident Type</h3><svg class="ch" id="dBar" viewBox="0 0 200 150" role="img"></svg><div class="cap">Sample week</div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-road"/></svg></span>Incidents by loop</h3><div id="dLoops" style="display:flex;flex-direction:column;gap:8px"></div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-alert"/></svg></span>Road crash causes</h3><div id="dCause" style="display:flex;flex-direction:column;gap:8px"></div></div>
           </div>
         </div>
       </div>
@@ -933,6 +981,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
     <!-- REPORTS -->
     <section id="v-reports" class="view" hidden>
       <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-search"/></svg></span>Filters and export</h2></div>
         <div class="grid-f" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))">
           <div><label for="rFrom">From</label><input id="rFrom" type="date"></div>
           <div><label for="rTo">To</label><input id="rTo" type="date"></div>
@@ -946,59 +995,73 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
         <div class="card-h" style="margin:16px 0 0">
           <span id="rCount" class="sub"></span>
           <div class="row-btns">
-            <button class="btn btn-outline btn-sm" data-export="Excel"><svg class="i sm"><use href="#i-down"/></svg>Excel</button>
-            <button class="btn btn-outline btn-sm" data-export="CSV"><svg class="i sm"><use href="#i-down"/></svg>CSV</button>
-            <button class="btn btn-outline btn-sm" data-export="PDF"><svg class="i sm"><use href="#i-down"/></svg>PDF</button>
+            <button class="btn xb xls" data-export="Excel"><svg class="i"><use href="#i-xls"/></svg>Excel</button>
+            <button class="btn xb csv" data-export="CSV"><svg class="i"><use href="#i-csv"/></svg>CSV</button>
+            <button class="btn xb pdf" data-export="PDF"><svg class="i"><use href="#i-pdf"/></svg>PDF</button>
           </div>
         </div>
       </div>
       <div class="cols-2" style="margin-top:16px">
         <div class="card">
-          <div class="card-h"><h2>When incidents happen</h2><span class="sub">Sample week · 178 incidents</span></div>
+          <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>When incidents happen</h2><span class="sub">Sample week · 178 incidents</span></div>
           <div class="heat" id="heat"></div>
           <div class="scale"><span>Fewer</span><span class="bar"></span><span>More</span></div>
         </div>
         <div class="card">
-          <div class="card-h"><h2>Where incidents happen</h2><span class="sub">By loop · the same 178 incidents</span></div>
+          <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Where incidents happen</h2><span class="sub">By loop · the same 178 incidents</span></div>
           <div class="kmbars" id="kmheat"></div>
         </div>
       </div>
-      <div class="card" style="margin-top:16px">
-        <div class="card-h"><div><h2>Patrol crew shift report</h2><div class="sub">Sample layout based on NLEX's form, to be agreed in Phase 1. It lists every incident the crew attended.</div></div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
+      <div class="sheetset">
+      <div class="card">
+        <div class="card-h"><div><h2><span class="ci"><svg class="i"><use href="#i-file"/></svg></span>Patrol crew shift report</h2><div class="sub">Sample layout based on NLEX's form, to be agreed in Phase 1. It lists every incident the crew attended.</div></div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
         <div class="sheet-h" id="srHead"></div>
-        <h3 class="h3 sheet-t">Intervention details</h3>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-alert"/></svg></span>Intervention details</h2></div>
         <div class="tbl"><table class="sheet wide">
           <thead><tr><th>SOE</th><th>EOE</th><th>Event type</th><th>Direction</th><th>Lane</th><th>Location</th><th>Vehicle make/type · plate no.</th><th>Remarks / action taken</th><th class="c">ERTS</th><th class="c">EMS</th><th class="c">INV</th><th>Events no.</th><th class="c">Responder 1st</th><th class="c">Back-up</th></tr></thead>
           <tbody id="shift"></tbody>
         </table></div>
         <div class="hint">SOE: start of event · EOE: end of event · ERTS: emergency roadside towing services (NLEX form legend). Lane is on NLEX's form but not in the TOR incident fields: to align with NLEX.</div>
-        <div class="cols-2" style="margin-top:4px">
-          <div>
-            <h3 class="h3 sheet-t">Stationary <span class="badge b-gray">Entered by crew</span></h3>
+        </div>
+      <div class="cols-2">
+          <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Stationary <span class="badge b-gray">Entered by crew</span></h2></div>
+        
             <table class="sheet"><thead><tr><th>Location</th><th>Start</th><th>End</th></tr></thead><tbody id="srStat"></tbody></table>
           </div>
-          <div>
-            <h3 class="h3 sheet-t">Summary of activities</h3>
+          <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Summary of activities</h2></div>
+        
             <table class="sheet"><thead><tr><th>Activity</th><th class="c">Count</th></tr></thead><tbody id="srSum"></tbody></table>
             <div class="hint">"—" means no matching incident type in NLEX's list yet: to align with NLEX.</div>
           </div>
         </div>
-        <h3 class="h3 sheet-t">Checked by</h3>
+        <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-check-c"/></svg></span>Checked by</h2></div>
         <div class="signbox">Supervisor / Sector Head<div class="sub">Not checked yet</div></div>
-        <h3 class="h3 sheet-t" style="margin-top:24px">Page 2 · Odometer <span class="badge b-gray">Entered by crew</span></h3>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>Page 2 · Odometer <span class="badge b-gray">Entered by crew</span></h2></div>
         <table class="sheet"><thead><tr><th></th><th>Time</th><th>Odo reading</th><th>Checked by</th></tr></thead><tbody id="srOdo"></tbody></table>
-        <h3 class="h3 sheet-t">Apprehension details <span class="badge b-gray">Entered by crew</span></h3>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-lock"/></svg></span>Apprehension details <span class="badge b-gray">Entered by crew</span></h2></div>
         <div class="tbl"><table class="sheet">
           <thead><tr><th>Time</th><th>Ref no.</th><th>Plate no.</th><th>Vehicle type</th><th>Gender</th><th>Location</th><th>Action taken</th><th>Remarks</th></tr></thead>
           <tbody id="srAppr"></tbody>
         </table></div>
-        <h3 class="h3 sheet-t" style="margin-top:24px">Credit points per crew member <span class="badge b-info">Proposed</span></h3>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-users"/></svg></span>Credit points per crew member <span class="badge b-info">Proposed</span></h2></div>
         <div class="tbl"><table>
           <thead><tr><th>Crew member</th><th class="c">Incidents</th><th class="c">Credit points</th></tr></thead>
           <tbody id="credit"></tbody>
         </table></div>
         <div class="note-line" style="margin:16px 0 0"><svg class="i sm"><use href="#i-info"/></svg><span>Proposed scoring: road crash 3 points, breakdown or security 2, other incidents 1, credited to every crew member on board. NLEX sets the final scoring.</span></div>
-        <div class="row-btns" style="margin-top:16px"><button class="btn btn-outline btn-sm" data-export="Shift report PDF"><svg class="i sm"><use href="#i-down"/></svg>Shift report (PDF)</button></div>
+        <div class="row-btns" style="margin-top:16px"><button class="btn xb pdf" data-export="Shift report PDF"><svg class="i"><use href="#i-pdf"/></svg>Shift report (PDF)</button></div>
+      </div>
       </div>
     </section>
 
@@ -1284,7 +1347,7 @@ const RENDER={login:()=>renderLogin(),patrol:()=>{if(!pStarted)fillPResp();pShow
 function setViewer(k){viewer=VIEWERS[k];$("avatar").textContent=viewer.ini;$("viewAs").value=k;$("nxWho").textContent=`${viewer.name} · ${viewer.title}`}
 opts($("viewAs"),[]);$("viewAs").innerHTML=Object.values(VIEWERS).map(v=>`<option value="${v.key}">${v.title} · ${v.name}</option>`).join("");
 $("viewAs").addEventListener("change",()=>{setViewer($("viewAs").value);
- if(!VIEW_OK[currentView].includes(viewer.key))go(Object.keys(VIEW_OK).find(x=>VIEW_OK[x].includes(viewer.key)));else RENDER[currentView]()});
+ if(!VIEW_OK[currentView].includes(viewer.key))go(Object.keys(VIEW_OK).find(x=>VIEW_OK[x].includes(viewer.key)));else{RENDER[currentView]();tourSync()}});
 function go(v){
  if(!VIEWS[v])v="patrol";
  if(!VIEW_OK[v].includes(viewer.key))setViewer(VIEW_DEFAULT[v]);
@@ -1293,7 +1356,7 @@ function go(v){
  document.querySelectorAll(".nav button").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  $("pageTitle").textContent=VIEWS[v];
  RENDER[v]();
- closeMenu();window.scrollTo(0,0);fitPhones();
+ closeMenu();window.scrollTo(0,0);fitPhones();tourSync();
  try{history.replaceState(null,"","#"+v)}catch(e){}
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b){e.preventDefault();go(b.dataset.go)}});
@@ -1413,14 +1476,16 @@ syncDir();
 let pSawInj=false,pPage=1,pStarted=false,pTab="veh",pVehs=[],pPeople=[];
 function pShow(s){const H={home:"pHome",form:"pForm",done:"pDone",upd:"pUpd"};
  Object.entries(H).forEach(([k,id])=>$(id).hidden=k!==s);
- $("pNav").hidden=s!=="form";$("pStrip").hidden=s!=="form";$("pMineBox").hidden=s!=="home";
+ $("pNav").hidden=s!=="form";$("pStrip").hidden=s!=="form";$("pWhere").hidden=s!=="form";$("pMineBox").hidden=s!=="home";
  if(s!=="upd")closeUpd();
  if(s==="home")renderResume();
  if(s==="form")pGoPage(pPage)}
 function renderResume(){let r=$("pResume");if(!r){r=document.createElement("button");r.type="button";r.id="pResume";r.className="btn btn-outline";r.addEventListener("click",()=>pShow("form"));$("pHome").insertBefore(r,$("pHomeBar"))}
  r.hidden=!pStarted;r.textContent=`Continue the ${pType?typeNx(pType):"open"} incident`}
 function pGoPage(n){pPage=n;[1,2,3].forEach(k=>$("pPg"+k).hidden=k!==n);
- $("pBack").hidden=n===1;$("pNext").hidden=false;$("pSend").hidden=n===1;$("pNext").className=n===1?"btn btn-nx btn-sm now":"btn btn-outline btn-sm";if(n===3)renderPTab();saveDraft()}
+ $("pBack").hidden=n===1;$("pNext").hidden=false;$("pSend").hidden=n===1;if(n===2){const sb=$("pSend");sb.disabled=true;setTimeout(()=>{sb.disabled=false},450)}
+ if(n===1)$("pNav").insertBefore($("pNext"),$("pNavRow"));else{$("pNavRow").insertBefore($("pNext"),$("pSave"));$("pNext").className="btn btn-outline btn-sm"}
+ [...$("pWhere").children].forEach((x,k)=>{x.className=k+1===n?"on":k+1<n?"past":""});if(n===3)renderPTab();saveDraft()}
 function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pSawInj=false;pStarted=false;renderPMap(null);
  clearTimeout(gps.timer);gps.applied=null;gps.base=null;gps.state="idle";gpsMark(false);gpsRender();
  $("pType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));fillSub("p",null);syncPCause(true);
@@ -2246,11 +2311,12 @@ function renderShift(){const post=$("crew").value,list=incidents.filter(i=>i.pos
 const WEEK={days:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
  series:[["Road Crash","#dc2626",[5,6,4,7,6,8,5]],["Breakdown","#f59e0b",[11,13,12,14,12,15,11]],["Security","#2563eb",[3,4,4,5,3,4,4]],["Others","#64748b",[2,3,3,4,3,4,3]]],
  resp:[14,12,13,11,12,10,11],within2h:65,causes:[["Human Error",62,"#dc2626"],["Vehicle Error",24,"#f59e0b"],["Road Error",9,"#2563eb"],["Others",5,"#64748b"]]};
+const KI=n=>`<span class="ci">${ico(n,"i")}</span>`;
 function renderDash(){
  const act=incidents.filter(i=>!isDone(i));
- $("dKpis").innerHTML=`<div class="kpi"><span class="label">Open now</span><b>${act.length}</b><span class="sub">From the live incident list</span></div>
-  <div class="kpi bad"><span class="label">Open over 2 hours</span><b>${act.filter(isAlarm).length}</b><span class="sub">Shown in red <span class="included">Planned</span></span></div>
-  <div class="kpi info"><span class="label">Waiting for supervisor</span><b>${incidents.filter(i=>i.status==="pending").length}</b><span class="sub">Road crashes and major incidents</span></div>`;
+ $("dKpis").innerHTML=`<div class="kpi">${KI("board")}<span class="label">Open now</span><b>${act.length}</b><span class="sub">From the live incident list</span></div>
+  <div class="kpi bad">${KI("alert")}<span class="label">Open over 2 hours</span><b>${act.filter(isAlarm).length}</b><span class="sub">Shown in red <span class="included">Planned</span></span></div>
+  <div class="kpi info">${KI("users")}<span class="label">Waiting for supervisor</span><b>${incidents.filter(i=>i.status==="pending").length}</b><span class="sub">Road crashes and major incidents</span></div>`;
  /* line chart */
  const W=560,H=230,L=36,B=26,T=14,mx=16,xs=k=>L+k*((W-L-14)/6),ys=v=>T+(H-T-B)*(1-v/mx);
  let s=`<g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#64748b">`;
@@ -2281,7 +2347,7 @@ function renderDash(){
 
 /* access */
 function renderRoles(){const Y=`<span class="yes" aria-label="Yes">${ico("check","i")}</span>`,N=`<span class="no" aria-label="No">${ico("minus","i")}</span>`;
- const R=[["Field Personnel","Basic details only",Y,"Basic details",N,N,N,N,N],["TCR Specialist","Completes details; finalizes all types except road crashes and major incidents, which go to a supervisor",Y,Y,Y,N,N,N,N],["TCR Supervisor / Manager","Approves and finalizes road crashes and major incidents; finalizes all other incidents; approves later corrections",Y,Y,Y,Y,Y,N,N],["Data Analyst","Generates reports",N,N,N,N,Y,N,N],["Investigator","Downloads media of finalized incidents",N,"View only",N,N,N,"Finalized only",N],["Administrator","Manages users and system settings",N,N,N,N,Y,N,Y]];
+ const R=[["Field Personnel","Basic details only",Y,"Basic details",N,N,N,N,N],["TCR Specialist","Completes details; finalizes all types except road crashes and major incidents, which go to a supervisor",Y,Y,Y,N,N,N,N],["TCR Supervisor / Manager","Approves and finalizes road crashes and major incidents; finalizes all other incidents",Y,Y,Y,Y,Y,N,N],["Data Analyst","Generates reports",N,N,N,N,Y,N,N],["Investigator","Downloads media of finalized incidents",N,"View only",N,N,N,"Finalized only",N],["Administrator","Manages users and system settings",N,N,N,N,Y,N,Y]];
  $("roles").innerHTML=R.map(r=>`<tr><td><b style="color:var(--ink)">${r[0]}</b><div class="sub">${r[1]}</div></td>${r.slice(2).map(c=>`<td class="c">${c.startsWith("<")?c:`<span class="sub">${c}</span>`}</td>`).join("")}</tr>`).join("");
  /* NLEX's "User Account Access" table (FRD p14), X marks copied as shown */
  const A=[["Department Head",0,0,1],["Sector Heads",1,1,1],["Supervisor",1,1,1],["Team Leader",1,0,0],["Patrol Crew",1,0,0],["Investigator",1,0,0],["TCR Specialist",1,1,1],["Data Analyst",1,1,1],["Administrator",1,1,1]];
@@ -2297,9 +2363,13 @@ const TOUR=[
  {who:"supervisor",view:"dash",t:"Managers see the dashboard and the reports."}
 ];
 let tourIdx=0;
-function tourShow(){const st=TOUR[tourIdx];$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=VIEWERS[st.who].title;$("tourT").textContent=st.t;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1}
+function tourShow(){const st=TOUR[tourIdx];$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=viewer.title;$("tourT").textContent=st.t;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1}
 function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id;go(st.view);
  if(st.to){const el=$(st.to);if(el)setTimeout(()=>{const c=el.closest(".card");window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-document.querySelector(".nx-top").offsetHeight-$("tour").offsetHeight-12)},0)}tourShow()}
+/* the bar always describes the screen on display, however it was opened */
+function tourSync(){const k={patrol:0,board:1,incident:viewer.key==="supervisor"?3:2,reports:4,dash:5}[currentView];
+ if(k===undefined||TOUR[k].who!==viewer.key){tourIdx=-1;$("tourN").textContent="Outside the walkthrough";$("tourR").textContent=viewer.title;$("tourT").textContent="Press Next step to start at step 1.";$("tourPrev").disabled=true;$("tourNext").disabled=false;return}
+ tourIdx=k;tourShow()}
 function syncNxh(){document.documentElement.style.setProperty("--nxh",document.querySelector(".nx-top").offsetHeight+"px")}
 window.addEventListener("resize",syncNxh);
 $("tourPrev").addEventListener("click",()=>tourGo(tourIdx-1));$("tourNext").addEventListener("click",()=>tourGo(tourIdx+1));
@@ -2309,7 +2379,29 @@ document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
 /* auto-save: the draft stays on this phone until it is sent or the crew logs out. Nothing is sent by itself. */
 let upd=null,restoring=false,boxReady=false;
 const DKEY="omniDraft",DIDS=["pDeploy","pVeh","pSection","pZone","pDir","pKm","pLoc","pSloc","pSub","pL3","pTireB","pTireS","pSpec","pCMain","pCSub","pDet","pWx","pDmg","pDmgWhat"];
+/* what the crew still needs, and which optional boxes are empty. Same rules as Next and Send; optional never blocks. */
+function pMissing(){const raw=$("pKm").value.trim(),n=[];
+ if(!raw||kmMsg($("pSection").value,pZoneVal(),raw,true))n.push("KM Post");
+ if(pPage>1&&pType){if(TYPES[pType].length&&!$("pSub").value)n.push("Type");if(readExtras("p").specMissing)n.push("Specify")}
+ if(pPage===3&&!$("pAddBox").hidden)n.push("Save or cancel the open entry");
+ return n}
+function pEmpty(){const o=[],e=(id,l)=>{if(!$(id).value.trim())o.push(l)};
+ if(!$("pSloc").disabled&&$("pSloc").selectedIndex===0)o.push("Sub-Location");
+ if(pPage>1){
+  if(!$("pL3W").hidden)e("pL3","Part or cause");
+  if(!$("pTireW").hidden){e("pTireB","Tire brand");e("pTireS","Tire size")}
+  if(pType==="Road Crash"){e("pCMain","Main Cause");if(!$("pCSub").disabled)e("pCSub","Sub Cause")}
+  e("pDmg","Damage to Property");if($("pDmg").value==="Yes")e("pDmgWhat","Property Damaged")}
+ if(pPage>2){if(!pVehs.length)o.push("Vehicle Info");if(!pPeople.length)o.push("Injured, Fatality, Medical Case");if(!media.p.length)o.push("Photos or video")}
+ return o}
+function pStatus(){
+ if(!pStarted||upd)return;
+ const n=pMissing(),o=pEmpty(),ok=!n.length,b=pPage===1?$("pNext"):$("pSend");
+ $("pStat").className="pstat"+(ok?"":" need");
+ $("pStat").innerHTML=ok?`<b>Ready.</b>${o.length?` Optional, empty: ${o.join(", ")}`:" Everything so far is filled."}`:`<b>Needed:</b> ${n.join(", ")}`;
+ b.className="btn btn-primary bigb "+(ok?"now":"wait-b")}
 function saveDraft(){
+ pStatus();
  if(!pStarted||restoring||upd)return;
  const f={};DIDS.forEach(id=>{if($(id))f[id]=$(id).value});
  const add=$("pAddBox").hidden?null:Object.fromEntries([...$("pAddBox").querySelectorAll("input,select")].map(e=>[e.id,e.value]));
@@ -2343,6 +2435,31 @@ $("pForm").addEventListener("click",()=>setTimeout(saveDraft,0));
 /* Enter in a text box never sends a report */
 ["pForm","pUpd"].forEach(f=>$(f).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.preventDefault()}));
 
+/* presenter's guide: with ?p=1 in the address, the next control to press glows. It never presses anything. */
+const GUIDE=new URLSearchParams(location.search).get("p")==="1";
+let seenDash=false,glowEl=null;
+function guideTarget(){
+ if(document.querySelector("dialog[open]"))return null;
+ const nosig=()=>$("pNoSig").closest("label"),next=$("tourNext");
+ if(currentView==="patrol"){seenDash=false;
+  if(flushing)return null;
+  if(!$("pUpd").hidden){const filled=$("pUpdNote").value.trim()||media.u.length||(upd&&pVehs.length+pPeople.length>upd.locked.size);return filled?$("pUpdSend"):$("pUpdNote")}
+  if(!$("pDone").hidden)return offline?nosig():next;
+  if(!$("pHome").hidden){if(pStarted)return $("pResume");if(offline&&outbox.length)return nosig();if(seq>122)return next;return $("pCiList").hidden?$("pCiBtn"):$("pCiList").querySelector('[data-ci="Road Crash"]')}
+  if(pPage===1)return gps.state==="finding"?null:($("pGpsOk")&&!$("pKm").value.trim())?$("pGpsOk"):(pMissing().length?$("pKm"):$("pNext"));
+  if(TYPES[pType].length&&!$("pSub").value)return pPage===2?$("pSub"):$("pBack");
+  if(readExtras("p").specMissing)return $("pSpec");
+  if(!$("pAddBox").hidden)return $("aSave");
+  return offline?$("pSend"):nosig()}
+ if(currentView==="dash"){seenDash=true;const m=document.querySelector("#ddWin .dd-m");return m.hidden?document.querySelector('[data-dd="win"]'):m.querySelector('[data-go="reports"]')}
+ if(currentView==="reports"&&seenDash)return null;
+ return ["board","incident","reports"].includes(currentView)?next:null}
+function guideTick(){const t=guideTarget();if(t===glowEl&&(!t||t.classList.contains("glow")))return;
+ document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));glowEl=t;if(!t)return;t.classList.add("glow");
+ const ph=t.closest(".phone");if(ph&&!t.closest(".pfoot")&&!t.closest("#pHome")){const z=+ph.style.zoom||1,foot=$("pNav").hidden?0:$("pNav").getBoundingClientRect().height,a=ph.getBoundingClientRect(),r=t.getBoundingClientRect();
+  if(r.bottom>a.bottom-foot-14)ph.scrollTop+=(r.bottom-(a.bottom-foot)+24)/z;else if(r.top<a.top+70*z)ph.scrollTop-=(a.top+70*z-r.top+24)/z}}
+if(GUIDE)setInterval(guideTick,150);
+
 /* start */
 const draft=restoreDraft();
 setViewer(viewer.key);renderUsers();
@@ -2352,5 +2469,5 @@ if(draft){restoring=true;if(currentView==="patrol")pShow("form");
  if(draft.add&&currentView==="patrol"){$("pAddBtn").click();Object.entries(draft.add).forEach(([k,v])=>{if($(k))$(k).value=v})}
  restoring=false;saveDraft()}
 restoreBox();
-syncNxh();tourIdx=Math.max(0,TOUR.findIndex(st=>st.view===currentView));tourShow();
+syncNxh();tourSync();
 </script>
