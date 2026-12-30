@@ -2251,7 +2251,7 @@ function instrGo(i){
  if(na)return()=>{openSec("responders");point(document.querySelector("[data-arr]"))};
  if(nc)return()=>{openSec("responders");point(document.querySelector("[data-clr]"))};
  if(needsVeh(i)&&!i.vehicles.length)return()=>{openSec("vehicles");$("vForm").hidden=false;point($("vMake"))};
- if(isCrash(i)&&!i.people.length&&!i.noPeople)return()=>point($("noneBtn"));
+ if(isCrash(i)&&!i.people.length&&!i.noPeople)return()=>point($("nbGo")||$("noneBtn"));
  if(isCrash(i)&&!causeOk(i.cause))return()=>{openSec("cause");point($("cMain"))};
  if(isCrash(i)&&i.dmg.yes===null)return()=>{openSec("cause");point($("cDmg"))};
  if(!i.pick||RANK[i.pick]<RANK[minClass(i).cls])return()=>point($("clsBox"));
@@ -2264,13 +2264,13 @@ function layoutIncident(i){
  const facts=b.querySelector(".inc-h").closest(".card"),step=$("stepBox").closest(".card"),fin=$("sec-finalize"),strip=b.querySelector(".pstrip"),band=b.querySelector(".band");
  const ck=i.status==="open"&&canEdit(i)?checks(i,i.pick):null;
  const okOf=f=>{if(isDone(i))return["responders","vehicles","people","cause"].includes(f)?true:null;if(!ck)return null;const m=ck.filter(x=>x.fix===f);return m.length?m.every(x=>x.ok):null};
- if(incTabFor!==i.id||!incPanels[incTab]){incTabFor=i.id;incTab=(stepList(i).find(x=>!x.d&&["responders","vehicles","people","cause"].includes(x.k))||{k:"responders"}).k}
+ if(incTabFor!==i.id||!incPanels[incTab]){incTabFor=i.id;incTab=((i.status==="open"&&canEdit(i)&&stepList(i).find(x=>!x.d&&["responders","vehicles","people","cause"].includes(x.k)))||{k:"responders"}).k}
  const irec=document.createElement("div");irec.className="irec";
  const L=document.createElement("div");L.className="ileft";
  const R=document.createElement("div");R.className="iright";
  const tabs=document.createElement("div");tabs.className="itabs";tabs.id="incTabs";tabs.setAttribute("role","tablist");
  const CNT={responders:i.resp.length,vehicles:i.vehicles.length,people:i.people.length,notes:i.notes.length,photos:i.media.length};
- const SL=stepList(i),curK=(SL.find(x=>!x.d)||{}).k;
+ const SL=stepList(i),curK=(i.status==="open"&&canEdit(i))?(SL.find(x=>!x.d)||{}).k:undefined;
  tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k),ix=SL.findIndex(x=>x.k===k),nm=ix>=0?`<span class="num">${SL[ix].d?"✓":ix+1}</span>`:ico(ic,"i sm");return `<button type="button" role="tab" data-t="${k}" class="${ix>=0&&SL[ix].d?"ok":o===false&&ix>=0?"no":""}">${nm}<span>${l}</span>${k===curK?`<span class="nx">NEXT</span>`:""}${k in CNT?`<span class="n">${CNT[k]}</span>`:""}</button>`}).join("");
  const P=document.createElement("div");P.className="ipanels";
  TABS.forEach(([k])=>P.append(incPanels[k]));
@@ -2305,15 +2305,17 @@ function nextAct(i){
  if(na)return act(`Mark ${na.unit} arrived`,()=>{const b=document.querySelector("[data-arr]");if(b)b.click()},()=>document.querySelector("[data-arr]"));
  if(nc)return act(`Mark ${nc.unit} cleared`,()=>{const b=document.querySelector("[data-clr]");if(b)b.click()},()=>document.querySelector("[data-clr]"));
  if(needsVeh(i)&&!i.vehicles.length)return act("Add a vehicle",()=>{openSec("vehicles");$("vForm").hidden=false;$("vMake").focus()},()=>$("vForm").hidden?$("vToggle"):$("vForm").querySelector("button[type=submit]"));
- if(isCrash(i)&&!i.people.length&&!i.noPeople)return act("Nobody was hurt",()=>{const b=$("noneBtn");if(b)b.click()},()=>$("noneBtn"),{label:"Add an injured person",run:()=>{openSec("people");$("hForm").hidden=false;$("hName").focus()}});
+ if(isCrash(i)&&!i.people.length&&!i.noPeople)return act("Nobody was hurt",()=>{const b=$("noneBtn");if(b)b.click()},()=>$("nbGo"),{label:"Add an injured person",run:()=>{openSec("people");$("hForm").hidden=false;$("hName").focus()}});
  if(isCrash(i)&&(!causeOk(i.cause)||i.dmg.yes===null))return act("Record the cause and damage",()=>{openSec("cause");const f=$("cMain")||$("cDmg");if(f)f.focus()},()=>{const m=$("cMain");if(m&&!m.value)return m;const sb=$("cSub");if(sb&&!$("cSubW").hidden&&!sb.value)return sb;if($("cDmg")&&!$("cDmg").value)return $("cDmg");return $("cSave")});
  if(!i.pick||RANK[i.pick]<RANK[minClass(i).cls])return act("Choose a classification",()=>point($("clsBox")),()=>$("clsBox"));
- return act(submitsForApproval(i)?"Submit for supervisor approval":"Finalize incident",()=>{const b=$("finBtn");if(b)b.click()},()=>$("finBtn"))}
+ const fa=act(submitsForApproval(i)?"Submit for supervisor approval":"Finalize incident",()=>{const b=$("finBtn");if(b)b.click()},()=>$("finBtn"));
+ if(i.returnNote){fa.text=`The supervisor returned it: “${i.returnNote.text}”. Fix it, then submit again.`;if(submitsForApproval(i))fa.label="Resubmit for supervisor approval"}
+ return fa}
 function renderStepper(i){
  const S=stepList(i),cur=S.findIndex(x=>!x.d),a=nextAct(i);
  const head=a.kind==="go"?`Next step · ${cur+1} of ${S.length} · ${esc(S[cur]?S[cur].l:"")}`:a.kind==="ok"?"Done":a.kind==="wait"?"Waiting":"View only";
  $("stepBox").innerHTML=`<div class="nbox ${a.kind}"><div class="nb-k">${head}</div><div class="nb-t">${esc(a.text)}</div>${a.kind==="go"&&a.label?`<button type="button" class="btn btn-primary nb-b" id="nbGo">${esc(a.label)}</button>${a.alt?`<button type="button" class="nb-alt" id="nbAlt">${esc(a.alt.label)}</button>`:""}`:""}<ol class="nb-dots" aria-label="Progress">${S.map((x,k)=>`<li class="${x.d?"done":k===cur?"cur":""}" title="${esc(x.l)}"><span>${x.d?"✓":k+1}</span></li>`).join("")}</ol></div>`;
- const g=$("nbGo");if(g)g.addEventListener("click",a.run);const al=$("nbAlt");if(al)al.addEventListener("click",a.alt.run)}
+ const g=$("nbGo");if(g)g.addEventListener("click",()=>{a.run();setTimeout(()=>{const i2=incidents.find(x=>x.id===currentId);if(!i2||i2.status!=="open")return;const nx=stepList(i2).find(x=>!x.d);if(nx&&incPanels&&incPanels[nx.k])openSec(nx.k)},0)});const al=$("nbAlt");if(al)al.addEventListener("click",a.alt.run)}
 function markNext(){document.querySelectorAll(".next-now").forEach(e=>e.classList.remove("next-now"));
  if(currentView!=="incident")return;const i=incidents.find(x=>x.id===currentId);if(!i)return;const a=nextAct(i);const el=a.target&&a.target();if(el)el.classList.add("next-now")}
 function renderReady(i){
@@ -2322,7 +2324,7 @@ function renderReady(i){
  const ck=checks(i,i.pick),ok=ck.every(c=>c.ok),sub=submitsForApproval(i),label=sub?"Submit for supervisor approval":"Finalize incident";
  box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2>${ck.some(c=>!c.ok)?`<details class="needed"><summary>Still needed: ${ck.filter(c=>!c.ok).length} ${ck.filter(c=>!c.ok).length===1?"item":"items"}</summary>`:""}<ul class="ready">${ck.filter(c=>!c.ok).map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>${ck.some(c=>!c.ok)?"</details>":""}${ck.some(c=>c.ok)?`<details class="donelist"><summary>✓ ${ck.filter(c=>c.ok).length} done</summary><ul>${ck.filter(c=>c.ok).map(c=>`<li>${c.label}</li>`).join("")}</ul></details>`:""}
   <div class="row-btns" style="margin-top:16px"><button class="btn btn-primary${ok?"":" is-wait"}" id="finBtn" aria-disabled="${!ok}">${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
-  <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items above to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
+  <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items in “Still needed” to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
  decorateCards(i,true);
  box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.fix;if(f==="finalize")point($("clsBox"));else openSec(f)}));
  $("finBtn").addEventListener("click",()=>{const bad=ck.find(c=>!c.ok);if(bad){const nd=box.querySelector(".needed");if(nd)nd.open=true;openSec(bad.fix);if(bad.fix==="finalize")point($("clsBox"));else point(box.querySelector("li.no"));return}submitsForApproval(i)?startSubmit(i):startFinalize(i)});
@@ -2516,7 +2518,7 @@ function renderIncident(){
   setTimeout(()=>{b.disabled=false;b.innerHTML=lbl;toast("Media download prepared. Downloads are turned off in this preview.")},700)}));
  $("appBtn")&&$("appBtn").addEventListener("click",()=>startApprove(i));
  $("retBtn")&&$("retBtn").addEventListener("click",()=>startReturn(i));
- layoutIncident(i);
+ layoutIncident(i);markNext();
 }
 
 /* reports */
