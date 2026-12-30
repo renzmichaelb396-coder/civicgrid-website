@@ -553,9 +553,199 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 #pUpd{flex:1 0 auto}
 #pUpd>.row-btns{position:sticky;bottom:0;z-index:3;margin:auto -16px -16px;padding:10px 16px;background:#f7f9fc;border-top:1px solid var(--line);flex-wrap:nowrap}
 #pUpd>.row-btns #pUpdSend{flex:1}
-/* presenter's guide: only with ?p=1 in the address */
-.glow{outline:4px solid #f6b80c!important;outline-offset:3px;border-radius:8px;box-shadow:0 0 0 8px rgba(246,184,12,.3),0 0 26px 6px rgba(246,184,12,.75)!important;animation:glow 1.1s ease-in-out infinite alternate}
-@keyframes glow{from{outline-color:#f6b80c}to{outline-color:#fde68a}}
+/* ---- v20 (2026-12-30): one screen per step, one guide bar, short checks ---- */
+.nx-head{padding-top:4px;padding-bottom:4px}
+.nx-title .wm svg{height:18px}.nx-title span{font-size:12px;margin-top:0}
+.nx-menu{padding-top:3px;padding-bottom:3px}
+.nx-sub{position:sticky;top:var(--nxh,102px);z-index:26}
+.nx-sub-in{max-width:1400px;padding-block:6px;flex-wrap:nowrap;gap:10px 14px}
+.nx-sub h1{font-size:17px;white-space:nowrap}
+.tour{display:none}
+.nx-sub-in .tour-in{flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;gap:8px 10px;flex-wrap:nowrap}
+.tour-sp{display:none}
+.tour-n,.tour-r,.tour-k{white-space:nowrap}
+.tour-id{font:600 13px var(--f-data);color:var(--ink);white-space:nowrap}
+.tour-t.gd{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-width:0;padding:5px 12px;border-radius:8px;border:1px solid #93c5fd;background:#fff;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3}
+.tour-t.gd.need{border-color:#fcd34d;background:var(--warn-bg);color:var(--warn)}
+.tour-t.gd.ok{border-color:#86efac;background:var(--ok-bg);color:var(--ok)}
+.tour-t.gd:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.content{max-width:1400px;padding-block:12px 20px}
+@media (max-width:1100px){.nx-sub-in{flex-wrap:wrap}.nx-sub-in .tour-in{flex-wrap:wrap;flex-basis:100%;order:3}}
+@media (max-width:767px){.nx-sub{top:0}}
+.pointed{outline:3px solid var(--bad)!important;outline-offset:2px;border-radius:6px;animation:pt .5s ease-in-out 4 alternate}
+@keyframes pt{from{outline-color:var(--bad)}to{outline-color:#fca5a5}}
+.btn.is-wait{background:#eef2f9;color:var(--primary);border:1.5px dashed #9fb3d9;box-shadow:none}
+#incBody .hint:not(.keep){display:none}
+.cls{gap:8px}.cls label.opt{padding:8px 12px}.cls .t{margin:0}.cls .d{display:none}
+.flagsd{margin-top:8px}.flagsd summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13px}
+.srchd>summary{cursor:pointer;font-weight:600;color:var(--primary);padding:6px 0;font-size:13.5px}
+.itabs{display:flex;gap:2px;border-bottom:2px solid var(--line);flex-wrap:wrap;margin-bottom:10px}
+.itabs button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
+.itabs button[aria-selected=true]{color:var(--primary);border-bottom-color:var(--primary)}
+.itabs button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.itabs button svg{width:15px;height:15px}
+.itabs button.ok svg{color:var(--ok)}.itabs button.no svg{color:var(--bad)}
+.irec [hidden],#v-reports [hidden]{display:none!important}
+.sum{grid-template-columns:90px minmax(0,1fr);gap:6px 12px}
+.dlg-h{padding:16px 20px 4px}.dlg-b{padding:6px 20px 12px;gap:10px}.dlg-f{padding:12px 20px}
+@media (min-width:1100px){
+ #incBody .irec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:12px;align-items:start}
+ .ileft{min-width:0;display:flex;flex-direction:column;gap:10px}
+ .iright{display:flex;flex-direction:column;gap:10px;min-width:0;position:sticky;top:calc(var(--chrome,150px) + 6px);max-height:calc(100vh - var(--chrome,150px) - 14px);overflow:auto}
+ #incBody .irec .card{padding:12px 16px;margin-top:0}
+ .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 215px);overflow:auto}
+ .irec .inc-h .mono{display:none}
+ .irec .inc-h{margin-bottom:0}
+ .irec .kv{margin-top:8px;gap:8px 18px}
+ .irec .sect-st{display:none}
+ .irec .stepper{flex-direction:column;row-gap:5px}.irec .stepper li+li::before{display:none}
+ .irec .stepper .sd{width:22px;height:22px;font-size:12px}
+ .irec .nextline{margin-top:8px;padding:6px 10px;font-size:13px}
+ .irec .ready{margin-bottom:10px;gap:4px}
+ .irec .ready li{font-size:13px}
+ .irec .h3{font-size:15px}
+ #v-board:not([hidden]){display:flex;flex-direction:column;gap:10px}
+ #v-board .alarm{margin:0;padding:8px 14px}
+ #v-board .alarm .alarm-h{margin:0}
+ #v-board .alarm-l{margin:6px 0 0}
+ #v-board .alarm-l li{padding:5px 12px}
+ #v-board td>.sub{display:block;margin:0}
+ #v-board .map-wrap svg{height:230px;min-height:0}
+ #v-board .bbot .card:last-child .card-h{display:none}
+ #v-board .bbot .itabs{margin-bottom:6px}
+ #v-board .strip-wrap{padding:0 6px}
+ #v-board .card{padding:12px 16px;margin-top:0}
+ #v-board table.nx th{white-space:normal;padding:6px 8px;font-size:11px}
+ #v-board table.nx td{padding:6px 8px;font-size:13px}
+ #v-board .tbl{margin:0 -16px;padding:0 16px}
+ #v-board .map-note{display:none}
+ #v-board .card-h{margin-bottom:8px}
+ #v-dash .dmain{padding:10px;gap:10px}
+ #v-dash .dtop,#v-dash .dtiles,#v-dash .kpis{gap:10px}
+ #v-dash .tile{padding:10px;gap:4px}
+ #v-dash .tile h3,#v-dash .dtiles .tile h3{min-height:0;padding-bottom:6px}
+ #v-dash .tile .cap{display:none}
+ #v-dash .map-wrap svg{height:170px!important}
+ #v-dash .tile svg.ch{max-height:150px}
+ #v-reports .card{padding:10px 14px}
+ #v-reports .card-h{margin-bottom:8px}
+ .sheet td,.sheet th{padding:4px 8px}
+ .sheetset,#v-reports .cols-2{gap:10px}
+ .sheetset{padding:10px}
+}
+/* v20 tuning 11 */
+@media (min-width:1100px){
+ #v-board .bbot .itabs{align-items:center}
+ #v-board .bbot .itabs .toolbar{margin-left:auto;flex:0 0 auto;padding-bottom:2px}
+ #v-board .bbot .itabs .toolbar select{min-width:160px!important;min-height:32px;padding-block:3px}
+ #v-board .bbot>.card:nth-child(2) .card-h{display:none}
+}
+/* v20 tuning 10 */
+@media (min-width:1100px){
+ #v-board .bbot .itabs{margin-bottom:2px}
+ #v-board .bbot .card{padding:2px 14px 6px}
+ #v-board .bbot .card-h{margin:0}
+}
+/* v20 tuning 9 */
+@media (min-width:1100px){
+ #v-board table.nx th,#v-board table.nx td{padding:4px 5px}
+ #v-board table.nx td:nth-child(9),#v-board table.nx td:nth-child(10){white-space:nowrap}
+ #v-board table.nx .badge{white-space:normal;line-height:1.25}
+ #v-board .secbar{margin:-12px -16px 8px}
+ #v-board .bbot .card-h h2{display:none}
+ #v-board .tbl{overflow-x:visible}
+}
+/* v20 tuning 8 */
+@media (min-width:1100px){
+ table.sheet td,table.sheet th{padding:3px 8px}
+ #v-reports>.sheetset,#v-reports>.card+.cols-2{margin-top:6px!important}
+ #v-reports .sheetset .card-h{margin-bottom:4px}
+ #v-reports .sheetset .card-h h2{font-size:15px}
+ #v-reports .sheetset .card-h .ci{width:26px;height:26px}
+ #v-reports .signbox{padding:6px 10px}
+ #v-reports .signbox .sub{display:inline;margin-left:8px}
+ #v-reports .heat{gap:3px}
+ #repTabs{margin-bottom:4px}
+}
+/* v20 tuning 7 */
+@media (min-width:1100px){
+ .irec .ready{gap:2px;margin-bottom:6px}
+ .irec .ready li{font-size:12.5px;line-height:1.3}
+ .irec .ready button{padding:2px 8px;min-height:0;font-size:12.5px}
+ .irec .cls label.opt{padding:5px 10px}
+ .irec #sec-finalize{padding:8px 14px}
+ .irec .row-btns{gap:8px}
+ .irec .row-btns .btn{min-height:36px}
+ .irec .flagsd{margin-top:4px}
+}
+/* v20 tuning 6 */
+@media (min-width:1100px){
+ .iright{max-height:calc(100vh - var(--chrome,150px) - 44px)}
+ .irec .stepper{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;row-gap:5px;column-gap:8px}
+ #v-reports .sheetset{max-height:calc(100vh - var(--chrome,150px) - 92px)}
+ #v-board .alarm .alarm-h{font-size:14px}
+ #v-board .alarm .alarm-h b{font-size:15px}
+ #v-board .alarm-l li{padding:3px 10px}
+ #v-board .alarm-l .btn{padding:3px 10px;min-height:0}
+ #v-board .bbot .itabs button{padding:5px 12px}
+ #v-board .bbot .card{padding:8px 14px}
+ #v-board .bbot .card-h{margin-bottom:2px}
+ #v-board .strip{height:92px}
+ #v-board .legend{margin-top:0}
+ #v-board .secbar{padding-block:6px}
+ #v-board .srchd>summary{padding:4px 0}
+}
+/* v20 tuning 5 */
+@media (min-width:1100px){
+ .tour-k,.tour-r{display:none}
+ .nx-sub .viewas select{width:210px}
+ .tour-t.gd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #v-reports .sheetset{display:flex!important;flex-direction:column;gap:10px;max-height:calc(100vh - var(--chrome,150px) - 106px);overflow:auto}
+ #v-reports .sheetset>[hidden]{display:none!important}
+ #v-reports .sheetset .sub.hintline,#v-reports .sheetset .card-h .sub{display:none}
+ #v-reports .sheet-h,#srHead{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px!important}
+ #v-reports .sheet-h .sf{padding:6px 10px}
+ #v-reports .sheetset .hint{display:none}
+ #v-reports .signbox{padding:8px 12px}
+}
+/* v20 tuning 4 */
+@media (min-width:1100px){
+ .content{padding-block:10px 2px}
+ .foot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;padding-top:4px;font-size:11px;line-height:1.3}
+}
+/* v20 tuning 3 */
+@media (min-width:1100px){
+ #v-reports .grid-f{grid-template-columns:repeat(8,minmax(0,1fr))!important}
+ #v-reports .card-h.is-ex{margin-top:8px!important}
+ #v-dash .kpi .sub{display:none}
+ #v-dash .kpi{padding:8px 14px 8px 64px}
+ #v-dash .kpi .ci{top:12px}
+ #v-dash .tile svg.ch{max-height:115px;margin:0 auto}
+ #v-dash #dLine{max-height:170px}
+ #v-dash .map-wrap svg{height:205px!important}
+ #v-dash .tile h3,#v-dash .dtiles .tile h3{font-size:13px}
+  #v-reports .sheetset .tbl{margin:0 -14px;padding:0 14px}
+ #v-reports .heat{gap:3px}
+}
+/* v20 tuning 2 */
+.main{min-height:calc(100vh - var(--nxh,81px))}
+.nx-sub .viewas>span:first-child{display:none}
+/* v20 tuning 1 */
+.nx-sub .top-right{flex-wrap:nowrap;gap:8px;flex:0 0 auto}
+.nx-sub .top-right .badge{white-space:nowrap}
+#tourNext,#tourPrev{white-space:nowrap}
+.foot{font-size:11.5px;padding-top:8px;margin-top:10px;line-height:1.4}
+@media (min-width:1100px){
+ .irec .kv{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 14px}
+ .irec .kv .label{font-size:10.5px}
+ .irec .kv .v{font-size:13.5px}
+ .irec td .row-btns{flex-wrap:nowrap}
+ .irec td .btn-sm,.irec .btn-sm{white-space:nowrap}
+ .irec #sec-finalize>h2{display:none}
+ .irec .ready button{white-space:nowrap;padding:3px 9px}
+ .in-tour .irec .nextline{display:none}
+ .irec .ready li{flex-wrap:wrap}
+}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -653,7 +843,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 
   <div class="tour" id="tour" role="region" aria-label="Walkthrough">
     <div class="tour-in">
-      <span class="tour-k">Walkthrough</span><span class="tour-n" id="tourN"></span><span class="tour-r" id="tourR"></span><span class="tour-t" id="tourT"></span>
+      <span class="tour-k">Guide</span><span class="tour-n" id="tourN"></span><span class="tour-r" id="tourR"></span><span class="tour-id" id="tourId"></span><button type="button" class="tour-t gd" id="tourT"></button>
       <span class="tour-sp"></span>
       <button type="button" class="btn btn-outline btn-sm" id="tourPrev">Back</button><button type="button" class="btn btn-primary btn-sm" id="tourNext">Next step</button>
     </div>
@@ -992,7 +1182,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
           <div><label for="rSev">Severity</label><select id="rSev"></select></div>
           <div><label for="rText">Text in any field</label><input id="rText" placeholder="Plate, name or remark"></div>
         </div>
-        <div class="card-h" style="margin:16px 0 0">
+        <div class="card-h is-ex" style="margin:16px 0 0">
           <span id="rCount" class="sub"></span>
           <div class="row-btns">
             <button class="btn xb xls" data-export="Excel"><svg class="i"><use href="#i-xls"/></svg>Excel</button>
@@ -1230,6 +1420,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const minsBetween=(a,b)=>Math.max(0,Math.round((b-a)/60000));
 const fmtMin=m=>m<1?"<1 min":m+" min";
 const fmtAge=m=>{m=Math.max(0,Math.floor(m));const h=Math.floor(m/60);return m<1?"<1 m":h?`${h} h ${pad(m%60)} m`:`${m} m`};
+let flowId=null,sendOk=false;
 let seq=122,pType=null,currentId=null,currentView="patrol",filt="active",showFin=false,lastAlarmN=-1;
 
 /* who is using the screen (this is what makes the six access levels visible) */
@@ -1345,7 +1536,7 @@ const logI=(i,what)=>i.log.push({t:new Date(),who:who(),what});
 /* navigation */
 const RENDER={login:()=>renderLogin(),patrol:()=>{if(!pStarted)fillPResp();pShow("home");renderNet();renderMine();$("pHead").textContent=shift.post},board:()=>renderBoard(),incident:()=>renderIncident(),dash:()=>renderDash(),reports:()=>renderReports(),access:()=>{renderRoles();renderUsers()}};
 function setViewer(k){viewer=VIEWERS[k];$("avatar").textContent=viewer.ini;$("viewAs").value=k;$("nxWho").textContent=`${viewer.name} · ${viewer.title}`}
-opts($("viewAs"),[]);$("viewAs").innerHTML=Object.values(VIEWERS).map(v=>`<option value="${v.key}">${v.title} · ${v.name}</option>`).join("");
+opts($("viewAs"),[]);$("viewAs").innerHTML=`<optgroup label="Incident flow">${["field","specialist","supervisor"].map((k,n)=>`<option value="${k}">${n+1}. ${VIEWERS[k].title} · ${VIEWERS[k].name}</option>`).join("")}</optgroup><optgroup label="Other access levels">${["analyst","investigator","admin"].map(k=>`<option value="${k}">${VIEWERS[k].title} · ${VIEWERS[k].name}</option>`).join("")}</optgroup>`;
 $("viewAs").addEventListener("change",()=>{setViewer($("viewAs").value);
  if(!VIEW_OK[currentView].includes(viewer.key))go(Object.keys(VIEW_OK).find(x=>VIEW_OK[x].includes(viewer.key)));else{RENDER[currentView]();tourSync()}});
 function go(v){
@@ -1355,7 +1546,7 @@ function go(v){
  document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+v);
  document.querySelectorAll(".nav button").forEach(b=>b.dataset.go===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  $("pageTitle").textContent=VIEWS[v];
- RENDER[v]();
+ RENDER[v]();if(v==="reports"&&typeof repTab==="function")repTab(1);
  closeMenu();window.scrollTo(0,0);fitPhones();tourSync();
  try{history.replaceState(null,"","#"+v)}catch(e){}
 }
@@ -1464,7 +1655,7 @@ function fitPhones(){
   ph.style.zoom="";
   if(window.innerWidth<768)return;
   const r=ph.getBoundingClientRect();if(!r.height)return;
-  const top=r.top+window.scrollY,z=Math.max(0.55,Math.min(1,(window.innerHeight-top-16)/r.height));
+  const top=r.top+window.scrollY,z=Math.max(0.55,Math.min(1,(window.innerHeight-top-46)/r.height));
   if(z<1)ph.style.zoom=z.toFixed(3)})}
 window.addEventListener("resize",fitPhones);
 window.addEventListener("load",fitPhones);
@@ -1658,6 +1849,11 @@ $("pForm").addEventListener("submit",e=>{
  if(!kmOk){pGoPage(1);$("pKm").focus();return} if(!pType){pGoPage(2);return}
  if(TYPES[pType].length&&!$("pSub").value){pGoPage(2);$("pSubErr").hidden=false;$("pSub").focus();return}
  if(!$("pAddBox").hidden){pGoPage(3);toast("Save or cancel the open entry first.");return} if(ex.specMissing){pGoPage(2);$("pSpec").focus();return}
+ if(!sendOk){const sb=subOf("p",pType);
+  confirmDlg({title:offline?"Save this report on the phone?":"Send this report to TCR?",sub:offline?"There is no signal. It sends by itself when the signal is back.":"TCR gets it on the live board with your ID and the time.",
+   body:`<dl class="sum"><div><dt>Where</dt><dd>${esc($("pSection").value)} · km ${chain(parseKm($("pKm").value))} · ${esc($("pDir").value)}</dd></div><div><dt>Type</dt><dd>${esc(pType)}${sb?` · ${esc(sb)}`:""}</dd></div></dl>`,
+   yes:offline?"Yes, save it":"Yes, send to TCR",onConfirm:()=>{sendOk=true;$("pForm").requestSubmit()}});return}
+ sendOk=false;
  const btn=$("pSend"),sl=$("pSloc");btn.disabled=true;btn.innerHTML=`${ico("loader","i sm spin")}${offline?"Saving on phone…":"Sending…"}`;
  /* the report is captured now, with the time it was logged; with no signal it waits on the phone */
  const dmg=$("pDmg").value,crash=pType==="Road Crash";
@@ -1690,7 +1886,7 @@ function deliver(r,sentAt){
  (r.people||[]).forEach(p=>inc.log.push({t:r.t,who:r.by,what:`Added ${p.cat.toLowerCase()} record: ${p.role.toLowerCase()}`}));
  if(r.cause&&r.cause.main)inc.log.push({t:r.t,who:r.by,what:`Cause entered on the road: ${causeTxt(r.cause)}`});
  $("pStripNo").textContent="New";
- currentId=id;updateCount();return id;
+ currentId=id;flowId=id;updateCount();return id;
 }
 /* "Simulate: no signal" (preview only). Our answer to the FRD patrol concern "Time-consuming input, poor connectivity". */
 let offline=false,outbox=[],doneWaiting=false,flushing=false;
@@ -1919,7 +2115,7 @@ function renderRows(){
   .filter(i=>inR(i.t,sApplied.cre)&&inR(lastSaved(i),sApplied.sav)).filter(i=>!q||hay(i).includes(q)).sort((a,b)=>rankOf(a)-rankOf(b)||a.t-b.t);
  const none={all:["No incidents","Nothing has been logged yet."],active:["No active incidents","Everything logged has been finalized."],alarm:["Nothing needs attention","No incident has been open for more than 2 hours."],pending:["Nothing is waiting for a supervisor","Road crashes submitted for approval show up here."],final:["No finalized incidents yet","Incidents appear here once they are final."]}[filt];
  const filtered=q||sApplied.type!=="All";
- $("rows").innerHTML=list.length?list.map(i=>{const n=nextStep(i);return `<tr class="click ${isAlarm(i)?"r-alarm":i.status==="pending"?"r-pend":""}" tabindex="0" data-id="${i.id}"><td class="mono"><b>${i.id}</b></td><td class="mono">${esc(i.pv||PV[i.post]||"—")}</td><td class="l">${esc(i.crew.map(pcName).join(", "))}</td><td class="mono">${kmNx(i.km)}</td><td>${esc(dirAb(i.dir))}</td><td>${esc(i.loc)}</td><td class="l">${esc(i.sloc||"—")}</td><td>${esc(typeNx(i.type))}<div class="sub">${esc(i.sub||"")}</div></td><td class="mono">${dt16(i.t)}</td><td class="mono">${dt16(lastSaved(i))}</td><td>${badge(i)}${isDone(i)?"":`<div class="sub">open <b class="age" data-age="${i.t.getTime()}">${fmtAge(ageMin(i))}</b></div>`}</td><td class="l"><span class="next-s ${n.k}">${n.t}</span></td></tr>`}).join("")
+ $("rows").innerHTML=list.length?list.map(i=>{const n=nextStep(i);return `<tr class="click ${isAlarm(i)?"r-alarm":i.status==="pending"?"r-pend":""}" tabindex="0" data-id="${i.id}"><td class="mono"><b>${i.id}</b></td><td class="mono">${esc(i.pv||PV[i.post]||"—")}</td><td class="l">${esc(i.crew.map(pcName).join(", "))}</td><td class="mono">${kmNx(i.km)}</td><td>${esc(dirAb(i.dir))}</td><td>${esc(i.loc)}</td><td class="l">${esc(i.sloc||"—")}</td><td>${esc(typeNx(i.type))}<div class="sub">${esc(i.sub||"")}</div></td><td class="mono">${dt16(i.t).replace(" ","<br>")}</td><td class="mono">${dt16(lastSaved(i)).replace(" ","<br>")}</td><td>${badge(i)}${isDone(i)?"":`<div class="sub">open <b class="age" data-age="${i.t.getTime()}">${fmtAge(ageMin(i))}</b></div>`}</td><td class="l"><span class="next-s ${n.k}">${n.t}</span></td></tr>`}).join("")
   :`<tr><td colspan="12"><div class="empty">${ico("search","i")}<b style="color:var(--ink-2)">${filtered?"No incidents match":none[0]}</b><span>${filtered?"Try another word, type or date range.":none[1]}</span></div></td></tr>`;
  $("rows").querySelectorAll("tr.click").forEach(r=>{const o=()=>{currentId=r.dataset.id;go("incident")};r.addEventListener("click",o);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o()}})});
 }
@@ -1949,28 +2145,29 @@ function confirmDlg(o){
  dlg.showModal();
 }
 function summary(i,cls){
+ const m=minClass(i),n=c=>i.people.filter(p=>p.cat===c).length;
+ const ppl=[n("Injured")&&`${n("Injured")} injured`,n("Fatality")&&`${n("Fatality")} fatality`,n("Medical case")&&`${n("Medical case")} medical case`].filter(Boolean).join(", ")||"None recorded";
  return `<dl class="sum">
   <div><dt>Incident</dt><dd class="mono">${i.id}</dd></div>
-  <div><dt>Where</dt><dd>${esc(i.sec)}${i.zone?` · zone ${esc(i.zone)}`:""} · km ${chain(i.km)} · ${esc(i.dir)}${i.sloc?`<div class="sub">${esc(i.sloc)}</div>`:""}</dd></div>
-  <div><dt>Type</dt><dd>${esc(i.type)}${typeLine(i)?` · ${esc(typeLine(i))}`:""}${isCrash(i)?`<div class="sub">Cause: ${esc(causeTxt(i.cause)||"—")}</div>`:""}</dd></div>
-  <div><dt>Classification</dt><dd><b>${cls}</b><div class="sub">${CLASSES[cls]}</div></dd></div>
-  <div><dt>Damage</dt><dd>${i.dmg.yes===true?`Yes: ${esc(i.dmg.what)}`:i.dmg.yes===false?"No damage to property":"Not answered"}</dd></div>
-  <div><dt>Vehicles</dt><dd>${i.vehicles.length?i.vehicles.map(v=>`${esc(v.make)} (${esc(v.plate)})`).join(", "):"None"}</dd></div>
-  <div><dt>People</dt><dd>${i.people.length?i.people.map(p=>`${esc(p.name)}, ${p.cat.toLowerCase()}, ${p.role.toLowerCase()}${p.ext?`, ${p.ext.toLowerCase()}`:""}`).join("; "):"None recorded"}</dd></div>
-  <div><dt>Responders</dt><dd>${i.resp.length?i.resp.map(r=>r.x?`${esc(r.unit)}: sent ${mil(r.d)}, cancelled ${mil(r.x)}`:`${esc(r.unit)}: sent ${mil(r.d)}, arrived ${r.a?mil(r.a):"—"}, cleared ${r.c?mil(r.c):"—"}`).join("<br>"):"None dispatched"}</dd></div>
+  <div><dt>Where</dt><dd>${esc(i.sec)} · km ${chain(i.km)} · ${esc(i.dir)}</dd></div>
+  <div><dt>Type</dt><dd>${esc(i.type)}${typeLine(i)?` · ${esc(typeLine(i))}`:""}</dd></div>
+  <div><dt>Class</dt><dd><b>${cls}</b>${cls!=="Minor"&&m.cls===cls?`<div class="sub">${esc(m.why)}</div>`:""}</dd></div>
+  <div><dt>People</dt><dd>${ppl}</dd></div>
+  <div><dt>Vehicles</dt><dd>${i.vehicles.length?i.vehicles.map(v=>esc(v.plate)).join(", "):"None"}</dd></div>
+  <div><dt>Units</dt><dd>${i.resp.length?`${i.resp.length} dispatched`:"None dispatched"}</dd></div>
  </dl>`;
 }
 const finish=(i,msg)=>{updateCount();renderIncident();toast(msg)};
 function startFinalize(i){const cls=i.pick;
- confirmDlg({title:`Finalize ${i.id} as ${cls}?`,sub:"Please check the record once more. You will not be able to change it after this.",body:summary(i,cls),
+ confirmDlg({title:`Finalize ${i.id} as ${cls}?`,sub:"This locks the record. No one can change it after.",body:summary(i,cls),
   boxes:[],
   yes:"Yes, finalize incident",onConfirm:()=>{i.status="final";i.cls=cls;i.pick=null;i.fin={by:who(),t:new Date()};i.returnNote=null;logI(i,`Finalized as ${cls}`);finish(i,`${i.id} finalized as ${cls}.`)}})}
 function startSubmit(i){const cls=i.pick;
- confirmDlg({title:`Submit ${i.id} for supervisor approval?`,sub:"Road crashes and major incidents are finalized by a TCR Supervisor (NLEX event flow). You cannot edit the record after you submit it.",body:summary(i,cls),
+ confirmDlg({title:`Submit ${i.id} for supervisor approval?`,sub:"A TCR Supervisor approves or returns it. You cannot edit it until then.",body:summary(i,cls),
   boxes:[],
   yes:"Yes, submit for approval",onConfirm:()=>{i.status="pending";i.cls=cls;i.pick=null;i.subm={by:who(),t:new Date()};i.returnNote=null;logI(i,`Submitted as ${cls} for supervisor approval`);finish(i,`${i.id} submitted for supervisor approval.`)}})}
 function startApprove(i){
- confirmDlg({title:`Approve and finalize ${i.id}?`,sub:`Submitted by ${esc(i.subm.by)} as ${i.cls}.`,body:summary(i,i.cls),
+ confirmDlg({title:`Approve and finalize ${i.id}?`,sub:`Submitted by ${esc(i.subm.by)}. This locks the record.`,body:summary(i,i.cls),
   boxes:[],
   yes:"Yes, approve and finalize",onConfirm:()=>{i.status="final";i.fin={by:who(),t:new Date()};logI(i,`Approved and finalized as ${i.cls}`);finish(i,`${i.id} approved and finalized as ${i.cls}.`)}})}
 function startReturn(i){
@@ -2044,7 +2241,7 @@ function stepsOf(i){
  return S;
 }
 function instr(i){
- if(i.status==="pending")return viewer.key==="supervisor"?"Review the record, then approve and finalize it or return it to the specialist.":"Wait for the TCR Supervisor to approve or return it.";
+ if(i.status==="pending")return viewer.key==="supervisor"?"Approve and finalize it, or return it to the specialist.":"Wait for the TCR Supervisor to approve or return it.";
  if(isDone(i))return"Nothing. The record is final and locked.";
  if(!canEdit(i))return"Your access level can view this record only.";
  if(!i.resp.length&&needsVeh(i))return"Dispatch a responder in the Responders section.";
@@ -2058,19 +2255,63 @@ function instr(i){
  if(!i.pick)return"Choose a classification, then finalize.";
  return submitsForApproval(i)?"Submit for supervisor approval.":"Finalize the incident.";
 }
+const wide=()=>matchMedia("(min-width:1100px)").matches;
+let incTab=null,incTabFor=null,incPanels=null;
+function point(el){if(!el)return;try{el.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}el.classList.add("pointed");setTimeout(()=>el.classList.remove("pointed"),2600)}
+function openSec(fix){const el=$("sec-"+fix);
+ if(wide()&&incPanels&&incPanels[fix]){incTab=fix;applyTab();return}
+ if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}
+function instrGo(i){
+ if(i.status==="pending")return viewer.key==="supervisor"?()=>point($("appBtn")):null;
+ if(isDone(i)||!canEdit(i))return null;
+ if(!i.resp.length&&needsVeh(i))return()=>{openSec("responders");point($("rSend"))};
+ const na=i.resp.find(r=>!r.a&&!r.x),nc=i.resp.find(open);
+ if(na)return()=>{openSec("responders");point(document.querySelector("[data-arr]"))};
+ if(nc)return()=>{openSec("responders");point(document.querySelector("[data-clr]"))};
+ if(needsVeh(i)&&!i.vehicles.length)return()=>{openSec("vehicles");$("vForm").hidden=false;point($("vMake"))};
+ if(isCrash(i)&&!i.people.length&&!i.noPeople)return()=>point($("noneBtn"));
+ if(isCrash(i)&&!causeOk(i.cause))return()=>{openSec("cause");point($("cMain"))};
+ if(isCrash(i)&&i.dmg.yes===null)return()=>{openSec("cause");point($("cDmg"))};
+ if(!i.pick)return()=>point($("clsBox"));
+ return()=>point($("finBtn"))}
+function layoutIncident(i){
+ if(!wide())return;
+ const b=$("incBody"),h=t=>[...b.querySelectorAll(".card")].find(c=>{const x=c.querySelector("h2.h3");return x&&x.textContent.trim().startsWith(t)});
+ const TABS=[["responders","Responders","users"],["vehicles","Vehicles","road"],["people","Injured","user"],["cause",isCrash(i)?"Cause and damage":"Damage","alert"],["notes","Details","file"],["photos","Photos","camera"],["history","History","clock"]];
+ incPanels={responders:$("sec-responders"),vehicles:$("sec-vehicles"),people:$("sec-people"),cause:$("sec-cause"),notes:$("sec-notes"),photos:h("Photos and video"),history:h("Edit history")};
+ const facts=b.querySelector(".inc-h").closest(".card"),step=$("stepBox").closest(".card"),fin=$("sec-finalize"),strip=b.querySelector(".pstrip"),band=b.querySelector(".band");
+ const ck=i.status==="open"&&canEdit(i)?checks(i,i.pick):null;
+ const okOf=f=>{if(isDone(i))return["responders","vehicles","people","cause"].includes(f)?true:null;if(!ck)return null;const m=ck.filter(x=>x.fix===f);return m.length?m.every(x=>x.ok):null};
+ if(incTabFor!==i.id||!incPanels[incTab]){incTabFor=i.id;incTab=["responders","vehicles","people","cause"].find(f=>okOf(f)===false)||"responders"}
+ const irec=document.createElement("div");irec.className="irec";
+ const L=document.createElement("div");L.className="ileft";
+ const R=document.createElement("div");R.className="iright";
+ const tabs=document.createElement("div");tabs.className="itabs";tabs.id="incTabs";tabs.setAttribute("role","tablist");
+ tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k);return `<button type="button" role="tab" data-t="${k}" class="${o===true?"ok":o===false?"no":""}">${ico(o===false?"alert":o===true?"check-c":ic,"i sm")}${l}</button>`}).join("");
+ const P=document.createElement("div");P.className="ipanels";
+ TABS.forEach(([k])=>P.append(incPanels[k]));
+ if(strip)L.append(strip);if(band)L.append(band);L.append(facts,tabs,P);
+ R.append(step,fin);irec.append(L,R);b.append(irec);
+ tabs.addEventListener("click",e=>{const x=e.target.closest("[data-t]");if(x){incTab=x.dataset.t;applyTab()}});
+ applyTab()}
+function applyTab(){const t=$("incTabs");if(!t||!incPanels)return;
+ t.querySelectorAll("[data-t]").forEach(x=>x.setAttribute("aria-selected",String(x.dataset.t===incTab)));
+ Object.entries(incPanels).forEach(([k,el])=>{if(el)el.hidden=k!==incTab})}
+matchMedia("(min-width:1100px)").addEventListener("change",()=>{if(currentView==="incident")renderIncident()});
 function renderStepper(i){
  const S=stepsOf(i),cur=S.findIndex(s=>!s.d);
  $("stepBox").innerHTML=`<ol class="stepper" aria-label="Progress">${S.map((s,k)=>`<li class="${s.d?"done":k===cur?"cur":""}" ${k===cur?'aria-current="step"':""}><span class="sd">${s.d?ico("check","i sm"):k+1}</span>${s.l}</li>`).join("")}</ol><div class="nextline">${ico("arrow","i")}<span>${isDone(i)||(!canEdit(i)&&i.status!=="pending")?"":"Next: "}${esc(instr(i))}</span></div>`;
 }
 function renderReady(i){
  const box=$("readyBox");if(!box)return;
+ const cd=$("clsDesc");if(cd)cd.textContent=i.pick?`${i.pick}: ${CLASSES[i.pick]}`:"";
  const ck=checks(i,i.pick),ok=ck.every(c=>c.ok),sub=submitsForApproval(i),label=sub?"Submit for supervisor approval":"Finalize incident";
  box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>
-  <div class="row-btns"><button class="btn btn-primary" id="finBtn" ${ok?"":"disabled"}>${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
+  <div class="row-btns"><button class="btn btn-primary${ok?"":" is-wait"}" id="finBtn" aria-disabled="${!ok}">${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
   <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items above to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
  decorateCards(i,true);
- box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const el=$("sec-"+b.dataset.fix);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}));
- $("finBtn").addEventListener("click",()=>{submitsForApproval(i)?startSubmit(i):startFinalize(i)});
+ box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.fix;if(f==="finalize")point($("clsBox"));else openSec(f)}));
+ $("finBtn").addEventListener("click",()=>{const bad=ck.find(c=>!c.ok);if(bad){openSec(bad.fix);if(bad.fix==="finalize")point($("clsBox"));else point(box.querySelector("li.no"));return}submitsForApproval(i)?startSubmit(i):startFinalize(i)});
  const nb=$("noneBtn");if(nb)nb.addEventListener("click",()=>{i.noPeople=true;logI(i,"Confirmed no injured, fatality or medical case");renderIncident();toast("Recorded: nobody hurt.")});
 }
 const CARD_ICON={"Photos and video":"camera","Responders":"users","Cause and damage":"alert","Damage to property":"alert","Vehicles involved":"road","Injured, fatality and medical":"user","Incident details":"file","Edit history":"clock","Finalize":"check-c","Finalized":"lock"};
@@ -2102,7 +2343,7 @@ function renderIncident(){
  if(isDone(i))band=`<div class="band final">${ico("lock","i")}<span><b>Final and locked.</b> Finalized as ${i.cls} by ${esc(i.fin.by)} at ${mil(i.fin.t)}.</span></div>`;
  let fin;
  if(isDone(i))fin=`<div class="locked">${ico("lock","i")}<span>Finalized as <b>${i.cls}</b> by ${esc(i.fin.by)} at <span class="mono">${mil(i.fin.t)}</span>. The record is locked.</span></div>`;
- else if(i.status==="pending")fin=`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 14px;color:var(--ink-2)"><b>${i.cls}</b><div class="sub">${CLASSES[i.cls]}</div></div>${viewer.key==="supervisor"?`<div class="row-btns"><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`:`<div class="hint">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}`;
+ else if(i.status==="pending")fin=`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 14px;color:var(--ink-2)"><b>${i.cls}</b><div class="sub">${i.cls!=="Minor"&&minClass(i).cls===i.cls?esc(minClass(i).why):""}</div></div>${viewer.key==="supervisor"?`<div class="row-btns"><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`:`<div class="hint">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}`;
  else if(edit)fin=`<div id="clsBox"></div><div id="readyBox" style="margin-top:20px"></div>`;
  else fin=`<div class="hint">Your access level can view this record only.</div>`;
  const sel=(id,arr,v,blank)=>`<select id="${id}">${blank?`<option value="">${blank}</option>`:""}${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
@@ -2199,9 +2440,9 @@ function renderIncident(){
  </div>`;
  renderStepper(i);decorateCards(i,edit);
  if(edit){
-  $("clsBox").innerHTML=`<div class="cls" role="radiogroup" aria-label="Classification">${Object.keys(CLASSES).map(k=>`<label class="opt"><input type="radio" name="cls" value="${k}" ${i.pick===k?"checked":""}><span class="t">${k}</span>${CLASSES[k]}</label>`).join("")}</div>
-   <div class="hint" id="minLine">Minimum for this record under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?" (nothing on the record is listed under Major or Material)":`, because of “${esc(minClass(i).why)}”`}. A medical case alone sets no minimum.</div>
-   <fieldset class="chks" style="margin-top:14px"><legend>Also seen on the road (TOR item 24 wording)</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset>`;
+  $("clsBox").innerHTML=`<div class="cls" role="radiogroup" aria-label="Classification">${Object.keys(CLASSES).map(k=>`<label class="opt"><input type="radio" name="cls" value="${k}" ${i.pick===k?"checked":""}><span class="t">${k}</span><span class="d">${CLASSES[k]}</span></label>`).join("")}</div>
+   <div class="hint keep" id="clsDesc"></div><div class="hint keep" id="minLine">Minimum under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?"":`, because of “${esc(minClass(i).why)}”`}.</div>
+   <details class="flagsd" ${Object.values(i.flags).some(Boolean)?"open":""}><summary>Also seen on the road (TOR item 24)</summary><fieldset class="chks" style="margin-top:8px"><legend>Tick any that apply</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset></details>`;
   document.querySelectorAll('input[name="cls"]').forEach(r=>r.addEventListener("change",()=>{i.pick=r.value;renderReady(i);renderStepper(i)}));
   document.querySelectorAll("[data-flag]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.flag;i.flags[k]=x.checked;
    logI(i,`${x.checked?"Marked":"Unmarked"}: ${FLAGS[k][1]}`);renderIncident();toast(x.checked?`Marked: ${FLAGS[k][1]}.`:`Unmarked: ${FLAGS[k][1]}.`)}));
@@ -2259,6 +2500,7 @@ function renderIncident(){
   setTimeout(()=>{b.disabled=false;b.innerHTML=lbl;toast("Media download prepared. Downloads are turned off in this preview.")},700)}));
  $("appBtn")&&$("appBtn").addEventListener("click",()=>startApprove(i));
  $("retBtn")&&$("retBtn").addEventListener("click",()=>startReturn(i));
+ layoutIncident(i);
 }
 
 /* reports */
@@ -2353,25 +2595,61 @@ function renderRoles(){const Y=`<span class="yes" aria-label="Yes">${ico("check"
  const A=[["Department Head",0,0,1],["Sector Heads",1,1,1],["Supervisor",1,1,1],["Team Leader",1,0,0],["Patrol Crew",1,0,0],["Investigator",1,0,0],["TCR Specialist",1,1,1],["Data Analyst",1,1,1],["Administrator",1,1,1]];
  $("nlexAccess").innerHTML=A.map(([u,...m])=>`<tr><td><b style="color:var(--ink)">${u}</b></td>${m.map(x=>`<td class="c">${x?`<span class="xm" aria-label="Yes">X</span>`:`<span class="sr-none" aria-label="No"></span>`}</td>`).join("")}</tr>`).join("")}
 
-/* walkthrough: every role's screen, in the order an incident travels */
+/* guide: one bar, six steps, ONE incident from the phone to the supervisor. It says what is needed or what comes next; pressing it points at the item. */
 const TOUR=[
- {who:"field",view:"patrol",t:"Patrol logs the incident from the phone."},
- {who:"specialist",view:"board",t:"TCR sees it on the live board and dispatches."},
- {who:"specialist",view:"incident",id:"N0000119",t:"The specialist completes the record."},
- {who:"supervisor",view:"incident",id:"N0000120",t:"The supervisor approves a road crash."},
- {who:"supervisor",view:"reports",to:"srHead",t:"The field supervisor generates the end-of-shift report."},
- {who:"supervisor",view:"dash",t:"Managers see the dashboard and the reports."}
+ {who:"field",view:"patrol"},
+ {who:"specialist",view:"board"},
+ {who:"specialist",view:"incident",id:()=>flowId||"N0000119"},
+ {who:"supervisor",view:"incident",id:()=>flowId||"N0000120"},
+ {who:"supervisor",view:"reports",rep:2},
+ {who:"supervisor",view:"dash"}
 ];
-let tourIdx=0;
-function tourShow(){const st=TOUR[tourIdx];$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=viewer.title;$("tourT").textContent=st.t;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1}
-function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id;go(st.view);
- if(st.to){const el=$(st.to);if(el)setTimeout(()=>{const c=el.closest(".card");window.scrollTo(0,c.getBoundingClientRect().top+window.scrollY-document.querySelector(".nx-top").offsetHeight-$("tour").offsetHeight-12)},0)}tourShow()}
+function syncNxh(){const t=document.querySelector(".nx-top").offsetHeight,st=document.querySelector(".nx-sub").offsetHeight,r=document.documentElement.style;r.setProperty("--nxh",t+"px");r.setProperty("--chrome",(t+st)+"px")}
+window.addEventListener("resize",syncNxh);
+let tourIdx=0,gGo=null,gKey="";
+function tourShow(){$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=viewer.title;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1;guideSync()}
+function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id();go(st.view);
+ if(st.rep)repTab(st.rep);tourShow()}
 /* the bar always describes the screen on display, however it was opened */
 function tourSync(){const k={patrol:0,board:1,incident:viewer.key==="supervisor"?3:2,reports:4,dash:5}[currentView];
- if(k===undefined||TOUR[k].who!==viewer.key){tourIdx=-1;$("tourN").textContent="Outside the walkthrough";$("tourR").textContent=viewer.title;$("tourT").textContent="Press Next step to start at step 1.";$("tourPrev").disabled=true;$("tourNext").disabled=false;return}
+ if(k===undefined||TOUR[k].who!==viewer.key){tourIdx=-1;$("tourN").textContent="Outside the walkthrough";$("tourR").textContent=viewer.title;$("tourPrev").disabled=true;$("tourNext").disabled=false;guideSync();return}
  tourIdx=k;tourShow()}
-function syncNxh(){document.documentElement.style.setProperty("--nxh",document.querySelector(".nx-top").offsetHeight+"px")}
-window.addEventListener("resize",syncNxh);
+function guideFor(k){
+ const dl=document.querySelector("dialog[open]");
+ if(dl&&$("dlgYes"))return{t:`Check the details, then press “${$("dlgYes").textContent.trim()}”.`,kind:"next",go:()=>point($("dlgYes"))};
+ if(k===0){
+  if(!$("pDone").hidden)return doneWaiting?{t:"Saved on the phone. Untick “Simulate: no signal” and it sends by itself.",kind:"next",go:()=>point($("pNoSig").closest("label"))}:{t:`${flowId||"The report"} is on the TCR board. Press Next step.`,kind:"ok",done:true};
+  if(!$("pUpd").hidden)return{t:"Press Back to return to the list.",kind:"next",go:()=>point($("pUpdBack"))};
+  if(!$("pHome").hidden){
+   if(pStarted)return{t:"Press Resume to continue the report.",kind:"next",go:()=>point($("pResume"))};
+   if(offline&&outbox.length)return{t:"Untick “Simulate: no signal” to send the saved report.",kind:"next",go:()=>point($("pNoSig").closest("label"))};
+   return{t:"Press Create Incident, then Road Crash.",kind:"next",go:()=>point($("pCiList").hidden?$("pCiBtn"):$("pCiList").querySelector('[data-ci="Road Crash"]'))}}
+  if(typeof gps!=="undefined"&&gps.state==="finding")return{t:"Finding the location…",kind:"next"};
+  const m=pMissing();
+  if(m.length){
+   if(pPage===1&&$("pGpsOk")&&!$("pKm").value.trim())return{t:"KM Post: press Correct, or type it.",kind:"need",go:()=>point($("pGpsOk"))};
+   const to={"KM Post":[1,"pKm"],"Type":[2,"pSub"],"Specify":[2,"pSpec"],"Save or cancel the open entry":[3,"aSave"]}[m[0]]||[pPage,"pNext"];
+   return{t:m.join(", "),kind:"need",go:()=>{pGoPage(to[0]);const e=$(to[1]);if(e){if(e.focus)e.focus();point(e)}}}}
+  return pPage===1?{t:"Press Next.",kind:"next",go:()=>point($("pNext"))}:{t:"Press Send to TCR.",kind:"next",go:()=>point($("pSend"))}}
+ if(k===1){const id=flowId||"N0000119";return{t:flowId?`${id} is on the board. Open it, then Next step.`:"Open an incident, or press Next step.",kind:"next",done:true,go:()=>point(document.querySelector(`#rows tr[data-id="${id}"]`))}}
+ if(k===2||k===3){
+  const i=incidents.find(x=>x.id===currentId);if(!i)return{t:"Open an incident.",kind:"next"};
+  if(k===2&&i.status!=="open")return{t:isDone(i)?"Finalized and locked. Press Next step.":"Submitted for approval. Press Next step.",kind:"ok",done:true};
+  if(k===3&&isDone(i))return{t:"Approved and locked. Press Next step.",kind:"ok",done:true};
+  return{t:instr(i),kind:"next",go:instrGo(i)}}
+ if(k===4)return{t:"Every incident the crew attended. Press Next step.",kind:"ok",done:true};
+ return{t:"Then open Window, Reports and shift report.",kind:"next",done:true,go:()=>point(document.querySelector('[data-dd="win"]'))}}
+function guideSync(){
+ const t=$("tourT"),nx=$("tourNext"),idEl=$("tourId");
+ let g,idv="";
+ if(tourIdx<0)g={t:"Press Next step to start at step 1.",kind:"next",done:true};
+ else{g=guideFor(tourIdx);idv=tourIdx<2?(flowId||""):tourIdx<4?(currentId||""):""}
+ const txt=(g.kind==="need"?"Needed: ":g.kind==="ok"?"✓ ":"Next: ")+g.t,key=txt+"|"+idv+"|"+(g.done?1:0)+"|"+g.kind;
+ gGo=g.go||null;
+ if(key!==gKey){gKey=key;t.textContent=txt;t.className="tour-t gd"+(g.kind==="need"?" need":g.kind==="ok"?" ok":"");idEl.textContent=idv;nx.className="btn btn-sm "+(g.done?"btn-primary":"btn-outline")}
+ document.body.classList.toggle("in-tour",tourIdx>=0);syncNxh()}
+$("tourT").addEventListener("click",()=>{if(gGo)gGo()});
+setInterval(guideSync,250);
 $("tourPrev").addEventListener("click",()=>tourGo(tourIdx-1));$("tourNext").addEventListener("click",()=>tourGo(tourIdx+1));
 document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;if(document.querySelector("dialog[open]"))return;
  if(e.key==="ArrowRight"){e.preventDefault();tourGo(tourIdx+1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(tourIdx-1)}});
@@ -2435,30 +2713,27 @@ $("pForm").addEventListener("click",()=>setTimeout(saveDraft,0));
 /* Enter in a text box never sends a report */
 ["pForm","pUpd"].forEach(f=>$(f).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.preventDefault()}));
 
-/* presenter's guide: with ?p=1 in the address, the next control to press glows. It never presses anything. */
-const GUIDE=new URLSearchParams(location.search).get("p")==="1";
-let seenDash=false,glowEl=null;
-function guideTarget(){
- if(document.querySelector("dialog[open]"))return null;
- const nosig=()=>$("pNoSig").closest("label"),next=$("tourNext");
- if(currentView==="patrol"){seenDash=false;
-  if(flushing)return null;
-  if(!$("pUpd").hidden){const filled=$("pUpdNote").value.trim()||media.u.length||(upd&&pVehs.length+pPeople.length>upd.locked.size);return filled?$("pUpdSend"):$("pUpdNote")}
-  if(!$("pDone").hidden)return offline?nosig():next;
-  if(!$("pHome").hidden){if(pStarted)return $("pResume");if(offline&&outbox.length)return nosig();if(seq>122)return next;return $("pCiList").hidden?$("pCiBtn"):$("pCiList").querySelector('[data-ci="Road Crash"]')}
-  if(pPage===1)return gps.state==="finding"?null:($("pGpsOk")&&!$("pKm").value.trim())?$("pGpsOk"):(pMissing().length?$("pKm"):$("pNext"));
-  if(TYPES[pType].length&&!$("pSub").value)return pPage===2?$("pSub"):$("pBack");
-  if(readExtras("p").specMissing)return $("pSpec");
-  if(!$("pAddBox").hidden)return $("aSave");
-  return offline?$("pSend"):nosig()}
- if(currentView==="dash"){seenDash=true;const m=document.querySelector("#ddWin .dd-m");return m.hidden?document.querySelector('[data-dd="win"]'):m.querySelector('[data-go="reports"]')}
- if(currentView==="reports"&&seenDash)return null;
- return ["board","incident","reports"].includes(currentView)?next:null}
-function guideTick(){const t=guideTarget();if(t===glowEl&&(!t||t.classList.contains("glow")))return;
- document.querySelectorAll(".glow").forEach(e=>e.classList.remove("glow"));glowEl=t;if(!t)return;t.classList.add("glow");
- const ph=t.closest(".phone");if(ph&&!t.closest(".pfoot")&&!t.closest("#pHome")){const z=+ph.style.zoom||1,foot=$("pNav").hidden?0:$("pNav").getBoundingClientRect().height,a=ph.getBoundingClientRect(),r=t.getBoundingClientRect();
-  if(r.bottom>a.bottom-foot-14)ph.scrollTop+=(r.bottom-(a.bottom-foot)+24)/z;else if(r.top<a.top+70*z)ph.scrollTop-=(a.top+70*z-r.top+24)/z}}
-if(GUIDE)setInterval(guideTick,150);
+/* board: table and strip on the left, map on the right; search folded away. Reports: three tabs. */
+function repTab(n){const v=$("v-reports"),kids=[...v.children].filter(c=>c.dataset.rp||c.classList.contains("sheetset"));
+ v.querySelectorAll("#repTabs [data-r]").forEach(x=>x.setAttribute("aria-selected",String(+x.dataset.r===n)));
+ kids.forEach(c=>{if(c.classList.contains("sheetset"))c.hidden=n===1;else c.hidden=n!==1});
+ const ss=v.querySelector(".sheetset");if(ss)[...ss.children].forEach(c=>c.hidden=+c.dataset.rp!==n)}
+(function(){
+ const bv=$("v-board"),cs=[...bv.querySelectorAll(":scope>.card")],bot=document.createElement("div");bot.className="bbot";
+ const bb=document.createElement("div");bb.className="itabs";bb.setAttribute("role","tablist");
+ bb.innerHTML=`<button type="button" role="tab" data-b="1" aria-selected="true">Expressway strip</button><button type="button" role="tab" data-b="2" aria-selected="false">Map</button>`;
+ bot.append(bb,cs[1],cs[2]);bv.append(bot);cs[2].hidden=true;const tb=cs[1].querySelector(".toolbar");bb.append(tb);
+ bb.addEventListener("click",e=>{const x=e.target.closest("[data-b]");if(!x)return;const n=+x.dataset.b;tb.hidden=n!==1;bb.querySelectorAll("[data-b]").forEach(y=>y.setAttribute("aria-selected",String(+y.dataset.b===n)));cs[1].hidden=n!==1;cs[2].hidden=n!==2});
+ const sf=$("sForm"),d=document.createElement("details");d.className="srchd";d.innerHTML="<summary>Search incidents</summary>";sf.before(d);d.append(sf);
+ const rv=$("v-reports"),ss=rv.querySelector(".sheetset"),kids=[...rv.children];
+ kids[0].dataset.rp="1";kids[1].dataset.rp="1";
+ [...ss.children].forEach((c,k)=>c.dataset.rp=k<4?"2":"3");
+ const bar=document.createElement("div");bar.className="itabs";bar.id="repTabs";bar.setAttribute("role","tablist");
+ bar.innerHTML=`<button type="button" role="tab" data-r="1">Reports and charts</button><button type="button" role="tab" data-r="2">Shift report · page 1</button><button type="button" role="tab" data-r="3">Shift report · page 2</button>`;
+ rv.prepend(bar);bar.addEventListener("click",e=>{const x=e.target.closest("[data-r]");if(x)repTab(+x.dataset.r)});
+ repTab(1);
+ const si=document.querySelector(".nx-sub-in");si.insertBefore(document.querySelector(".tour-in"),si.querySelector(".top-right"));
+})();
 
 /* start */
 const draft=restoreDraft();
@@ -2469,5 +2744,6 @@ if(draft){restoring=true;if(currentView==="patrol")pShow("form");
  if(draft.add&&currentView==="patrol"){$("pAddBtn").click();Object.entries(draft.add).forEach(([k,v])=>{if($(k))$(k).value=v})}
  restoring=false;saveDraft()}
 restoreBox();
+const ft=document.querySelector(".foot");if(ft)ft.title=ft.textContent;
 syncNxh();tourSync();
 </script>
