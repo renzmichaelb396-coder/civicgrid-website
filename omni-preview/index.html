@@ -500,6 +500,19 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 .phone .mine{border-top:0}
 #pDetails{display:flex;flex-direction:column;gap:14px}
 .saved{font-size:11px;opacity:.9}
+/* v18 record page: one icon per section, soft shadow, clearer gaps, green or amber edge */
+#incBody .card{box-shadow:0 1px 2px rgba(15,23,42,.07),0 8px 20px -10px rgba(15,23,42,.22);border-left:4px solid var(--line-strong)}
+#incBody .card + .card{margin-top:22px}
+#incBody .card.is-ok{border-left-color:var(--ok)}
+#incBody .card.is-no{border-left-color:#d97706;background:linear-gradient(90deg,var(--warn-bg),var(--surface) 140px)}
+#incBody .card h2.h3{display:flex;align-items:center;gap:10px;font-size:16px;font-weight:700;color:var(--ink)}
+#incBody .ci{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--primary-50);color:var(--primary);flex:none}
+#incBody .ci svg{width:18px;height:18px}
+#incBody .card.is-ok .ci{background:var(--ok-bg);color:var(--ok)}
+#incBody .card.is-no .ci{background:#fef3c7;color:#b45309}
+#incBody .sect-st{margin-left:auto;font-size:12px;font-weight:700;display:inline-flex;gap:6px;align-items:center}
+#incBody .card.is-ok .sect-st{color:var(--ok)} #incBody .card.is-no .sect-st{color:#b45309}
+#incBody .band.final{background:var(--ok-bg);color:var(--ok);border-color:#86efac;box-shadow:0 4px 12px -6px rgba(21,128,61,.4)}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1899,11 +1912,6 @@ function startReturn(i){
  confirmDlg({title:`Return ${i.id} to the specialist?`,sub:"The record reopens for editing. Your note is saved in the edit history.",
   note:{label:"What needs to be fixed",ph:"For example: add the second vehicle's plate.",err:"Write what needs to be fixed before returning it."},
   yes:"Yes, return to specialist",onConfirm:text=>{i.status="open";i.pick=i.cls;i.cls=null;i.subm=null;i.returnNote={by:who(),t:new Date(),text};logI(i,`Returned to specialist: ${text}`);finish(i,`${i.id} returned to the specialist.`)}})}
-function startCorrection(i){
- confirmDlg({title:`Request a correction to ${i.id}?`,sub:"The record reopens for editing. Your reason is saved in the edit history.",
-  note:{label:"Reason for the correction",ph:"For example: wrong km post entered.",err:"Write the reason before reopening the record."},
-  yes:"Yes, reopen the record",onConfirm:text=>{i.status="open";i.pick=i.cls;i.cls=null;i.fin=null;i.returnNote={by:who(),t:new Date(),text:`Reopened for correction: ${text}`};logI(i,`Reopened for correction: ${text}`);finish(i,`${i.id} reopened for correction.`)}})}
-
 /* control room: log an incident seen on CCTV or reported by hotline or ECB */
 const canLog=()=>["specialist","supervisor"].includes(viewer.key);
 function startLog(){
@@ -1995,10 +2003,28 @@ function renderReady(i){
  box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>
   <div class="row-btns"><button class="btn btn-primary" id="finBtn" ${ok?"":"disabled"}>${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
   <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items above to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
+ decorateCards(i,true);
  box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const el=$("sec-"+b.dataset.fix);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}));
  $("finBtn").addEventListener("click",()=>{submitsForApproval(i)?startSubmit(i):startFinalize(i)});
  const nb=$("noneBtn");if(nb)nb.addEventListener("click",()=>{i.noPeople=true;logI(i,"Confirmed no injured, fatality or medical case");renderIncident();toast("Recorded: nobody hurt.")});
 }
+const CARD_ICON={"Photos and video":"camera","Responders":"users","Cause and damage":"alert","Damage to property":"alert","Vehicles involved":"road","Injured, fatality and medical":"user","Incident details":"file","Edit history":"clock","Finalize":"check-c","Finalized":"lock"};
+/* the amber or green edge follows the same checklist as "Before you finalize": one-for-one, nothing new */
+const CARD_FIX={"sec-responders":"responders","sec-vehicles":"vehicles","sec-people":"people","sec-cause":"cause","sec-finalize":"finalize"};
+function decorateCards(i,edit){
+ const ck=edit?checks(i,i.pick):null;
+ document.querySelectorAll("#incBody .card").forEach(c=>{
+  const h=c.querySelector("h2.h3");if(!h)return;
+  c.classList.remove("is-ok","is-no");const old=h.querySelector(".sect-st");if(old)old.remove();
+  const t=h.textContent.trim(),name=CARD_ICON[t];
+  if(name&&!h.querySelector(".ci"))h.insertAdjacentHTML("afterbegin",`<span class="ci">${ico(name,"i")}</span>`);
+  const fix=CARD_FIX[c.id];
+  if(isDone(i)){if(fix){c.classList.add("is-ok")}return}
+  if(!ck||!fix)return;
+  const mine=ck.filter(x=>x.fix===fix);if(!mine.length)return;
+  const ok=mine.every(x=>x.ok);
+  c.classList.add(ok?"is-ok":"is-no");
+  h.insertAdjacentHTML("beforeend",`<span class="sect-st">${ico(ok?"check-c":"alert","i sm")}${ok?"Complete":"Needs attention"}</span>`)})}
 function renderIncident(){
  const i=incidents.find(x=>x.id===currentId)||incidents.find(x=>!isDone(x))||incidents[0];currentId=i.id;
  const edit=canEdit(i);
@@ -2008,8 +2034,9 @@ function renderIncident(){
  let band="";
  if(i.returnNote&&i.status==="open")band=`<div class="band warn">${ico("alert","i")}<span><b>${esc(i.returnNote.by)} at ${mil(i.returnNote.t)}:</b> ${esc(i.returnNote.text)}</span></div>`;
  if(i.status==="pending")band=`<div class="band info">${ico("clock","i")}<span><b>${viewer.key==="supervisor"?"Waiting for your approval.":"Waiting for a TCR Supervisor."}</b> Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as ${i.cls}.${viewer.key==="supervisor"?"":" The record cannot be edited until the supervisor decides."}</span></div>`;
+ if(isDone(i))band=`<div class="band final">${ico("lock","i")}<span><b>Final and locked.</b> Finalized as ${i.cls} by ${esc(i.fin.by)} at ${mil(i.fin.t)}.</span></div>`;
  let fin;
- if(isDone(i))fin=`<div class="locked">${ico("lock","i")}<span>Finalized as <b>${i.cls}</b> by ${esc(i.fin.by)} at <span class="mono">${mil(i.fin.t)}</span>. Later changes need a TCR Supervisor and are logged.</span></div>${viewer.key==="supervisor"?`<div class="row-btns" style="margin-top:14px"><button class="btn btn-outline" id="corrBtn">Request correction</button></div>`:""}`;
+ if(isDone(i))fin=`<div class="locked">${ico("lock","i")}<span>Finalized as <b>${i.cls}</b> by ${esc(i.fin.by)} at <span class="mono">${mil(i.fin.t)}</span>. The record is locked.</span></div>`;
  else if(i.status==="pending")fin=`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 14px;color:var(--ink-2)"><b>${i.cls}</b><div class="sub">${CLASSES[i.cls]}</div></div>${viewer.key==="supervisor"?`<div class="row-btns"><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`:`<div class="hint">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}`;
  else if(edit)fin=`<div id="clsBox"></div><div id="readyBox" style="margin-top:20px"></div>`;
  else fin=`<div class="hint">Your access level can view this record only.</div>`;
@@ -2105,7 +2132,7 @@ function renderIncident(){
   <h2 class="h3" style="margin-bottom:14px">${isDone(i)?"Finalized":"Finalize"}</h2>
   ${fin}
  </div>`;
- renderStepper(i);
+ renderStepper(i);decorateCards(i,edit);
  if(edit){
   $("clsBox").innerHTML=`<div class="cls" role="radiogroup" aria-label="Classification">${Object.keys(CLASSES).map(k=>`<label class="opt"><input type="radio" name="cls" value="${k}" ${i.pick===k?"checked":""}><span class="t">${k}</span>${CLASSES[k]}</label>`).join("")}</div>
    <div class="hint" id="minLine">Minimum for this record under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?" (nothing on the record is listed under Major or Material)":`, because of “${esc(minClass(i).why)}”`}. A medical case alone sets no minimum.</div>
@@ -2167,7 +2194,6 @@ function renderIncident(){
   setTimeout(()=>{b.disabled=false;b.innerHTML=lbl;toast("Media download prepared. Downloads are turned off in this preview.")},700)}));
  $("appBtn")&&$("appBtn").addEventListener("click",()=>startApprove(i));
  $("retBtn")&&$("retBtn").addEventListener("click",()=>startReturn(i));
- $("corrBtn")&&$("corrBtn").addEventListener("click",()=>startCorrection(i));
 }
 
 /* reports */
