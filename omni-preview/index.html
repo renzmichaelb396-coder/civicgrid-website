@@ -2080,6 +2080,7 @@ const dlg=$("dlg");
 let dlgBusy=false;
 dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlgBusy)dlg.close()});
 dlg.addEventListener("cancel",e=>{if(dlgBusy)e.preventDefault()});
+dlg.addEventListener("keydown",e=>{if(dlgBusy&&e.key==="Escape")e.preventDefault()});
 function confirmDlg(o){
  const boxes=(o.boxes||[]).map((b,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${b}</span></label>`).join("");
  dlg.innerHTML=`<form class="dlg-in" novalidate onsubmit="return false">
@@ -2301,7 +2302,7 @@ function renderIncident(){
  let fin;
  if(isDone(i))fin=`<div class="locked">${ico("lock","i")}<span>Finalized as <b>${i.cls}</b> by ${esc(i.fin.by)} at <span class="mono">${mil(i.fin.t)}</span>. The record is locked.</span></div>`;
  else if(i.status==="pending"){const ck=checks(i,i.cls),all=ck.every(c=>c.ok),why=i.cls!=="Minor"&&minClass(i).cls===i.cls?` (${esc(minClass(i).why)})`:"";
-  fin=viewer.key==="supervisor"?`<div class="apprpanel"><h3>${ico(all?"check-c":"alert","i")}${all?"Complete. Ready for your approval":"Check before approving"}</h3><p>Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as <b>${i.cls}</b>${why}.</p><ul class="apprchk">${ck.filter(c=>c.ok).map(c=>`<li>${c.label}</li>`).join("")}</ul><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`
+  fin=viewer.key==="supervisor"?`<div class="apprpanel"><h3>${ico(all?"check-c":"alert","i")}${all?"Complete. Ready for your approval":"Check before approving"}</h3><p>Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as <b>${i.cls}</b>${why}.</p>${all?"":`<p style="color:var(--bad);font-weight:600">${ck.filter(c=>!c.ok).map(c=>`${c.label}: ${c.why}`).join("<br>")}</p>`}<ul class="apprchk">${ck.filter(c=>c.ok).map(c=>`<li>${c.label}</li>`).join("")}</ul><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`
   :`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 8px;color:var(--ink-2)"><b>${i.cls}</b>${why}</div><div class="hint keep">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}
  else if(edit)fin=`<div id="clsBox"></div><div id="readyBox" style="margin-top:20px"></div>`;
  else fin=`<div class="hint">Your access level can view this record only.</div>`;
@@ -2401,9 +2402,9 @@ function renderIncident(){
  if(edit){
   $("clsBox").innerHTML=`<div class="cls" role="radiogroup" aria-label="Classification">${Object.keys(CLASSES).map(k=>`<label class="opt"><input type="radio" name="cls" value="${k}" ${i.pick===k?"checked":""}><span class="t">${k}</span><span class="d">${CLASSES[k]}</span></label>`).join("")}</div>
    <div class="hint keep" id="clsDesc"></div><details class="clsall"><summary>What each class means (TOR item 24)</summary><dl>${Object.keys(CLASSES).map(k=>`<dt>${k}</dt><dd>${CLASSES[k]}</dd>`).join("")}</dl></details><div class="hint keep" id="minLine">Minimum under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?"":`, because of “${esc(minClass(i).why)}”`}.</div>
-   <details class="flagsd" ${flagsOpen||Object.values(i.flags).some(Boolean)?"open":""}><summary>Also seen on the road (TOR item 24)</summary><fieldset class="chks" style="margin-top:8px"><legend>Tick any that apply</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset></details>`;
+   <details class="flagsd" ${flagsOpen===i.id||Object.values(i.flags).some(Boolean)?"open":""}><summary>Also seen on the road (TOR item 24)</summary><fieldset class="chks" style="margin-top:8px"><legend>Tick any that apply</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset></details>`;
   document.querySelectorAll('input[name="cls"]').forEach(r=>r.addEventListener("change",()=>{i.pick=r.value;renderReady(i);renderStepper(i)}));
-  document.querySelectorAll("[data-flag]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.flag;i.flags[k]=x.checked;flagsOpen=true;
+  document.querySelectorAll("[data-flag]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.flag;i.flags[k]=x.checked;flagsOpen=i.id;
    logI(i,`${x.checked?"Marked":"Unmarked"}: ${FLAGS[k][1]}`);renderIncident();toast(x.checked?`Marked: ${FLAGS[k][1]}.`:`Unmarked: ${FLAGS[k][1]}.`)}));
   renderReady(i);
  }
@@ -2591,14 +2592,14 @@ function guideFor(k){
    const to={"KM Post":[1,"pKm"],"Type":[2,"pSub"],"Specify":[2,"pSpec"],"Save or cancel the open entry":[3,"aSave"]}[m[0]]||[pPage,"pNext"];
    return{t:m.join(", "),kind:"need",go:()=>{pGoPage(to[0]);const e=$(to[1]);if(e){if(e.focus)e.focus();point(e)}}}}
   return pPage===1?{t:"Press Next.",kind:"next",go:()=>point($("pNext"))}:{t:"Press Send to TCR.",kind:"next",go:()=>point($("pSend"))}}
- if(k===1){const id=flowId||"N0000119";return{t:flowId?`${id} is on the board. Open it, then Next step.`:"Open an incident, or press Next step.",kind:"next",done:true,go:()=>point(document.querySelector(`#rows tr[data-id="${id}"]`))}}
+ if(k===1){const id=flowId||"N0000119";return{t:flowId?`${id} is on the board. Open it, then Next step.`:"Open an incident, or press Next step.",kind:"next",done:true,go:()=>{showList();point(document.querySelector(`#rows tr[data-id="${id}"]`))}}}
  if(k===2||k===3){
   const i=incidents.find(x=>x.id===currentId);if(!i)return{t:"Open an incident.",kind:"next"};
   if(k===2&&i.status!=="open")return{t:isDone(i)?"Finalized and locked. Press Next step.":"Submitted for approval. Press Next step.",kind:"ok",done:true};
   if(k===3&&isDone(i))return{t:`${i.subm?"Approved":"Finalized"} and locked. Press Next step.`,kind:"ok",done:true};
   return{t:instr(i),kind:"next",go:instrGo(i)}}
  if(k===4)return{t:"Every incident the crew attended. Press Next step.",kind:"ok",done:true};
- return{t:"Counts and heat map. End of the walkthrough.",kind:"ok",done:true}}
+ return{t:currentView==="reports"?"Reports and shift report. End of the walkthrough.":"Counts and heat map. End of the walkthrough.",kind:"ok",done:true}}
 function guideSync(){
  const t=$("tourT"),nx=$("tourNext"),idEl=$("tourId");
  let g,idv="";
@@ -2678,6 +2679,8 @@ function repTab(n){const v=$("v-reports"),kids=[...v.children].filter(c=>c.datas
  v.querySelectorAll("#repTabs [data-r]").forEach(x=>x.setAttribute("aria-selected",String(+x.dataset.r===n)));
  kids.forEach(c=>{if(c.classList.contains("sheetset"))c.hidden=n===1;else c.hidden=n!==1});
  const ss=v.querySelector(".sheetset");if(ss)[...ss.children].forEach(c=>c.hidden=+c.dataset.rp!==n)}
+function showList(){const b=document.querySelector('#boardTabs [data-b="0"]');if(b)b.click()}
+document.addEventListener("click",e=>{if(e.target.closest('[data-go="board"]'))showList()});
 (function(){
  const bv=$("v-board"),cs=[...bv.querySelectorAll(":scope>.card")],bbar=document.createElement("div");bbar.className="itabs";bbar.id="boardTabs";bbar.setAttribute("role","tablist");
  bbar.innerHTML=["Incident list","Expressway strip","Map"].map((l,k)=>`<button type="button" role="tab" data-b="${k}" aria-selected="${k===0}">${l}</button>`).join("");
