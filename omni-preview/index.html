@@ -553,23 +553,29 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 #pUpd{flex:1 0 auto}
 #pUpd>.row-btns{position:sticky;bottom:0;z-index:3;margin:auto -16px -16px;padding:10px 16px;background:#f7f9fc;border-top:1px solid var(--line);flex-wrap:nowrap}
 #pUpd>.row-btns #pUpdSend{flex:1}
-/* ---- v20 (2026-12-30): one screen per step, one guide bar, short checks ---- */
+/* ---- v21 (2026-12-31): one screen per step, even spacing, one guide bar ---- */
 .nx-head{padding-top:4px;padding-bottom:4px}
 .nx-title .wm svg{height:18px}.nx-title span{font-size:12px;margin-top:0}
-.nx-menu{padding-top:3px;padding-bottom:3px}
+.nx-menu{padding-top:4px;padding-bottom:4px}
+.main{min-height:calc(100vh - var(--nxh,81px))}
 .nx-sub{position:sticky;top:var(--nxh,102px);z-index:26}
-.nx-sub-in{max-width:1400px;padding-block:6px;flex-wrap:nowrap;gap:10px 14px}
+.nx-sub-in{max-width:1400px;padding-block:8px;flex-wrap:nowrap;gap:8px 16px}
 .nx-sub h1{font-size:17px;white-space:nowrap}
+.nx-sub .top-right{flex-wrap:nowrap;gap:8px;flex:0 0 auto}
+.nx-sub .top-right .badge{white-space:nowrap}
+.nx-sub .viewas>span:first-child{display:none}
 .tour{display:none}
-.nx-sub-in .tour-in{flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;gap:8px 10px;flex-wrap:nowrap}
+.nx-sub-in .tour-in{flex:1 1 auto;min-width:0;max-width:none;margin:0;padding:0;gap:8px;flex-wrap:nowrap}
 .tour-sp{display:none}
 .tour-n,.tour-r,.tour-k{white-space:nowrap}
 .tour-id{font:600 13px var(--f-data);color:var(--ink);white-space:nowrap}
-.tour-t.gd{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-width:0;padding:5px 12px;border-radius:8px;border:1px solid #93c5fd;background:#fff;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3}
+#tourNext,#tourPrev{white-space:nowrap}
+.tour-t.gd{all:unset;box-sizing:border-box;cursor:pointer;flex:1 1 auto;min-width:0;padding:6px 12px;border-radius:8px;border:1px solid #93c5fd;background:#fff;color:var(--ink);font-weight:600;font-size:14px;line-height:1.3}
 .tour-t.gd.need{border-color:#fcd34d;background:var(--warn-bg);color:var(--warn)}
 .tour-t.gd.ok{border-color:#86efac;background:var(--ok-bg);color:var(--ok)}
 .tour-t.gd:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
-.content{max-width:1400px;padding-block:12px 20px}
+.content{max-width:1400px;padding-block:16px 8px}
+.foot{font-size:11px;line-height:1.35;margin-top:8px;padding-top:8px}
 @media (max-width:1100px){.nx-sub-in{flex-wrap:wrap}.nx-sub-in .tour-in{flex-wrap:wrap;flex-basis:100%;order:3}}
 @media (max-width:767px){.nx-sub{top:0}}
 .pointed{outline:3px solid var(--bad)!important;outline-offset:2px;border-radius:6px;animation:pt .5s ease-in-out 4 alternate}
@@ -577,174 +583,121 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 .btn.is-wait{background:#eef2f9;color:var(--primary);border:1.5px dashed #9fb3d9;box-shadow:none}
 #incBody .hint:not(.keep){display:none}
 .cls{gap:8px}.cls label.opt{padding:8px 12px}.cls .t{margin:0}.cls .d{display:none}
-.flagsd{margin-top:8px}.flagsd summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13px}
-.srchd>summary{cursor:pointer;font-weight:600;color:var(--primary);padding:6px 0;font-size:13.5px}
-.itabs{display:flex;gap:2px;border-bottom:2px solid var(--line);flex-wrap:wrap;margin-bottom:10px}
-.itabs button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;font-weight:600;font-size:13.5px;color:var(--muted);border-bottom:3px solid transparent;margin-bottom:-2px}
-.itabs button[aria-selected=true]{color:var(--primary);border-bottom-color:var(--primary)}
-.itabs button:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
-.itabs button svg{width:15px;height:15px}
+.flagsd,.clsall,.donelist{margin-top:8px}
+.flagsd summary,.clsall summary,.donelist summary{cursor:pointer;font-weight:600;color:var(--ink-2);font-size:13px}
+.clsall dl{margin:8px 0 0;font-size:12px;line-height:1.4}.clsall dt{font-weight:700;color:var(--ink)}.clsall dd{margin:0 0 8px}
+.donelist summary{color:var(--ok)}
+.donelist ul{list-style:none;margin:8px 0 0;padding:0;font-size:12.5px;color:var(--ink-2)}
+.donelist li::before,.apprchk li::before{content:"✓";color:var(--ok);font-weight:700;margin-right:8px}
+.srchd>summary{cursor:pointer;font-weight:600;color:var(--primary);padding:8px 0;font-size:13.5px}
+.itabs{display:flex;gap:8px;flex-wrap:wrap}
+.itabs button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;font-weight:600;font-size:13.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line-strong);border-radius:8px;transition:background .12s,border-color .12s}
+.itabs button:hover{background:var(--primary-50);border-color:var(--primary);color:var(--primary)}
+.itabs button[aria-selected=true]{background:var(--primary);border-color:var(--primary);color:#fff}
+.itabs button:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.itabs button svg{width:16px;height:16px;flex:none}
 .itabs button.ok svg{color:var(--ok)}.itabs button.no svg{color:var(--bad)}
-.irec [hidden],#v-reports [hidden]{display:none!important}
-.sum{grid-template-columns:90px minmax(0,1fr);gap:6px 12px}
-.dlg-h{padding:16px 20px 4px}.dlg-b{padding:6px 20px 12px;gap:10px}.dlg-f{padding:12px 20px}
+.itabs button[aria-selected=true] svg{color:#fff}
+.itabs .n{margin-left:auto;font:600 12px var(--f-data);background:rgba(15,23,42,.08);border-radius:999px;padding:0 8px;line-height:20px}
+.itabs button[aria-selected=true] .n{background:rgba(255,255,255,.22)}
+.irec [hidden],#v-reports [hidden],#v-board [data-bt][hidden]{display:none!important}
+.apprpanel{background:var(--ok-bg);border:2px solid #22c55e;border-radius:12px;padding:16px}
+.apprpanel h3{margin:0 0 8px;color:var(--ok);font-size:18px;font-weight:700;display:flex;gap:8px;align-items:center}
+.apprpanel h3 svg{width:22px;height:22px;flex:none}
+.apprpanel p{margin:0 0 8px;color:var(--ink-2)}
+.apprchk{list-style:none;margin:0 0 16px;padding:0;font-size:12.5px;color:var(--ink-2);line-height:1.6}
+.apprpanel .btn-primary{width:100%;min-height:48px;font-size:16px;justify-content:center}
+.apprpanel .btn-outline{width:100%;margin-top:8px;justify-content:center}
+.band.bigok{background:var(--ok-bg);color:var(--ok);border:2px solid #22c55e;align-items:center;gap:16px;padding:16px 24px;margin-bottom:16px}
+.band.bigok svg{width:36px;height:36px;flex:none}
+.band.bigok b{display:block;font-size:20px}
+.sum{grid-template-columns:90px minmax(0,1fr);gap:8px 16px}
+.dlg-h{padding:16px 24px 8px}.dlg-b{padding:8px 24px 16px;gap:8px}.dlg-f{padding:16px 24px}
 @media (min-width:1100px){
- #incBody .irec{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:12px;align-items:start}
- .ileft{min-width:0;display:flex;flex-direction:column;gap:10px}
- .iright{display:flex;flex-direction:column;gap:10px;min-width:0;position:sticky;top:calc(var(--chrome,150px) + 6px);max-height:calc(100vh - var(--chrome,150px) - 14px);overflow:auto}
- #incBody .irec .card{padding:12px 16px;margin-top:0}
- .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 215px);overflow:auto}
+ #incBody .irec{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(360px,1fr);gap:16px;align-items:start}
+ .ileft,.iright{min-width:0;display:flex;flex-direction:column;gap:16px}
+ .iright{position:sticky;top:calc(var(--chrome,150px) + 8px);max-height:calc(100vh - var(--chrome,150px) - 16px);overflow:auto}
+ #incBody .irec .card{padding:16px;margin:0}
+ #incBody .irec .card.is-ok,#incBody .irec .card.is-no{border:1px solid var(--line);background:var(--surface)}
+ #incBody .irec .pstrip{margin:0!important}
+ .irec .band{margin:0}
+ .irec .band.mine{display:none}
+ #incBody .irec .itabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ #incBody .irec .itabs button{padding:8px 12px}
+ .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 292px);overflow:auto}
+ #incBody:has(>.band.bigok) .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 392px)}
+ #incBody:has(>.band.bigok) #sec-finalize{display:none}
  .irec .inc-h .mono{display:none}
  .irec .inc-h{margin-bottom:0}
- .irec .kv{margin-top:8px;gap:8px 18px}
- .irec .sect-st{display:none}
- .irec .stepper{flex-direction:column;row-gap:5px}.irec .stepper li+li::before{display:none}
+ .irec .kv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin-top:8px}
+ .irec .kv .label{font-size:11px}
+ .irec .kv .sub{display:inline;margin-left:8px}
+ .irec .kv .v{display:inline-block}
+ .irec .kv .label{display:block}
+ #incBody .irec .sect-st{display:none}
+ #incBody .irec .tbl td,#incBody .irec .tbl th{padding:8px 6px}
+ #incBody .irec .btn-sm{padding-inline:8px}
+ .content{padding-block:12px 0}
+ .foot{margin-top:4px;padding-top:4px}
+ .irec td .row-btns{flex-wrap:nowrap}
+ .irec .btn-sm{white-space:nowrap}
+ .irec .stepper{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;gap:8px}
+ .irec .stepper li+li::before{display:none}
  .irec .stepper .sd{width:22px;height:22px;font-size:12px}
- .irec .nextline{margin-top:8px;padding:6px 10px;font-size:13px}
- .irec .ready{margin-bottom:10px;gap:4px}
- .irec .ready li{font-size:13px}
+ .irec .nextline{margin-top:8px;padding:8px 12px;font-size:13px}
+ .in-tour .irec .nextline{display:none}
  .irec .h3{font-size:15px}
- #v-board:not([hidden]){display:flex;flex-direction:column;gap:10px}
- #v-board .alarm{margin:0;padding:8px 14px}
- #v-board .alarm .alarm-h{margin:0}
- #v-board .alarm-l{margin:6px 0 0}
- #v-board .alarm-l li{padding:5px 12px}
- #v-board td>.sub{display:block;margin:0}
- #v-board .map-wrap svg{height:230px;min-height:0}
- #v-board .bbot .card:last-child .card-h{display:none}
- #v-board .bbot .itabs{margin-bottom:6px}
- #v-board .strip-wrap{padding:0 6px}
- #v-board .card{padding:12px 16px;margin-top:0}
- #v-board table.nx th{white-space:normal;padding:6px 8px;font-size:11px}
- #v-board table.nx td{padding:6px 8px;font-size:13px}
- #v-board .tbl{margin:0 -16px;padding:0 16px}
- #v-board .map-note{display:none}
- #v-board .card-h{margin-bottom:8px}
- #v-dash .dmain{padding:10px;gap:10px}
- #v-dash .dtop,#v-dash .dtiles,#v-dash .kpis{gap:10px}
- #v-dash .tile{padding:10px;gap:4px}
- #v-dash .tile h3,#v-dash .dtiles .tile h3{min-height:0;padding-bottom:6px}
- #v-dash .tile .cap{display:none}
- #v-dash .map-wrap svg{height:170px!important}
- #v-dash .tile svg.ch{max-height:150px}
- #v-reports .card{padding:10px 14px}
- #v-reports .card-h{margin-bottom:8px}
- .sheet td,.sheet th{padding:4px 8px}
- .sheetset,#v-reports .cols-2{gap:10px}
- .sheetset{padding:10px}
-}
-/* v20 tuning 11 */
-@media (min-width:1100px){
- #v-board .bbot .itabs{align-items:center}
- #v-board .bbot .itabs .toolbar{margin-left:auto;flex:0 0 auto;padding-bottom:2px}
- #v-board .bbot .itabs .toolbar select{min-width:160px!important;min-height:32px;padding-block:3px}
- #v-board .bbot>.card:nth-child(2) .card-h{display:none}
-}
-/* v20 tuning 10 */
-@media (min-width:1100px){
- #v-board .bbot .itabs{margin-bottom:2px}
- #v-board .bbot .card{padding:2px 14px 6px}
- #v-board .bbot .card-h{margin:0}
-}
-/* v20 tuning 9 */
-@media (min-width:1100px){
- #v-board table.nx th,#v-board table.nx td{padding:4px 5px}
- #v-board table.nx td:nth-child(9),#v-board table.nx td:nth-child(10){white-space:nowrap}
- #v-board table.nx .badge{white-space:normal;line-height:1.25}
- #v-board .secbar{margin:-12px -16px 8px}
- #v-board .bbot .card-h h2{display:none}
- #v-board .tbl{overflow-x:visible}
-}
-/* v20 tuning 8 */
-@media (min-width:1100px){
- table.sheet td,table.sheet th{padding:3px 8px}
- #v-reports>.sheetset,#v-reports>.card+.cols-2{margin-top:6px!important}
- #v-reports .sheetset .card-h{margin-bottom:4px}
- #v-reports .sheetset .card-h h2{font-size:15px}
- #v-reports .sheetset .card-h .ci{width:26px;height:26px}
- #v-reports .signbox{padding:6px 10px}
- #v-reports .signbox .sub{display:inline;margin-left:8px}
- #v-reports .heat{gap:3px}
- #repTabs{margin-bottom:4px}
-}
-/* v20 tuning 7 */
-@media (min-width:1100px){
- .irec .ready{gap:2px;margin-bottom:6px}
- .irec .ready li{font-size:12.5px;line-height:1.3}
- .irec .ready button{padding:2px 8px;min-height:0;font-size:12.5px}
- .irec .cls label.opt{padding:5px 10px}
- .irec #sec-finalize{padding:8px 14px}
+ .irec #sec-finalize>h2{display:none}
+ .irec .ready{margin:0;gap:8px}
+ .irec .ready li{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:8px;font-size:13px;line-height:1.35;align-items:start}
+ .irec .ready li #noneBtn{grid-column:2/-1;justify-self:start}
+ .irec .ready button{margin:0;white-space:nowrap}
  .irec .row-btns{gap:8px}
- .irec .row-btns .btn{min-height:36px}
- .irec .flagsd{margin-top:4px}
-}
-/* v20 tuning 6 */
-@media (min-width:1100px){
- .iright{max-height:calc(100vh - var(--chrome,150px) - 44px)}
- .irec .stepper{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);grid-auto-flow:column;row-gap:5px;column-gap:8px}
- #v-reports .sheetset{max-height:calc(100vh - var(--chrome,150px) - 92px)}
- #v-board .alarm .alarm-h{font-size:14px}
+
+ #v-board:not([hidden]){display:flex;flex-direction:column;gap:16px}
+ #v-board .alarm{margin:0;padding:8px 16px}
  #v-board .alarm .alarm-h b{font-size:15px}
- #v-board .alarm-l li{padding:3px 10px}
- #v-board .alarm-l .btn{padding:3px 10px;min-height:0}
- #v-board .bbot .itabs button{padding:5px 12px}
- #v-board .bbot .card{padding:8px 14px}
- #v-board .bbot .card-h{margin-bottom:2px}
- #v-board .strip{height:92px}
- #v-board .legend{margin-top:0}
- #v-board .secbar{padding-block:6px}
- #v-board .srchd>summary{padding:4px 0}
-}
-/* v20 tuning 5 */
-@media (min-width:1100px){
+ #v-board .alarm .alarm-h svg{width:20px;height:20px}
+ #v-board .alarm-l{margin:8px 0 0;gap:8px}
+ #v-board .alarm-l li{padding:4px 12px;font-size:14px}
+ #v-board .alarm-l .btn{padding:4px 12px;min-height:0}
+ #v-board .card{padding:16px;margin:0}
+ #v-board .secbar{margin:-16px -16px 8px;padding:8px 16px}
+ #v-board #logBtn{display:none}
+ #v-board .tbl{margin:0 -16px;padding:0 16px}
+ #v-board table.nx th{white-space:normal;padding:8px 4px;font-size:11px}
+ #v-board table.nx td{padding:10px 4px;font-size:13px;vertical-align:middle}
  .tour-k,.tour-r{display:none}
- .nx-sub .viewas select{width:210px}
- .tour-t.gd{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
- #v-reports .sheetset{display:flex!important;flex-direction:column;gap:10px;max-height:calc(100vh - var(--chrome,150px) - 106px);overflow:auto}
- #v-reports .sheetset>[hidden]{display:none!important}
- #v-reports .sheetset .sub.hintline,#v-reports .sheetset .card-h .sub{display:none}
- #v-reports .sheet-h,#srHead{display:grid!important;grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:8px!important}
- #v-reports .sheet-h .sf{padding:6px 10px}
- #v-reports .sheetset .hint{display:none}
- #v-reports .signbox{padding:8px 12px}
-}
-/* v20 tuning 4 */
-@media (min-width:1100px){
- .content{padding-block:10px 2px}
- .foot{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;padding-top:4px;font-size:11px;line-height:1.3}
-}
-/* v20 tuning 3 */
-@media (min-width:1100px){
+ .nx-sub .viewas select{width:232px}
+ #v-board table.nx td:nth-child(4),#v-board table.nx td:nth-child(9),#v-board table.nx td:nth-child(10){white-space:nowrap}
+ #v-board table.nx .badge{white-space:nowrap}
+ #v-board .strip{height:120px}
+ #v-board .map-wrap svg{height:calc(100vh - var(--chrome,150px) - 318px);min-height:280px}
+
+ #v-dash .dmain{padding:8px;gap:8px}
+ #v-dash .dtop,#v-dash .dtiles,#v-dash .kpis{gap:8px}
+ #v-dash .tile{padding:12px;gap:8px}
+ #v-dash .tile h3,#v-dash .dtiles .tile h3{min-height:0;padding-bottom:8px;font-size:13px}
+ #v-dash .kpi{padding:8px 16px 8px 64px}
+ #v-dash .kpi .ci{top:12px}
+ #v-dash .kpi b{font-size:20px;line-height:1.1}
+ #v-dash .tile svg.ch{max-height:104px;margin:0 auto}
+ #v-dash #dLine{max-height:128px}
+ #v-dash .map-wrap svg{height:152px!important}
+
+ #repTabs{margin-bottom:16px}
+ #v-reports .card{padding:16px}
+ #v-reports .card-h{margin-bottom:8px}
  #v-reports .grid-f{grid-template-columns:repeat(8,minmax(0,1fr))!important}
  #v-reports .card-h.is-ex{margin-top:8px!important}
- #v-dash .kpi .sub{display:none}
- #v-dash .kpi{padding:8px 14px 8px 64px}
- #v-dash .kpi .ci{top:12px}
- #v-dash .tile svg.ch{max-height:115px;margin:0 auto}
- #v-dash #dLine{max-height:170px}
- #v-dash .map-wrap svg{height:205px!important}
- #v-dash .tile h3,#v-dash .dtiles .tile h3{font-size:13px}
-  #v-reports .sheetset .tbl{margin:0 -14px;padding:0 14px}
- #v-reports .heat{gap:3px}
-}
-/* v20 tuning 2 */
-.main{min-height:calc(100vh - var(--nxh,81px))}
-.nx-sub .viewas>span:first-child{display:none}
-/* v20 tuning 1 */
-.nx-sub .top-right{flex-wrap:nowrap;gap:8px;flex:0 0 auto}
-.nx-sub .top-right .badge{white-space:nowrap}
-#tourNext,#tourPrev{white-space:nowrap}
-.foot{font-size:11.5px;padding-top:8px;margin-top:10px;line-height:1.4}
-@media (min-width:1100px){
- .irec .kv{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px 14px}
- .irec .kv .label{font-size:10.5px}
- .irec .kv .v{font-size:13.5px}
- .irec td .row-btns{flex-wrap:nowrap}
- .irec td .btn-sm,.irec .btn-sm{white-space:nowrap}
- .irec #sec-finalize>h2{display:none}
- .irec .ready button{white-space:nowrap;padding:3px 9px}
- .in-tour .irec .nextline{display:none}
- .irec .ready li{flex-wrap:wrap}
+ #v-reports>.sheetset,#v-reports>.card+.cols-2{margin-top:16px!important}
+ #v-reports .sheetset{display:flex!important;flex-direction:column;gap:16px;padding:16px;max-height:calc(100vh - var(--chrome,150px) - 108px);overflow:auto}
+ #v-reports .sheetset>[hidden],#v-reports .sheetset[hidden]{display:none!important}
+ #v-reports .sheet-h{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+ #v-reports .sheet-h .sf{padding:6px 8px}
+ #v-reports .sheetset .card-h h2{font-size:15px}
+ #v-reports .sheetset .card-h .ci{width:26px;height:26px}
+ table.sheet th,table.sheet td{padding:6px 8px}
 }
 </style>
 
@@ -1139,7 +1092,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
       <div class="card">
         <div class="card-h"><h2>Map</h2><span class="sub">NLEX, SCTEX and the Metro Manila segments</span></div>
         <div class="map-wrap"><svg id="map" viewBox="0 0 590 740" role="group" aria-label="Map of NLEX and SCTEX with incident pins" preserveAspectRatio="xMidYMid meet"></svg></div>
-        <div class="map-note">Drawn from the km-post coordinates in NLEX's Functional Requirements Document. The live system shows the same pins on Google Maps.</div>
+        <div class="map-note">Drawn from the km-post coordinates in NLEX's Functional Requirements Document. Google Maps or an on-premise map: to be confirmed in Phase 1.</div>
       </div>
     </section>
 
@@ -1420,7 +1373,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const minsBetween=(a,b)=>Math.max(0,Math.round((b-a)/60000));
 const fmtMin=m=>m<1?"<1 min":m+" min";
 const fmtAge=m=>{m=Math.max(0,Math.floor(m));const h=Math.floor(m/60);return m<1?"<1 m":h?`${h} h ${pad(m%60)} m`:`${m} m`};
-let flowId=null,sendOk=false;
+let flowId=null,sendOk=false,flagsOpen=false;
 let seq=122,pType=null,currentId=null,currentView="patrol",filt="active",showFin=false,lastAlarmN=-1;
 
 /* who is using the screen (this is what makes the six access levels visible) */
@@ -2115,7 +2068,7 @@ function renderRows(){
   .filter(i=>inR(i.t,sApplied.cre)&&inR(lastSaved(i),sApplied.sav)).filter(i=>!q||hay(i).includes(q)).sort((a,b)=>rankOf(a)-rankOf(b)||a.t-b.t);
  const none={all:["No incidents","Nothing has been logged yet."],active:["No active incidents","Everything logged has been finalized."],alarm:["Nothing needs attention","No incident has been open for more than 2 hours."],pending:["Nothing is waiting for a supervisor","Road crashes submitted for approval show up here."],final:["No finalized incidents yet","Incidents appear here once they are final."]}[filt];
  const filtered=q||sApplied.type!=="All";
- $("rows").innerHTML=list.length?list.map(i=>{const n=nextStep(i);return `<tr class="click ${isAlarm(i)?"r-alarm":i.status==="pending"?"r-pend":""}" tabindex="0" data-id="${i.id}"><td class="mono"><b>${i.id}</b></td><td class="mono">${esc(i.pv||PV[i.post]||"—")}</td><td class="l">${esc(i.crew.map(pcName).join(", "))}</td><td class="mono">${kmNx(i.km)}</td><td>${esc(dirAb(i.dir))}</td><td>${esc(i.loc)}</td><td class="l">${esc(i.sloc||"—")}</td><td>${esc(typeNx(i.type))}<div class="sub">${esc(i.sub||"")}</div></td><td class="mono">${dt16(i.t).replace(" ","<br>")}</td><td class="mono">${dt16(lastSaved(i)).replace(" ","<br>")}</td><td>${badge(i)}${isDone(i)?"":`<div class="sub">open <b class="age" data-age="${i.t.getTime()}">${fmtAge(ageMin(i))}</b></div>`}</td><td class="l"><span class="next-s ${n.k}">${n.t}</span></td></tr>`}).join("")
+ $("rows").innerHTML=list.length?list.map(i=>{const n=nextStep(i);return `<tr class="click ${isAlarm(i)?"r-alarm":i.status==="pending"?"r-pend":""}" tabindex="0" data-id="${i.id}"><td class="mono"><b>${i.id}</b></td><td class="mono">${esc(i.pv||PV[i.post]||"—")}</td><td class="l">${esc(i.crew.map(pcName).join(", "))}</td><td class="mono">${kmNx(i.km)}</td><td>${esc(dirAb(i.dir))}</td><td>${esc(i.loc)}</td><td class="l">${esc(i.sloc||"—")}</td><td>${esc(typeNx(i.type))}<div class="sub">${esc(i.sub||"")}</div></td><td class="mono">${dt16(i.t).slice(5)}</td><td class="mono">${dt16(lastSaved(i)).slice(5)}</td><td>${badge(i)}${isDone(i)?"":`<div class="sub">open <b class="age" data-age="${i.t.getTime()}">${fmtAge(ageMin(i))}</b></div>`}</td><td class="l"><span class="next-s ${n.k}">${n.t}</span></td></tr>`}).join("")
   :`<tr><td colspan="12"><div class="empty">${ico("search","i")}<b style="color:var(--ink-2)">${filtered?"No incidents match":none[0]}</b><span>${filtered?"Try another word, type or date range.":none[1]}</span></div></td></tr>`;
  $("rows").querySelectorAll("tr.click").forEach(r=>{const o=()=>{currentId=r.dataset.id;go("incident")};r.addEventListener("click",o);r.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();o()}})});
 }
@@ -2124,7 +2077,9 @@ setInterval(()=>{document.querySelectorAll("[data-age]").forEach(e=>e.textConten
 
 /* confirmation dialog: every irreversible step is a clear yes or no */
 const dlg=$("dlg");
-dlg.addEventListener("click",e=>{if(e.target===dlg)dlg.close()});
+let dlgBusy=false;
+dlg.addEventListener("click",e=>{if(e.target===dlg&&!dlgBusy)dlg.close()});
+dlg.addEventListener("cancel",e=>{if(dlgBusy)e.preventDefault()});
 function confirmDlg(o){
  const boxes=(o.boxes||[]).map((b,k)=>`<label class="chk"><input type="checkbox" data-k="${k}"><span>${b}</span></label>`).join("");
  dlg.innerHTML=`<form class="dlg-in" novalidate onsubmit="return false">
@@ -2141,7 +2096,7 @@ function confirmDlg(o){
   let v;
   if(o.note){v=$("dlgNote").value.trim();if(!v){$("dlgErr").hidden=false;$("dlgNote").setAttribute("aria-invalid","true");$("dlgNote").focus();return}}
   yes.disabled=true;no.disabled=true;yes.innerHTML=`${ico("loader","i sm spin")}Saving…`;
-  setTimeout(()=>{dlg.close();o.onConfirm(v)},600)});
+  dlgBusy=true;setTimeout(()=>{dlgBusy=false;if(!dlg.open)return;dlg.close();o.onConfirm(v)},600)});
  dlg.showModal();
 }
 function summary(i,cls){
@@ -2253,6 +2208,7 @@ function instr(i){
  if(isCrash(i)&&!causeOk(i.cause))return"Record the main cause and sub cause of the crash.";
  if(isCrash(i)&&i.dmg.yes===null)return"Answer whether property was damaged.";
  if(!i.pick)return"Choose a classification, then finalize.";
+ if(RANK[i.pick]<RANK[minClass(i).cls])return`Choose ${minClass(i).cls} or higher: the TOR minimum.`;
  return submitsForApproval(i)?"Submit for supervisor approval.":"Finalize the incident.";
 }
 const wide=()=>matchMedia("(min-width:1100px)").matches;
@@ -2272,12 +2228,12 @@ function instrGo(i){
  if(isCrash(i)&&!i.people.length&&!i.noPeople)return()=>point($("noneBtn"));
  if(isCrash(i)&&!causeOk(i.cause))return()=>{openSec("cause");point($("cMain"))};
  if(isCrash(i)&&i.dmg.yes===null)return()=>{openSec("cause");point($("cDmg"))};
- if(!i.pick)return()=>point($("clsBox"));
+ if(!i.pick||RANK[i.pick]<RANK[minClass(i).cls])return()=>point($("clsBox"));
  return()=>point($("finBtn"))}
 function layoutIncident(i){
  if(!wide())return;
  const b=$("incBody"),h=t=>[...b.querySelectorAll(".card")].find(c=>{const x=c.querySelector("h2.h3");return x&&x.textContent.trim().startsWith(t)});
- const TABS=[["responders","Responders","users"],["vehicles","Vehicles","road"],["people","Injured","user"],["cause",isCrash(i)?"Cause and damage":"Damage","alert"],["notes","Details","file"],["photos","Photos","camera"],["history","History","clock"]];
+ const TABS=[["responders","Responders","users"],["vehicles","Vehicles","road"],["people","Injured, fatality, medical","user"],["cause",isCrash(i)?"Cause and damage":"Damage","alert"],["notes","Details","file"],["photos","Photos","camera"],["history","History","clock"]];
  incPanels={responders:$("sec-responders"),vehicles:$("sec-vehicles"),people:$("sec-people"),cause:$("sec-cause"),notes:$("sec-notes"),photos:h("Photos and video"),history:h("Edit history")};
  const facts=b.querySelector(".inc-h").closest(".card"),step=$("stepBox").closest(".card"),fin=$("sec-finalize"),strip=b.querySelector(".pstrip"),band=b.querySelector(".band");
  const ck=i.status==="open"&&canEdit(i)?checks(i,i.pick):null;
@@ -2287,11 +2243,12 @@ function layoutIncident(i){
  const L=document.createElement("div");L.className="ileft";
  const R=document.createElement("div");R.className="iright";
  const tabs=document.createElement("div");tabs.className="itabs";tabs.id="incTabs";tabs.setAttribute("role","tablist");
- tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k);return `<button type="button" role="tab" data-t="${k}" class="${o===true?"ok":o===false?"no":""}">${ico(o===false?"alert":o===true?"check-c":ic,"i sm")}${l}</button>`}).join("");
+ const CNT={responders:i.resp.length,vehicles:i.vehicles.length,people:i.people.length,notes:i.notes.length,photos:i.media.length};
+ tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k);return `<button type="button" role="tab" data-t="${k}" class="${o===true?"ok":o===false?"no":""}">${ico(o===false?"alert":o===true?"check-c":ic,"i sm")}<span>${l}</span>${k in CNT?`<span class="n">${CNT[k]}</span>`:""}</button>`}).join("");
  const P=document.createElement("div");P.className="ipanels";
  TABS.forEach(([k])=>P.append(incPanels[k]));
  if(strip)L.append(strip);if(band)L.append(band);L.append(facts,tabs,P);
- R.append(step,fin);irec.append(L,R);b.append(irec);
+ R.append(step,fin);irec.append(L,R);if(band&&band.classList.contains("bigok"))b.append(band);b.append(irec);
  tabs.addEventListener("click",e=>{const x=e.target.closest("[data-t]");if(x){incTab=x.dataset.t;applyTab()}});
  applyTab()}
 function applyTab(){const t=$("incTabs");if(!t||!incPanels)return;
@@ -2306,8 +2263,8 @@ function renderReady(i){
  const box=$("readyBox");if(!box)return;
  const cd=$("clsDesc");if(cd)cd.textContent=i.pick?`${i.pick}: ${CLASSES[i.pick]}`:"";
  const ck=checks(i,i.pick),ok=ck.every(c=>c.ok),sub=submitsForApproval(i),label=sub?"Submit for supervisor approval":"Finalize incident";
- box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>
-  <div class="row-btns"><button class="btn btn-primary${ok?"":" is-wait"}" id="finBtn" aria-disabled="${!ok}">${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
+ box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.filter(c=>!c.ok).map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>${ck.some(c=>c.ok)?`<details class="donelist"><summary>✓ ${ck.filter(c=>c.ok).length} done</summary><ul>${ck.filter(c=>c.ok).map(c=>`<li>${c.label}</li>`).join("")}</ul></details>`:""}
+  <div class="row-btns" style="margin-top:16px"><button class="btn btn-primary${ok?"":" is-wait"}" id="finBtn" aria-disabled="${!ok}">${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
   <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items above to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
  decorateCards(i,true);
  box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const f=b.dataset.fix;if(f==="finalize")point($("clsBox"));else openSec(f)}));
@@ -2339,11 +2296,13 @@ function renderIncident(){
   return `<tr><td>${esc(r.unit)}</td><td class="mono">${mil(r.d)}</td><td class="mono">${r.a?mil(r.a):"—"}</td><td class="mono">${r.c?mil(r.c):"—"}</td><td class="mono">${r.a?fmtMin(minsBetween(r.d,r.a)):"—"}</td><td class="mono">${r.a&&r.c?fmtMin(minsBetween(r.a,r.c)):"—"}</td><td>${r.rem?esc(r.rem):`<span class="sub">—</span>`}</td><td>${st}</td></tr>`}).join("");
  let band="";
  if(i.returnNote&&i.status==="open")band=`<div class="band warn">${ico("alert","i")}<span><b>${esc(i.returnNote.by)} at ${mil(i.returnNote.t)}:</b> ${esc(i.returnNote.text)}</span></div>`;
- if(i.status==="pending")band=`<div class="band info">${ico("clock","i")}<span><b>${viewer.key==="supervisor"?"Waiting for your approval.":"Waiting for a TCR Supervisor."}</b> Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as ${i.cls}.${viewer.key==="supervisor"?"":" The record cannot be edited until the supervisor decides."}</span></div>`;
- if(isDone(i))band=`<div class="band final">${ico("lock","i")}<span><b>Final and locked.</b> Finalized as ${i.cls} by ${esc(i.fin.by)} at ${mil(i.fin.t)}.</span></div>`;
+ if(i.status==="pending")band=`<div class="band info${viewer.key==="supervisor"?" mine":""}">${ico("clock","i")}<span><b>${viewer.key==="supervisor"?"Waiting for your approval.":"Waiting for a TCR Supervisor."}</b> Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as ${i.cls}.${viewer.key==="supervisor"?"":" The record cannot be edited until the supervisor decides."}</span></div>`;
+ if(isDone(i))band=`<div class="band final bigok">${ico("check-c","i")}<span><b>${i.subm?"Approved and final":"Finalized"}</b>${i.cls} · by ${esc(i.fin.by)} at ${mil(i.fin.t)} · Locked: it cannot be changed.</span></div>`;
  let fin;
  if(isDone(i))fin=`<div class="locked">${ico("lock","i")}<span>Finalized as <b>${i.cls}</b> by ${esc(i.fin.by)} at <span class="mono">${mil(i.fin.t)}</span>. The record is locked.</span></div>`;
- else if(i.status==="pending")fin=`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 14px;color:var(--ink-2)"><b>${i.cls}</b><div class="sub">${i.cls!=="Minor"&&minClass(i).cls===i.cls?esc(minClass(i).why):""}</div></div>${viewer.key==="supervisor"?`<div class="row-btns"><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`:`<div class="hint">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}`;
+ else if(i.status==="pending"){const ck=checks(i,i.cls),all=ck.every(c=>c.ok),why=i.cls!=="Minor"&&minClass(i).cls===i.cls?` (${esc(minClass(i).why)})`:"";
+  fin=viewer.key==="supervisor"?`<div class="apprpanel"><h3>${ico(all?"check-c":"alert","i")}${all?"Complete. Ready for your approval":"Check before approving"}</h3><p>Submitted by ${esc(i.subm.by)} at ${mil(i.subm.t)} as <b>${i.cls}</b>${why}.</p><ul class="apprchk">${ck.filter(c=>c.ok).map(c=>`<li>${c.label}</li>`).join("")}</ul><button class="btn btn-primary" id="appBtn">Approve and finalize</button><button class="btn btn-outline" id="retBtn">Return to specialist</button></div>`
+  :`<div class="label">Classification submitted</div><div class="v" style="margin:4px 0 8px;color:var(--ink-2)"><b>${i.cls}</b>${why}</div><div class="hint keep">Only a TCR Supervisor can finalize road crashes and major incidents.</div>`}
  else if(edit)fin=`<div id="clsBox"></div><div id="readyBox" style="margin-top:20px"></div>`;
  else fin=`<div class="hint">Your access level can view this record only.</div>`;
  const sel=(id,arr,v,blank)=>`<select id="${id}">${blank?`<option value="">${blank}</option>`:""}${arr.map(o=>`<option ${o===v?"selected":""}>${o}</option>`).join("")}</select>`;
@@ -2368,7 +2327,7 @@ function renderIncident(){
  <div class="card">
   <div class="card-h"><h2 class="h3">Photos and video</h2><span class="sub">${i.media.length} file${i.media.length===1?"":"s"}</span></div>
   ${i.media.length?`<div class="media">${i.media.map(m=>`<div class="thumb"><div class="ph">${ico("camera","i")}</div><div class="cap">${esc(m)}</div></div>`).join("")}</div>${viewer.key==="supervisor"||(viewer.key==="investigator"&&isDone(i))?`<div class="row-btns" style="margin-top:12px"><button class="btn btn-outline btn-sm" data-export="Media download"><svg class="i sm"><use href="#i-down"/></svg>Download all media</button></div>`:""}`:`<div class="sub">No media attached by the crew.</div>`}
-  <div class="hint">${viewer.key==="investigator"&&!isDone(i)?"Download opens once the incident is finalized: investigators download media on finalized incidents (FRD).":"Media is kept with the record and archived after it is finalized. Investigators can download it once the incident is finalized."}</div>
+  <div class="hint${viewer.key==="investigator"&&!isDone(i)?" keep":""}">${viewer.key==="investigator"&&!isDone(i)?"Download opens once the incident is finalized: investigators download media on finalized incidents (FRD).":"Media is kept with the record and archived after it is finalized. Investigators can download it once the incident is finalized."}</div>
  </div>
  <div class="card" id="sec-responders">
   <div class="card-h"><h2 class="h3">Responders</h2>${edit?`<div class="toolbar"><select id="rUnit" aria-label="Responder unit" style="width:auto">${UNITS.map(u=>`<option>${u}</option>`).join("")}</select><input id="rRem" placeholder="Remarks (optional)" aria-label="Remarks" style="width:auto;flex:0 1 200px"><button class="btn btn-outline btn-sm" id="rSend">Dispatch</button></div>`:""}</div>
@@ -2441,10 +2400,10 @@ function renderIncident(){
  renderStepper(i);decorateCards(i,edit);
  if(edit){
   $("clsBox").innerHTML=`<div class="cls" role="radiogroup" aria-label="Classification">${Object.keys(CLASSES).map(k=>`<label class="opt"><input type="radio" name="cls" value="${k}" ${i.pick===k?"checked":""}><span class="t">${k}</span><span class="d">${CLASSES[k]}</span></label>`).join("")}</div>
-   <div class="hint keep" id="clsDesc"></div><div class="hint keep" id="minLine">Minimum under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?"":`, because of “${esc(minClass(i).why)}”`}.</div>
-   <details class="flagsd" ${Object.values(i.flags).some(Boolean)?"open":""}><summary>Also seen on the road (TOR item 24)</summary><fieldset class="chks" style="margin-top:8px"><legend>Tick any that apply</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset></details>`;
+   <div class="hint keep" id="clsDesc"></div><details class="clsall"><summary>What each class means (TOR item 24)</summary><dl>${Object.keys(CLASSES).map(k=>`<dt>${k}</dt><dd>${CLASSES[k]}</dd>`).join("")}</dl></details><div class="hint keep" id="minLine">Minimum under TOR item 24: <b>${minClass(i).cls}</b>${minClass(i).cls==="Minor"?"":`, because of “${esc(minClass(i).why)}”`}.</div>
+   <details class="flagsd" ${flagsOpen||Object.values(i.flags).some(Boolean)?"open":""}><summary>Also seen on the road (TOR item 24)</summary><fieldset class="chks" style="margin-top:8px"><legend>Tick any that apply</legend>${Object.entries(FLAGS).map(([k,[c,l]])=>`<label class="chk"><input type="checkbox" data-flag="${k}" ${i.flags[k]?"checked":""}><span>${esc(l)} <span class="sub">(${c})</span></span></label>`).join("")}</fieldset></details>`;
   document.querySelectorAll('input[name="cls"]').forEach(r=>r.addEventListener("change",()=>{i.pick=r.value;renderReady(i);renderStepper(i)}));
-  document.querySelectorAll("[data-flag]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.flag;i.flags[k]=x.checked;
+  document.querySelectorAll("[data-flag]").forEach(x=>x.addEventListener("change",()=>{const k=x.dataset.flag;i.flags[k]=x.checked;flagsOpen=true;
    logI(i,`${x.checked?"Marked":"Unmarked"}: ${FLAGS[k][1]}`);renderIncident();toast(x.checked?`Marked: ${FLAGS[k][1]}.`:`Unmarked: ${FLAGS[k][1]}.`)}));
   renderReady(i);
  }
@@ -2611,7 +2570,8 @@ function tourShow(){$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`
 function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id();go(st.view);
  if(st.rep)repTab(st.rep);tourShow()}
 /* the bar always describes the screen on display, however it was opened */
-function tourSync(){const k={patrol:0,board:1,incident:viewer.key==="supervisor"?3:2,reports:4,dash:5}[currentView];
+function tourSync(){if(currentView==="reports"&&tourIdx===5&&viewer.key===TOUR[5].who){tourShow();return}
+ const k={patrol:0,board:1,incident:viewer.key==="supervisor"?3:2,reports:4,dash:5}[currentView];
  if(k===undefined||TOUR[k].who!==viewer.key){tourIdx=-1;$("tourN").textContent="Outside the walkthrough";$("tourR").textContent=viewer.title;$("tourPrev").disabled=true;$("tourNext").disabled=false;guideSync();return}
  tourIdx=k;tourShow()}
 function guideFor(k){
@@ -2635,10 +2595,10 @@ function guideFor(k){
  if(k===2||k===3){
   const i=incidents.find(x=>x.id===currentId);if(!i)return{t:"Open an incident.",kind:"next"};
   if(k===2&&i.status!=="open")return{t:isDone(i)?"Finalized and locked. Press Next step.":"Submitted for approval. Press Next step.",kind:"ok",done:true};
-  if(k===3&&isDone(i))return{t:"Approved and locked. Press Next step.",kind:"ok",done:true};
+  if(k===3&&isDone(i))return{t:`${i.subm?"Approved":"Finalized"} and locked. Press Next step.`,kind:"ok",done:true};
   return{t:instr(i),kind:"next",go:instrGo(i)}}
  if(k===4)return{t:"Every incident the crew attended. Press Next step.",kind:"ok",done:true};
- return{t:"Then open Window, Reports and shift report.",kind:"next",done:true,go:()=>point(document.querySelector('[data-dd="win"]'))}}
+ return{t:"Counts and heat map. End of the walkthrough.",kind:"ok",done:true}}
 function guideSync(){
  const t=$("tourT"),nx=$("tourNext"),idEl=$("tourId");
  let g,idv="";
@@ -2719,17 +2679,16 @@ function repTab(n){const v=$("v-reports"),kids=[...v.children].filter(c=>c.datas
  kids.forEach(c=>{if(c.classList.contains("sheetset"))c.hidden=n===1;else c.hidden=n!==1});
  const ss=v.querySelector(".sheetset");if(ss)[...ss.children].forEach(c=>c.hidden=+c.dataset.rp!==n)}
 (function(){
- const bv=$("v-board"),cs=[...bv.querySelectorAll(":scope>.card")],bot=document.createElement("div");bot.className="bbot";
- const bb=document.createElement("div");bb.className="itabs";bb.setAttribute("role","tablist");
- bb.innerHTML=`<button type="button" role="tab" data-b="1" aria-selected="true">Expressway strip</button><button type="button" role="tab" data-b="2" aria-selected="false">Map</button>`;
- bot.append(bb,cs[1],cs[2]);bv.append(bot);cs[2].hidden=true;const tb=cs[1].querySelector(".toolbar");bb.append(tb);
- bb.addEventListener("click",e=>{const x=e.target.closest("[data-b]");if(!x)return;const n=+x.dataset.b;tb.hidden=n!==1;bb.querySelectorAll("[data-b]").forEach(y=>y.setAttribute("aria-selected",String(+y.dataset.b===n)));cs[1].hidden=n!==1;cs[2].hidden=n!==2});
+ const bv=$("v-board"),cs=[...bv.querySelectorAll(":scope>.card")],bbar=document.createElement("div");bbar.className="itabs";bbar.id="boardTabs";bbar.setAttribute("role","tablist");
+ bbar.innerHTML=["Incident list","Expressway strip","Map"].map((l,k)=>`<button type="button" role="tab" data-b="${k}" aria-selected="${k===0}">${l}</button>`).join("");
+ bv.insertBefore(bbar,cs[0]);cs.forEach((c,k)=>{c.dataset.bt=k;c.hidden=k>0});
+ bbar.addEventListener("click",e=>{const x=e.target.closest("[data-b]");if(!x)return;const n=+x.dataset.b;bbar.querySelectorAll("[data-b]").forEach(y=>y.setAttribute("aria-selected",String(+y.dataset.b===n)));cs.forEach((c,k)=>c.hidden=k!==n)});
  const sf=$("sForm"),d=document.createElement("details");d.className="srchd";d.innerHTML="<summary>Search incidents</summary>";sf.before(d);d.append(sf);
  const rv=$("v-reports"),ss=rv.querySelector(".sheetset"),kids=[...rv.children];
  kids[0].dataset.rp="1";kids[1].dataset.rp="1";
  [...ss.children].forEach((c,k)=>c.dataset.rp=k<4?"2":"3");
  const bar=document.createElement("div");bar.className="itabs";bar.id="repTabs";bar.setAttribute("role","tablist");
- bar.innerHTML=`<button type="button" role="tab" data-r="1">Reports and charts</button><button type="button" role="tab" data-r="2">Shift report · page 1</button><button type="button" role="tab" data-r="3">Shift report · page 2</button>`;
+ bar.innerHTML=`<button type="button" role="tab" data-r="1">Reports and charts</button><button type="button" role="tab" data-r="2">Shift report · page 1</button><button type="button" role="tab" data-r="3">Page 2 and credit points (proposed)</button>`;
  rv.prepend(bar);bar.addEventListener("click",e=>{const x=e.target.closest("[data-r]");if(x)repTab(+x.dataset.r)});
  repTab(1);
  const si=document.querySelector(".nx-sub-in");si.insertBefore(document.querySelector(".tour-in"),si.querySelector(".top-right"));
