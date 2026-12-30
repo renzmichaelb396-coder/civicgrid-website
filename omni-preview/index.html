@@ -486,6 +486,20 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
 .kpi.bad b{color:var(--bad)}
 .kpi.info b{color:var(--primary)}
 .users td .row-btns{justify-content:flex-end}
+/* v17 phone: one clear button at a time, actions within thumb reach */
+.phone{display:flex;flex-direction:column}
+.phone>*,.phone::before{flex-shrink:0}
+.pfoot{margin-top:auto;position:sticky;bottom:0;z-index:3;background:#f7f9fc;border-top:1px solid var(--line)}
+.pfoot .pnav{border-top:0}
+.pfoot>#pSend{display:flex;margin:10px 14px 0;width:calc(100% - 28px)}
+.phone .now{min-height:44px;box-shadow:0 5px 14px -3px rgba(29,78,216,.6)}
+.phone .cimenu .ci-l button{display:flex;align-items:center;justify-content:center;min-height:44px;box-shadow:0 4px 10px -4px rgba(15,23,42,.55)}
+.phone #pHome{margin-top:auto;position:sticky;bottom:0;z-index:3;background:var(--surface);border-top:1px solid var(--line);padding:12px 18px 10px}
+.phone #pHome .pnav{padding:4px 14px}
+.phone:has(#pEnd[open]) #pHome{position:static}
+.phone .mine{border-top:0}
+#pDetails{display:flex;flex-direction:column;gap:14px}
+.saved{font-size:11px;opacity:.9}
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -624,7 +638,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             </div>
             <fieldset class="chks" id="lCrew" aria-describedby="lCrewErr"><legend>Crew on board <span class="req">*</span></legend></fieldset>
             <div class="err" id="lCrewErr" hidden>Tick at least one crew member who is on board.</div>
-            <button class="btn btn-primary" type="submit" id="lBtn">Log in</button>
+            <button class="btn btn-primary now" type="submit" id="lBtn">Log in</button>
             <button class="linkbtn" type="button" data-act="forgot" style="align-self:center">Forgot Password</button>
           </form>
         </div>
@@ -636,9 +650,40 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
       <div class="cols c-ph">
         <div class="phone" aria-label="Mobile application">
           <div class="phone-top"><span class="nx-mark">NL<i>E</i>X</span><span class="pt-c"><svg viewBox="0 0 108 32" aria-hidden="true" style="color:#fff"><use href="#wm-omni"/></svg><span>Traffic Incident Management System</span></span><span class="pt-u"><svg class="i"><use href="#i-user"/></svg><span id="pHead">Post 3</span></span></div>
-          <div class="pstrip" id="pStrip" hidden><span>Incident No.: <b id="pStripNo">New</b></span><span>Incident Type: <b id="pStripType">—</b></span><span class="mono" id="clock">0000H</span></div>
+          <div class="pstrip" id="pStrip" hidden><span>Incident No.: <b id="pStripNo">New</b></span><span>Incident Type: <b id="pStripType">—</b></span><span class="mono" id="clock">0000H</span><span class="saved" id="pSaved" aria-live="polite"></span></div>
           <div class="sim"><label class="chk inline"><input type="checkbox" id="pNoSig"><span>Simulate: no signal</span></label><span class="badge b-gray">Preview simulation</span></div>
           <div class="netbar" id="pNet" hidden aria-live="polite"><svg class="i sm"><use href="#i-clock"/></svg><span id="pNetTxt"></span></div>
+          <div class="mine" id="pMineBox">
+            <div class="mine-h"><h2 class="h3">My open incidents</h2><span class="sub" id="pMineN"></span></div>
+            <ul id="pMine"></ul>
+            <details class="endshift" id="pEnd">
+              <summary>Before sign-out <span class="badge b-gray">Entered by crew</span></summary>
+              <form class="eform" id="eStat" novalidate>
+                <div class="label">Stationary</div>
+                <div><label for="eStatLoc">Location <span class="req">*</span></label><input id="eStatLoc" placeholder="e.g. Bocaue Toll Plaza"></div>
+                <div class="grid-f"><div><label for="eStatS">Start <span class="req">*</span></label><input id="eStatS" type="time"></div><div><label for="eStatE">End</label><input id="eStatE" type="time"></div></div>
+                <div class="err" id="eStatErr" hidden>Enter the location and the start time.</div>
+                <div><button class="btn btn-outline btn-sm" type="submit">Add stationary</button></div>
+              </form>
+              <form class="eform" id="eOdo" novalidate>
+                <div class="label">Odometer</div>
+                <div class="grid-f"><div><label for="eOdoW">In or out</label><select id="eOdoW"><option>In</option><option>Out</option></select></div><div><label for="eOdoT">Time <span class="req">*</span></label><input id="eOdoT" type="time"></div></div>
+                <div class="grid-f"><div><label for="eOdoR">Odo reading <span class="req">*</span></label><input id="eOdoR" inputmode="numeric" placeholder="e.g. 48210"></div><div><label for="eOdoBy">Checked by</label><input id="eOdoBy" placeholder="Name"></div></div>
+                <div class="err" id="eOdoErr" hidden>Enter the time and the odometer reading.</div>
+                <div><button class="btn btn-outline btn-sm" type="submit">Save odometer</button></div>
+              </form>
+              <form class="eform" id="eAppr" novalidate>
+                <div class="label">Apprehension</div>
+                <div class="grid-f"><div><label for="eApT">Time</label><input id="eApT" type="time"></div><div><label for="eApRef">Ref no.</label><input id="eApRef"></div></div>
+                <div class="grid-f"><div><label for="eApPlate">Plate no. <span class="req">*</span></label><input id="eApPlate" placeholder="e.g. NAB 1234"></div><div><label for="eApVt">Vehicle type</label><input id="eApVt" placeholder="e.g. Class 1"></div></div>
+                <div class="grid-f"><div><label for="eApSex">Gender</label><select id="eApSex"><option value="">—</option><option>M</option><option>F</option></select></div><div><label for="eApLoc">Location</label><input id="eApLoc" placeholder="e.g. km 23+400 SB"></div></div>
+                <div><label for="eApAct">Action taken <span class="req">*</span></label><select id="eApAct"><option value="">Choose</option><option>Issued TOP</option><option>Verbal warning</option></select></div>
+                <div><label for="eApRem">Remarks</label><input id="eApRem" placeholder="State the reason if verbal warning"></div>
+                <div class="err" id="eApErr" hidden></div>
+                <div><button class="btn btn-outline btn-sm" type="submit">Add apprehension</button></div>
+              </form>
+            </details>
+          </div>
           <div class="phome wmk" id="pHome">
             <div class="cimenu">
               <button type="button" id="pCiBtn" aria-expanded="true" aria-controls="pCiList">Create Incident<svg class="i sm"><use href="#i-caret"/></svg></button>
@@ -704,6 +749,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <div>
                 <label for="pSub">Type</label>
                 <select id="pSub" disabled><option>Choose the type first</option></select>
+                <div class="err" id="pSubErr" hidden>Choose the type.</div>
               </div>
               <div id="pExtras" style="display:contents"></div>
               <div class="grid-f" id="pCauseW" hidden>
@@ -723,6 +769,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
             </div>
            </div>
            <div id="pPg3" class="ppg" hidden>
+            <div id="pDetails">
             <div class="ptabs" role="tablist" aria-label="Incident details" id="pTabs">
               <button type="button" role="tab" aria-selected="true" data-tab="veh">Vehicle Info</button>
               <button type="button" role="tab" aria-selected="false" data-tab="Injured">Injured</button>
@@ -734,6 +781,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <ul class="plist" id="pTabList"></ul>
               <div id="pAddBox" hidden></div>
             </div>
+            </div>
             <div>
               <div class="label">Photos or video</div>
               <div class="media-btns">
@@ -744,22 +792,24 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <input id="pMedia" type="file" accept="image/*,video/*" multiple hidden>
               <div class="hint" id="pMediaHint">Optional. Attach what the crew can see.</div>
             </div>
-            <button class="btn btn-primary" type="submit" id="pSend">Send to TCR</button>
            </div>
           </form>
-          <div class="pnav" id="pNav" hidden>
+          <div class="pfoot" id="pNav" hidden>
+            <button class="btn btn-primary now" type="submit" form="pForm" id="pSend" hidden>Send to TCR</button>
+            <div class="pnav">
             <button type="button" class="home" id="pHomeBtn" aria-label="Home"><svg class="i"><use href="#i-home"/></svg>Home</button>
             <button type="button" class="btn btn-outline btn-sm" id="pBack"><svg class="i sm"><use href="#i-back"/></svg>Back</button>
             <span class="sp"></span>
-            <button type="button" class="btn btn-nx btn-sm" id="pNext">Next</button>
-            <button type="button" class="btn btn-nx btn-sm" id="pSave">Save</button>
+            <button type="button" class="btn btn-nx btn-sm now" id="pNext">Next</button>
+            <button type="button" class="btn btn-outline btn-sm" id="pSave">Save</button>
+            </div>
           </div>
           <div class="phone-done" id="pDone" hidden>
             <div class="ok-c" id="pDoneIco"><svg class="i"><use href="#i-check"/></svg></div>
             <div class="big" id="pDoneBig">Sent to TCR</div>
             <div class="mono big" id="pDoneId"></div>
             <p style="margin:0" id="pDoneTxt">TCR has it on the live board. The time and your ID are stamped on the record.</p>
-            <button class="btn btn-primary" type="button" id="pAgain">Log another incident</button>
+            <button class="btn btn-primary now" type="button" id="pAgain">Log another incident</button>
           </div>
           <form class="phone-body" id="pUpd" hidden novalidate>
             <div>
@@ -771,6 +821,7 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <label for="pUpdNote">Update note</label>
               <textarea id="pUpdNote" rows="3" placeholder="For example: one lane open, tow truck on the way." aria-describedby="pUpdErr"></textarea>
             </div>
+            <div id="pUpdDet"></div>
             <div>
               <div class="label">Add photos or video</div>
               <div class="media-btns">
@@ -781,42 +832,11 @@ table.nx tr.r-alarm td .sub{color:#b91c1c}
               <input id="pUpdMedia" type="file" accept="image/*,video/*" multiple hidden>
               <div class="hint" id="pUpdHint">Optional.</div>
             </div>
-            <div class="err" id="pUpdErr" hidden>Write a short update or add a photo.</div>
+            <div class="err" id="pUpdErr" hidden>Write a short update, or add a photo or an entry.</div>
             <div class="hint" style="margin:0">Only TCR can finalize the incident or change its classification.</div>
-            <div class="row-btns"><button class="btn btn-primary" type="submit" id="pUpdSend">Send update</button><button class="btn btn-outline" type="button" id="pUpdBack">Back</button></div>
+            <div class="row-btns"><button class="btn btn-primary now" type="submit" id="pUpdSend">Send update</button><button class="btn btn-outline" type="button" id="pUpdBack">Back</button></div>
           </form>
-          <div class="mine" id="pMineBox">
-            <div class="mine-h"><h2 class="h3">My open incidents</h2><span class="sub" id="pMineN"></span></div>
-            <ul id="pMine"></ul>
-            <details class="endshift" id="pEnd">
-              <summary>Before sign-out <span class="badge b-gray">Entered by crew</span></summary>
-              <form class="eform" id="eStat" novalidate>
-                <div class="label">Stationary</div>
-                <div><label for="eStatLoc">Location <span class="req">*</span></label><input id="eStatLoc" placeholder="e.g. Bocaue Toll Plaza"></div>
-                <div class="grid-f"><div><label for="eStatS">Start <span class="req">*</span></label><input id="eStatS" type="time"></div><div><label for="eStatE">End</label><input id="eStatE" type="time"></div></div>
-                <div class="err" id="eStatErr" hidden>Enter the location and the start time.</div>
-                <div><button class="btn btn-outline btn-sm" type="submit">Add stationary</button></div>
-              </form>
-              <form class="eform" id="eOdo" novalidate>
-                <div class="label">Odometer</div>
-                <div class="grid-f"><div><label for="eOdoW">In or out</label><select id="eOdoW"><option>In</option><option>Out</option></select></div><div><label for="eOdoT">Time <span class="req">*</span></label><input id="eOdoT" type="time"></div></div>
-                <div class="grid-f"><div><label for="eOdoR">Odo reading <span class="req">*</span></label><input id="eOdoR" inputmode="numeric" placeholder="e.g. 48210"></div><div><label for="eOdoBy">Checked by</label><input id="eOdoBy" placeholder="Name"></div></div>
-                <div class="err" id="eOdoErr" hidden>Enter the time and the odometer reading.</div>
-                <div><button class="btn btn-outline btn-sm" type="submit">Save odometer</button></div>
-              </form>
-              <form class="eform" id="eAppr" novalidate>
-                <div class="label">Apprehension</div>
-                <div class="grid-f"><div><label for="eApT">Time</label><input id="eApT" type="time"></div><div><label for="eApRef">Ref no.</label><input id="eApRef"></div></div>
-                <div class="grid-f"><div><label for="eApPlate">Plate no. <span class="req">*</span></label><input id="eApPlate" placeholder="e.g. NAB 1234"></div><div><label for="eApVt">Vehicle type</label><input id="eApVt" placeholder="e.g. Class 1"></div></div>
-                <div class="grid-f"><div><label for="eApSex">Gender</label><select id="eApSex"><option value="">—</option><option>M</option><option>F</option></select></div><div><label for="eApLoc">Location</label><input id="eApLoc" placeholder="e.g. km 23+400 SB"></div></div>
-                <div><label for="eApAct">Action taken <span class="req">*</span></label><select id="eApAct"><option value="">Choose</option><option>Issued TOP</option><option>Verbal warning</option></select></div>
-                <div><label for="eApRem">Remarks</label><input id="eApRem" placeholder="State the reason if verbal warning"></div>
-                <div class="err" id="eApErr" hidden></div>
-                <div><button class="btn btn-outline btn-sm" type="submit">Add apprehension</button></div>
-              </form>
-            </details>
-          </div>
-        </div>
+                  </div>
       </div>
     </section>
 
@@ -1288,7 +1308,7 @@ function simpleDlg(title,sub,body,footer){dlg.innerHTML=`<form class="dlg-in" no
 function startAbout(){simpleDlg("About Omni","Traffic Incident Management System",
  `<dl class="sum"><div><dt>Version</dt><dd>Preview 11 · 26 November 2026</dd></div><div><dt>Prepared by</dt><dd>CivicGrid Software Development Services</dd></div><div><dt>Prepared for</dt><dd>NLEX Corporation, Project OMNI</dd></div><div><dt>Data</dt><dd>Demo data only. Nothing you enter is saved; reloading the page resets it.</dd></div><div><dt>Based on</dt><dd>The sample user interface shown at the 19 November 2026 pre-bid, the Terms of Reference and the Functional Requirements Document (12 November 2026).</dd></div></dl>`,
  `<button type="button" class="btn btn-primary" id="abOk">Close</button>`);$("abOk").addEventListener("click",()=>dlg.close())}
-function startLogout(){setViewer("field");go("login");toast("Logged out.")}
+function startLogout(){pStarted=false;pReset();setViewer("field");go("login");toast("Logged out.")}
 function startForgot(){simpleDlg("Forgot Password","Enter your username. Your Administrator gets a reset request and sends you a temporary password.",
  `<div><label for="fpUser">Username <span class="req">*</span></label><input id="fpUser" autocomplete="username" aria-describedby="fpErr"><div class="err" id="fpErr" hidden>Enter your username.</div></div>`,
  `<button type="button" class="btn btn-outline" id="fpNo">Cancel</button><button type="button" class="btn btn-primary" id="fpYes">Send reset request</button>`);
@@ -1323,13 +1343,13 @@ function updateCount(){const a=incidents.filter(i=>!isDone(i)),al=a.some(isAlarm
  n.textContent=a.length;n.classList.toggle("is-alarm",al);n.setAttribute("aria-label",`${a.length} active incidents${al?", some need attention":""}`)}
 
 /* patrol */
-opts($("pSection"),Object.keys(SECTIONS));opts($("pLoc"),LOCS);opts($("pDet"),DETECT);opts($("pWx"),WX);
+opts($("pSection"),Object.keys(SECTIONS));opts($("pLoc"),LOCS);opts($("pDet"),DETECT);[...$("pDet").options].forEach(o=>o.defaultSelected=o.value==="Direct");opts($("pWx"),WX);
 $("pType").innerHTML=Object.keys(TYPES).map(t=>`<button type="button" aria-pressed="false" data-t="${t}">${t}${NEWTYPE[t]?`<span class="new-tag">New</span>`:""}</button>`).join("");
 $("pExtras").innerHTML=extrasHTML("p");
 /* subtype list for a type; Gantry Hit has no subtype in the FRD */
 function fillSub(p,t){const s=$(p+"Sub");if(!t){s.innerHTML="<option>Choose the type first</option>";s.disabled=true}
  else if(!TYPES[t].length){s.innerHTML="<option>No subtype in NLEX's list</option>";s.disabled=true}
- else{s.innerHTML=TYPES[t].map(v=>`<option>${esc(v)}</option>`).join("");s.disabled=false}
+ else{s.innerHTML=(p==="p"?'<option value="">Choose</option>':"")+TYPES[t].map(v=>`<option>${esc(v)}</option>`).join("");s.disabled=false}
  syncExtras(p,t,true)}
 const subOf=(p,t)=>t&&TYPES[t].length?$(p+"Sub").value:"";
 const pZoneVal=()=>SECTIONS[$("pSection").value].zones?$("pZone").value:"";
@@ -1352,7 +1372,7 @@ $("pKm").addEventListener("input",()=>checkKm(false));
 function setPType(t){pType=t;$("pType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.t===t)));
  fillSub("p",t);$("pTypeErr").hidden=true;$("pStripType").textContent=t?typeNx(t):"—";syncPCause(true)}
 $("pType").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setPType(b.dataset.t)});
-$("pSub").addEventListener("change",()=>syncExtras("p",pType,true));
+$("pSub").addEventListener("change",()=>{$("pSubErr").hidden=true;syncExtras("p",pType,true)});
 $("pExtras").addEventListener("change",e=>{if(e.target.id==="pL3")syncExtras("p",pType,false)});
 /* photos: "Take photo" opens the phone camera (capture), "Choose from gallery" opens the picker. Both add to one list per form. */
 const media={p:[],u:[]};
@@ -1377,20 +1397,21 @@ $("pAgain").addEventListener("click",()=>{doneWaiting=false;pShow("home");window
 syncDir();
 
 /* v10: NLEX sample mobile flow. Home (Create Incident) -> page 1 respondent and location -> page 2 incident info and condition -> page 3 tabs */
-let pPage=1,pStarted=false,pTab="veh",pVehs=[],pPeople=[];
+let pSawInj=false,pPage=1,pStarted=false,pTab="veh",pVehs=[],pPeople=[];
 function pShow(s){const H={home:"pHome",form:"pForm",done:"pDone",upd:"pUpd"};
  Object.entries(H).forEach(([k,id])=>$(id).hidden=k!==s);
  $("pNav").hidden=s!=="form";$("pStrip").hidden=s!=="form";$("pMineBox").hidden=s!=="home";
+ if(s!=="upd")closeUpd();
  if(s==="home")renderResume();
  if(s==="form")pGoPage(pPage)}
 function renderResume(){let r=$("pResume");if(!r){r=document.createElement("button");r.type="button";r.id="pResume";r.className="btn btn-outline";r.addEventListener("click",()=>pShow("form"));$("pHome").insertBefore(r,$("pHomeBar"))}
  r.hidden=!pStarted;r.textContent=`Continue the ${pType?typeNx(pType):"open"} incident`}
 function pGoPage(n){pPage=n;[1,2,3].forEach(k=>$("pPg"+k).hidden=k!==n);
- $("pBack").hidden=n===1;$("pNext").hidden=false;if(n===3)renderPTab()}
-function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pStarted=false;renderPMap(null);
+ $("pBack").hidden=n===1;$("pNext").hidden=false;$("pSend").hidden=n===1;$("pNext").className=n===1?"btn btn-nx btn-sm now":"btn btn-outline btn-sm";if(n===3)renderPTab();saveDraft()}
+function pReset(){$("pForm").reset();pType=null;pVehs=[];pPeople=[];pTab="veh";pSawInj=false;pStarted=false;renderPMap(null);
  clearTimeout(gps.timer);gps.applied=null;gps.base=null;gps.state="idle";gpsMark(false);gpsRender();
  $("pType").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed","false"));fillSub("p",null);syncPCause(true);
- media.p.length=0;$("pMediaHint").textContent="Optional. Attach what the crew can see.";syncDmg();$("pAddBox").hidden=true;syncDir();fillPResp()}
+ media.p.length=0;$("pMediaHint").textContent="Optional. Attach what the crew can see.";syncDmg();$("pAddBox").hidden=true;$("pSubErr").hidden=true;syncDir();fillPResp();dropDraft()}
 function fillPResp(){opts($("pVeh"),Object.values(PV));$("pVeh").value=PV[shift.post]||"01";$("pCrewTxt").value=shift.crew.map(pcName).join(", ")}
 $("pCiBtn").addEventListener("click",()=>{const l=$("pCiList"),o=l.hidden;l.hidden=!o;$("pCiBtn").setAttribute("aria-expanded",String(o))});
 $("pCiList").addEventListener("click",e=>{const b=e.target.closest("[data-ci]");if(!b)return;
@@ -1405,10 +1426,10 @@ $("pNext").addEventListener("click",()=>{
   if(k<order.length-1){pTab=order[k+1];renderPTab();window.scrollTo(0,0);return}
   $("pSend").scrollIntoView({block:"center"});$("pSend").focus();toast("Last tab. Tap Send to TCR when the details are complete.");return}
  if(pPage===1){if(!checkKm(true)){$("pKm").focus();return}}
- if(pPage===2){if(!pType){$("pTypeErr").hidden=false;return}const ex=readExtras("p");if(ex.specMissing){$("pSpecErr").hidden=false;$("pSpec").focus();return}}
+ if(pPage===2){if(!pType){$("pTypeErr").hidden=false;return}if(TYPES[pType].length&&!$("pSub").value){$("pSubErr").hidden=false;$("pSub").focus();return}const ex=readExtras("p");if(ex.specMissing){$("pSpecErr").hidden=false;$("pSpec").focus();return}}
  pGoPage(pPage+1);window.scrollTo(0,0)});
 $("pSave").addEventListener("click",()=>{const b=$("pSave");b.disabled=true;b.innerHTML=`${ico("loader","i sm spin")}Saving…`;
- setTimeout(()=>{b.disabled=false;b.textContent="Save";toast("Saved on this phone. Send it to TCR from the last page.")},450)});
+ setTimeout(()=>{b.disabled=false;b.textContent="Save";saveDraft();toast("Saved on this phone. It is sent only when you tap Send to TCR.")},450)});
 /* Road crash cause (FRD levels 3 and 4) on page 2 */
 opts($("pCMain"),["",...MAINCAUSE]);$("pCMain").options[0].textContent="Choose";
 function syncPCause(rebuild){const crash=pType==="Road Crash";$("pCauseW").hidden=!crash;
@@ -1423,14 +1444,15 @@ $("pDmg").addEventListener("change",syncDmg);/* v12: Property Damaged is always 
 const TABLBL={veh:["Vehicle Number","Add Vehicle"],Injured:["Injured","Add Injured"],Fatality:["Fatality","Add Fatality"],"Medical case":["Medical Case","Add Medical Case"]};
 $("pTabs").addEventListener("click",e=>{const b=e.target.closest("[data-tab]");if(!b)return;pTab=b.dataset.tab;$("pAddBox").hidden=true;renderPTab()});
 function renderPTab(){
+ if(!upd&&pTab==="Injured"&&!$("pPg3").hidden)pSawInj=true;
  $("pTabs").querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-selected",String(b.dataset.tab===pTab)));
  const veh=pTab==="veh",list=veh?pVehs:pPeople.filter(p=>p.cat===pTab);
  $("pTabCount").textContent=`${TABLBL[pTab][0]}: ${list.length}`;$("pAddBtn").textContent=TABLBL[pTab][1];
- $("pTabList").innerHTML=list.length?list.map((x,k)=>`<li><span>${veh?`<b>${k+1}.</b> ${esc(x.cls)} · ${esc(x.make)} · <span class="mono">${esc(x.plate)}</span>`:`<b>${esc(x.name)}</b> · ${esc(x.role)}${x.age?`, ${esc(x.age)}`:""}${x.ext?` · ${esc(x.ext)}`:""}`}</span><button type="button" class="btn btn-danger btn-sm" data-prm="${veh?"v":"p"}:${veh?k:pPeople.indexOf(x)}">Remove</button></li>`).join("")
+ $("pTabList").innerHTML=list.length?list.map((x,k)=>`<li><span>${veh?`<b>${k+1}.</b> ${esc(x.cls)} · ${esc(x.make)} · <span class="mono">${esc(x.plate)}</span>`:`<b>${esc(x.name)}</b> · ${esc(x.role)}${x.age?`, ${esc(x.age)}`:""}${x.ext?` · ${esc(x.ext)}`:""}`}</span>${upd&&upd.locked.has(x)?"":`<button type="button" class="btn btn-danger btn-sm" data-prm="${veh?"v":"p"}:${veh?k:pPeople.indexOf(x)}">Remove</button>`}</li>`).join("")
   :`<li class="none">None added yet.</li>`;
  $("pTabList").querySelectorAll("[data-prm]").forEach(b=>b.addEventListener("click",()=>{const[kind,ix]=b.dataset.prm.split(":");const arr=kind==="v"?pVehs:pPeople,it=arr[+ix];
   confirmDlg({title:"Remove this entry?",sub:"It is taken off this incident before it is sent. You can add it again.",danger:true,
-   body:`<div style="color:var(--ink-2)">${esc(kind==="v"?`${it.make} (${it.plate})`:`${it.name}, ${it.cat.toLowerCase()}`)}</div>`,yes:"Yes, remove",onConfirm:()=>{arr.splice(+ix,1);renderPTab();toast("Entry removed.")}})}))}
+   body:`<div style="color:var(--ink-2)">${esc(kind==="v"?`${it.make} (${it.plate})`:`${it.name}, ${it.cat.toLowerCase()}`)}</div>`,yes:"Yes, remove",onConfirm:()=>{arr.splice(+ix,1);renderPTab();saveDraft();toast("Entry removed.")}})}))}
 $("pAddBtn").addEventListener("click",()=>{const box=$("pAddBox");if(!box.hidden){box.hidden=true;return}
  const veh=pTab==="veh",dead=pTab==="Fatality";
  const yn=id=>`<select id="${id}"><option value="">—</option><option>Yes</option><option>No</option></select>`;
@@ -1468,6 +1490,10 @@ $("pAddBtn").addEventListener("click",()=>{const box=$("pAddBox");if(!box.hidden
    <div><label for="aRem">Remarks</label><input id="aRem"></div>`}</div>`;
  box.innerHTML+=`<div class="err" id="aErr" hidden></div><div class="row-btns" style="margin-top:8px"><button type="button" class="btn btn-primary btn-sm" id="aSave">Save</button><button type="button" class="btn btn-outline btn-sm" id="aCancel">Cancel</button></div>`;
  box.hidden=false;(veh?$("aMake"):$("aName")).focus();
+ if(!veh){box.insertAdjacentHTML("afterbegin",`<button type="button" class="btn btn-outline btn-sm" id="aUseDrv" style="margin-bottom:8px" hidden>Use the driver's details</button>`);
+  const drv=()=>pVehs[(+$("aVn").value||1)-1],show=()=>{const x=drv();$("aUseDrv").hidden=!($("aRole").value==="Driver"&&x&&(x.driver||x.dsex||x.belt))};
+  $("aRole").addEventListener("change",show);$("aVn").addEventListener("input",show);
+  $("aUseDrv").addEventListener("click",()=>{const x=drv();if(x.driver)$("aName").value=x.driver;if(x.dsex)$("aSex").value=x.dsex;if(x.belt)$("aBelt").value=x.belt;if(!$("aVn").value)$("aVn").value=pVehs.indexOf(x)+1;toast("Driver's details filled. Check them, then Save.")});show()}
  $("aCancel").addEventListener("click",()=>{box.hidden=true});
  $("aSave").addEventListener("click",()=>{const v=id=>($(id)?$(id).value.trim():"");
   const vnErr=()=>{const n=v("aVn");if(!n)return"";return(!/^\d+$/.test(n)||+n<1||+n>pVehs.length)?(pVehs.length?`Vehicle number must be from 1 to ${pVehs.length}.`:"Add the vehicle first, or leave the vehicle number empty."):""};
@@ -1551,7 +1577,9 @@ $("pForm").addEventListener("submit",e=>{
  e.preventDefault();
  const kmOk=checkKm(true);if(!pType)$("pTypeErr").hidden=false;
  const ex=pType?readExtras("p"):null;if(ex&&ex.specMissing)$("pSpecErr").hidden=false;
- if(!kmOk){pGoPage(1);$("pKm").focus();return} if(!pType){pGoPage(2);return} if(ex.specMissing){pGoPage(2);$("pSpec").focus();return}
+ if(!kmOk){pGoPage(1);$("pKm").focus();return} if(!pType){pGoPage(2);return}
+ if(TYPES[pType].length&&!$("pSub").value){pGoPage(2);$("pSubErr").hidden=false;$("pSub").focus();return}
+ if(!$("pAddBox").hidden){pGoPage(3);toast("Save or cancel the open entry first.");return} if(ex.specMissing){pGoPage(2);$("pSpec").focus();return}
  const btn=$("pSend"),sl=$("pSloc");btn.disabled=true;btn.innerHTML=`${ico("loader","i sm spin")}${offline?"Saving on phone…":"Sending…"}`;
  /* the report is captured now, with the time it was logged; with no signal it waits on the phone */
  const dmg=$("pDmg").value,crash=pType==="Road Crash";
@@ -1560,8 +1588,8 @@ $("pForm").addEventListener("submit",e=>{
   files:media.p.map(f=>f.name),locNote:gpsNote(),deploy:$("pDeploy").value,pv:$("pVeh").value,
   cause:crash?{main:$("pCMain").value,sub:$("pCSubW").hidden?"":$("pCSub").value,spec:""}:{main:"",sub:"",spec:""},
   dmg:{yes:dmg===""?null:dmg==="Yes",what:dmg==="Yes"?$("pDmgWhat").value.trim():""},
-  counts:{veh:pVehs.length,inj:pPeople.filter(p=>p.cat==="Injured").length,fat:pPeople.filter(p=>p.cat==="Fatality").length,med:pPeople.filter(p=>p.cat==="Medical Case").length},
-  vehicles:[...pVehs],people:[...pPeople]};
+  counts:{veh:pVehs.length,inj:pPeople.filter(p=>p.cat==="Injured").length,fat:pPeople.filter(p=>p.cat==="Fatality").length,med:pPeople.filter(p=>p.cat==="Medical case").length},
+  vehicles:[...pVehs],people:[...pPeople],sawPeople:pSawInj};
  const wasOffline=offline;
  setTimeout(()=>{
   pReset();
@@ -1577,7 +1605,7 @@ function deliver(r,sentAt){
  seq++;const id="N"+String(seq).padStart(7,"0"),f=r.files;
  incidents.unshift({id,t:r.t,sec:r.sec,zone:r.zone,km:r.km,dir:r.dir,type:r.type,sub:r.sub,l3:r.l3,spec:r.spec,tire:r.tire,loc:r.loc,sloc:r.sloc,det:r.det,wx:r.wx,
   post:r.post,by:r.by,crew:r.crew,pv:r.pv,deploy:r.deploy,counts:r.counts,status:"open",media:f,vehicles:r.vehicles||[],people:r.people||[],resp:[],cls:null,cause:r.cause||{main:"",sub:"",spec:""},dmg:r.dmg||{yes:null,what:""},notes:[],flags:{},
-  noPeople:true,pick:null,fin:null,subm:null,returnNote:null,
+  noPeople:!!r.sawPeople,pick:null,fin:null,subm:null,returnNote:null,
   log:[{t:r.t,who:r.by,what:"Logged the incident"+(f.length?` with ${f.length} media file${f.length>1?"s":""}`:"")+`. ${r.locNote}`+(sentAt?`. Saved offline at ${mil(r.t)}, sent ${mil(sentAt)}`:"")}]});
  const inc=incidents[0];
  (r.vehicles||[]).forEach(v=>inc.log.push({t:r.t,who:r.by,what:`Added vehicle ${v.plate}`}));
@@ -1589,7 +1617,7 @@ function deliver(r,sentAt){
 /* "Simulate: no signal" (preview only). Our answer to the FRD patrol concern "Time-consuming input, poor connectivity". */
 let offline=false,outbox=[],doneWaiting=false,flushing=false;
 const nQueued=()=>outbox.length;
-function renderNet(){const n=nQueued(),b=$("pNet");b.classList.remove("is-send");
+function renderNet(){saveBox();const n=nQueued(),b=$("pNet");b.classList.remove("is-send");
  if(flushing){b.hidden=false;b.classList.add("is-send");$("pNetTxt").textContent=`Signal back. Sending ${n} saved item${n>1?"s":""}…`;return}
  b.hidden=!offline&&!n;
  $("pNetTxt").textContent=offline?(n?`No signal. Waiting for signal (${n})`:"No signal. Reports are saved on this phone."):"";
@@ -1602,8 +1630,8 @@ function showDone(id){const ok=!!id;doneWaiting=!ok;
  pShow("done")}
 function flush(){if(flushing||!outbox.length)return;flushing=true;renderNet();
  setTimeout(()=>{const now=new Date();let reps=0,upds=0,last=null;
-  outbox.forEach(j=>{if(j.kind==="report"){last=deliver(j.rep,now);reps++}else{applyUpdate(j,now);upds++}});
-  outbox=[];flushing=false;
+  outbox.forEach(j=>{if(j.kind==="report"){last=deliver(j.rep,now);j.id=last;reps++}else{applyUpdate(j,now);upds++}});
+  outbox=[];flushing=false;saveBox();
   if(doneWaiting&&!$("pDone").hidden&&last)showDone(last);
   renderNet();renderMine();updateCount();
   const msg=[reps&&`${reps} saved report${reps>1?"s":""}`,upds&&`${upds} saved update${upds>1?"s":""}`].filter(Boolean).join(" and ");
@@ -1614,28 +1642,52 @@ $("pNoSig").addEventListener("change",()=>{offline=$("pNoSig").checked;renderNet
 function renderMine(){
  const list=incidents.filter(i=>i.post===shift.post&&!isDone(i)).sort((a,b)=>b.t-a.t),waiting=outbox.filter(j=>j.kind==="report");
  $("pMineN").textContent=`${shift.post} · ${list.length} open`;
- const W=waiting.map((j,k)=>`<li class="wait"><span><b>Saved on phone</b> · ${esc(j.rep.type)}<div class="sub">km ${chain(j.rep.km)} · ${esc(j.rep.dir)} · logged <span class="mono">${mil(j.rep.t)}</span> · waiting for signal</div></span><span class="badge b-open">Not sent</span></li>`).join("");
+ const W=waiting.map((j,k)=>`<li class="wait"><span><b>Saved on phone</b> · ${esc(j.rep.type)}<div class="sub">km ${chain(j.rep.km)} · ${esc(j.rep.dir)} · logged <span class="mono">${mil(j.rep.t)}</span> · waiting for signal</div></span><span style="display:flex;flex-direction:column;align-items:flex-end;gap:6px"><span class="badge b-open">Not sent</span><button type="button" class="btn btn-outline btn-sm" data-wait="${k}">Update</button></span></li>`).join("");
  const L=list.map(i=>`<li><span><b class="mono">${i.id}</b> · ${esc(i.type)}<div class="sub">km ${chain(i.km)} · ${esc(i.dir)} · ${i.status==="pending"?"waiting for supervisor":"open"}</div></span><button type="button" class="btn btn-outline btn-sm" data-upd="${i.id}">Update</button></li>`).join("");
  $("pMine").innerHTML=W+L||`<li class="none">${ico("file")}<span>No open incidents for ${esc(shift.post)}.</span></li>`}
-let updId=null;
-$("pMine").addEventListener("click",e=>{const b=e.target.closest("[data-upd]");if(!b)return;const i=incidents.find(x=>x.id===b.dataset.upd);if(!i)return;
- updId=i.id;$("pUpdId").textContent=i.id;$("pUpdSub").textContent=`${i.type}${i.sub?` · ${i.sub}`:""} · km ${chain(i.km)} · ${i.dir}`;
+function moveDetails(toUpd){const d=$("pDetails");if(toUpd)$("pUpdDet").appendChild(d);else $("pPg3").insertBefore(d,$("pPg3").firstChild)}
+function openUpd(t,job){closeUpd();
+ const mine=outbox.filter(j=>j.kind==="update"&&(job?j.ref===job:j.id===t.id)),adding=t.status==="open";
  $("pUpd").reset();media.u.length=0;$("pUpdErr").hidden=true;$("pUpdHint").textContent="Optional.";
- pShow("upd");$("pUpdNote").focus()});
+ $("pUpdId").textContent=job?"Saved on phone":t.id;$("pUpdSub").textContent=`${t.type}${t.sub?` · ${t.sub}`:""} · km ${chain(t.km)} · ${t.dir}`;
+ const open=$("pAddBox").hidden?null:Object.fromEntries([...$("pAddBox").querySelectorAll("input,select")].map(e=>[e.id,e.value]));
+ upd={id:job?null:t.id,ref:job,adding,stash:{v:pVehs,p:pPeople,t:pTab,add:open}};
+ pVehs=[...(t.vehicles||[]),...mine.flatMap(j=>j.addV)];pPeople=[...(t.people||[]),...mine.flatMap(j=>j.addP)];pTab="veh";upd.locked=new Set([...pVehs,...pPeople]);
+ $("pAddBox").hidden=true;$("pAddBox").innerHTML="";
+ if(adding){moveDetails(true);renderPTab()}
+ pShow("upd");$("pUpdNote").focus()}
+function closeUpd(){if(!upd)return;moveDetails(false);$("pAddBox").hidden=true;$("pAddBox").innerHTML="";pVehs=upd.stash.v;pPeople=upd.stash.p;pTab=upd.stash.t;const add=upd.stash.add;upd=null;renderPTab();
+ if(add){$("pAddBtn").click();Object.entries(add).forEach(([k,v])=>{if($(k))$(k).value=v});saveDraft()}}
+$("pMine").addEventListener("click",e=>{const w=e.target.closest("[data-wait]");
+ if(w){const job=outbox.filter(j=>j.kind==="report")[+w.dataset.wait];if(job){const r=job.rep;openUpd({type:r.type,sub:r.sub,km:r.km,dir:r.dir,vehicles:r.vehicles,people:r.people,status:"open"},job)}return}
+ const b=e.target.closest("[data-upd]");if(!b)return;const i=incidents.find(x=>x.id===b.dataset.upd);if(i)openUpd(i,null)});
 mediaWire("u","pUpdCamBtn","pUpdCam","pUpdGalBtn","pUpdMedia","pUpdHint","Optional.",()=>{$("pUpdErr").hidden=true});
 $("pUpdBack").addEventListener("click",()=>pShow("home"));
-function applyUpdate(j,sentAt){const i=incidents.find(x=>x.id===j.id);if(!i)return;
+function applyUpdate(j,sentAt){const i=incidents.find(x=>x.id===(j.ref?j.ref.id:j.id));if(!i)return;
+ const addV=j.addV||[],addP=j.addP||[],held=i.status!=="open"&&(addV.length||addP.length||(isDone(i)&&(j.files.length||j.note)));
+ if(held){const what=[...addV.map(v=>`vehicle ${v.plate}`),...addP.map(p=>`${p.cat.toLowerCase()} ${p.name}`),j.files.length&&isDone(i)?`${j.files.length} media file(s)`:"",j.note&&isDone(i)?`note "${j.note}"`:""].filter(Boolean).join(", ");
+  const msg=`Late patrol update NOT added (record ${isDone(i)?"already final":"waiting for supervisor"}): ${what}. TCR to review.`;
+  i.notes.push({t:j.saved,who:j.by,text:msg});i.log.push({t:j.saved,who:j.by,what:msg});
+  if(isDone(i)){i.log.sort((a,b)=>a.t-b.t);return}
+  j={...j,addV:[],addP:[]}}
  if(j.note)i.notes.push({t:j.saved,who:j.by,text:j.note});
+ (j.addV||[]).forEach(v=>{i.vehicles.push(v);i.log.push({t:j.saved,who:j.by,what:`Added vehicle ${v.plate}`})});
+ (j.addP||[]).forEach(p=>{i.people.push(p);i.noPeople=false;i.log.push({t:j.saved,who:j.by,what:`Added ${p.cat.toLowerCase()} record: ${p.role.toLowerCase()}`})});
+ if(i.counts)i.counts={veh:i.vehicles.length,inj:i.people.filter(p=>p.cat==="Injured").length,fat:i.people.filter(p=>p.cat==="Fatality").length,med:i.people.filter(p=>p.cat==="Medical case").length};
  if(j.files.length)i.media.push(...j.files);
  i.log.push({t:j.saved,who:j.by,what:`Patrol update${j.note?`: ${j.note}`:""}${j.files.length?` (${j.files.length} media file${j.files.length>1?"s":""} added)`:""}${sentAt?`. Saved offline at ${mil(j.saved)}, sent ${mil(sentAt)}`:""}`});
  i.log.sort((a,b)=>a.t-b.t)}
 $("pUpd").addEventListener("submit",e=>{e.preventDefault();const note=$("pUpdNote").value.trim(),files=media.u.map(f=>f.name);
- if(!note&&!files.length){$("pUpdErr").hidden=false;$("pUpdNote").focus();return}
- const btn=$("pUpdSend"),job={kind:"update",id:updId,note,files,saved:new Date(),by:shiftBy()},wasOffline=offline;
+ if(!upd)return;
+ if(!$("pAddBox").hidden){toast("Save or cancel the open entry first.");return}
+ const addV=upd.adding?pVehs.filter(x=>!upd.locked.has(x)):[],addP=upd.adding?pPeople.filter(x=>!upd.locked.has(x)):[];
+ if(!note&&!files.length&&!addV.length&&!addP.length){$("pUpdErr").hidden=false;$("pUpdNote").focus();return}
+ const btn=$("pUpdSend"),job={kind:"update",id:upd.id,ref:upd.ref,note,files,addV,addP,saved:new Date(),by:shiftBy()},wasOffline=offline;
  btn.disabled=true;btn.innerHTML=`${ico("loader","i sm spin")}${wasOffline?"Saving on phone…":"Sending…"}`;
  setTimeout(()=>{btn.disabled=false;btn.textContent="Send update";
   if(wasOffline){outbox.push(job);toast("No signal. The update is saved on this phone and sends by itself.")}
-  else{applyUpdate(job,null);toast(`Update sent to TCR for ${job.id}.`)}
+  else if(flushing||(job.ref&&!job.ref.id)){outbox.push(job);if(!flushing)flush();toast("Update is being sent to TCR.")}
+  else{applyUpdate(job,null);toast(`Update sent to TCR for ${job.id||job.ref.id}.`)}
   pShow("home");renderNet();renderMine()},wasOffline?400:600)});
 
 /* before sign-out: crew entries for NLEX's shift report */
@@ -1666,7 +1718,7 @@ $("lForm").addEventListener("submit",e=>{e.preventDefault();
  if(!crew.length||!pass){(!crew.length?$("lCrew").querySelector("input"):$("lPass")).focus();return}
  const b=$("lBtn");b.disabled=true;b.innerHTML=`${ico("loader","i sm spin")}Starting shift…`;
  setTimeout(()=>{shift={post:$("lPost").value,crew,no:$("lShift").value,t0:new Date()};$("lPass").value="";b.disabled=false;b.textContent="Start shift";
-  setViewer("field");toast(`Shift started for ${shift.post}: ${crew.length} crew on board.`);go("patrol")},700)});
+  pStarted=false;pReset();setViewer("field");toast(`Shift started for ${shift.post}: ${crew.length} crew on board.`);go("patrol")},700)});
 /* web application log-in (NLEX sample: Username, Password, Log in, Forgot Password). Any matching sample username works; the level comes from Manage User. */
 $("wForm").addEventListener("submit",e=>{e.preventDefault();const u=$("wUser").value.trim().toLowerCase(),p=$("wPass").value;
  $("wUser").setAttribute("aria-invalid",String(!u));$("wPass").setAttribute("aria-invalid",String(!p));
@@ -1940,11 +1992,12 @@ function renderStepper(i){
 function renderReady(i){
  const box=$("readyBox");if(!box)return;
  const ck=checks(i,i.pick),ok=ck.every(c=>c.ok),sub=submitsForApproval(i),label=sub?"Submit for supervisor approval":"Finalize incident";
- box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>`}</li>`).join("")}</ul>
+ box.innerHTML=`<h2 class="h3" style="margin-bottom:12px">Before you finalize</h2><ul class="ready">${ck.map(c=>`<li class="${c.ok?"ok":"no"}">${ico(c.ok?"check-c":"alert","i")}<span>${c.label}${c.ok?"":`<span class="why"> — ${c.why}</span>`}</span>${c.ok?"":`<button class="btn btn-outline btn-sm" data-fix="${c.fix}">Go to ${c.go}</button>${c.fix==="people"&&canEdit(i)?`<button class="btn btn-outline btn-sm" id="noneBtn">Confirm none</button>`:""}`}</li>`).join("")}</ul>
   <div class="row-btns"><button class="btn btn-primary" id="finBtn" ${ok?"":"disabled"}>${label}</button><button class="btn btn-outline" data-go="board">Back to the live board</button></div>
   <div class="hint">${ok?"You will be asked to confirm before anything is saved.":"Finish the items above to continue."}${sub?" A TCR Specialist finalizes all types except road crashes and major incidents (NLEX event flow).":""}</div>`;
  box.querySelectorAll("[data-fix]").forEach(b=>b.addEventListener("click",()=>{const el=$("sec-"+b.dataset.fix);if(el)el.scrollIntoView({behavior:"smooth",block:"start"})}));
  $("finBtn").addEventListener("click",()=>{submitsForApproval(i)?startSubmit(i):startFinalize(i)});
+ const nb=$("noneBtn");if(nb)nb.addEventListener("click",()=>{i.noPeople=true;logI(i,"Confirmed no injured, fatality or medical case");renderIncident();toast("Recorded: nobody hurt.")});
 }
 function renderIncident(){
  const i=incidents.find(x=>x.id===currentId)||incidents.find(x=>!isDone(x))||incidents[0];currentId=i.id;
@@ -2227,9 +2280,51 @@ $("tourPrev").addEventListener("click",()=>tourGo(tourIdx-1));$("tourNext").addE
 document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return;const t=e.target;if(t&&(/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName)||t.isContentEditable))return;if(document.querySelector("dialog[open]"))return;
  if(e.key==="ArrowRight"){e.preventDefault();tourGo(tourIdx+1)}else if(e.key==="ArrowLeft"){e.preventDefault();tourGo(tourIdx-1)}});
 
+/* auto-save: the draft stays on this phone until it is sent or the crew logs out. Nothing is sent by itself. */
+let upd=null,restoring=false,boxReady=false;
+const DKEY="omniDraft",DIDS=["pDeploy","pVeh","pSection","pZone","pDir","pKm","pLoc","pSloc","pSub","pL3","pTireB","pTireS","pSpec","pCMain","pCSub","pDet","pWx","pDmg","pDmgWhat"];
+function saveDraft(){
+ if(!pStarted||restoring||upd)return;
+ const f={};DIDS.forEach(id=>{if($(id))f[id]=$(id).value});
+ const add=$("pAddBox").hidden?null:Object.fromEntries([...$("pAddBox").querySelectorAll("input,select")].map(e=>[e.id,e.value]));
+ try{sessionStorage.setItem(DKEY,JSON.stringify({type:pType,saw:pSawInj,page:pPage,tab:pTab,shift,f,add,veh:pVehs,people:pPeople,media:media.p.map(x=>x.name),gps:{state:gps.state==="finding"?"idle":gps.state,base:gps.base,sample:gps.sample,applied:gps.applied}}));
+  $("pSaved").textContent=`Saved on this phone ${mil(new Date())}`}catch(e){}
+}
+const BOX="omniOutbox";
+function saveBox(){if(typeof boxReady==="undefined"||!boxReady)return;
+ try{sessionStorage.setItem(BOX,JSON.stringify({offline,items:outbox.map(j=>({...j,ref:j.ref?outbox.indexOf(j.ref):null}))}))}catch(e){}}
+function restoreBox(){let d=null;try{d=JSON.parse(sessionStorage.getItem(BOX)||"null")}catch(e){}
+ boxReady=true;if(!d||!d.items||!d.items.length)return;
+ const items=d.items.map(j=>{if(j.kind==="report")j.rep.t=new Date(j.rep.t);else j.saved=new Date(j.saved);return j});
+ items.forEach(j=>{if(j.kind==="update")j.ref=j.ref!=null&&j.ref>=0?items[j.ref]:null});
+ outbox=items;offline=!!d.offline;$("pNoSig").checked=offline;renderNet();renderMine();if(!offline)flush()}
+function dropDraft(){try{sessionStorage.removeItem(DKEY)}catch(e){}$("pSaved").textContent=""}
+function restoreDraft(){
+ let d=null;try{d=JSON.parse(sessionStorage.getItem(DKEY)||"null")}catch(e){}
+ if(!d||!d.type||!TYPES[d.type])return null;
+ restoring=true;
+ shift={...d.shift,t0:new Date(d.shift.t0)};fillPResp();setPType(d.type);pStarted=true;
+ const set=id=>{if(d.f[id]!==undefined&&$(id))$(id).value=d.f[id]};
+ set("pDeploy");set("pVeh");set("pSection");syncDir();set("pZone");set("pDir");set("pLoc");syncSloc();set("pSloc");set("pKm");checkKm(false);
+ set("pSub");syncExtras("p",pType,true);set("pL3");syncExtras("p",pType,false);set("pTireB");set("pTireS");set("pSpec");
+ set("pCMain");syncPCause(false);set("pCSub");set("pDet");set("pWx");set("pDmg");syncDmg();set("pDmgWhat");
+ pVehs=d.veh||[];pPeople=d.people||[];pTab=d.tab||"veh";pSawInj=!!d.saw;pPage=d.page||1;media.p=(d.media||[]).map(name=>({name}));
+ if(media.p.length)$("pMediaHint").textContent=`${media.p.length} file${media.p.length>1?"s":""} attached.`;
+ Object.assign(gps,d.gps);gpsMark(!!gps.applied);gpsRender();
+ restoring=false;return d}
+["input","change"].forEach(ev=>$("pForm").addEventListener(ev,saveDraft));
+$("pForm").addEventListener("click",()=>setTimeout(saveDraft,0));
+/* Enter in a text box never sends a report */
+["pForm","pUpd"].forEach(f=>$(f).addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.preventDefault()}));
+
 /* start */
+const draft=restoreDraft();
 setViewer(viewer.key);renderUsers();
 updateCount();
 go((location.hash||"").replace("#",""));
+if(draft){restoring=true;if(currentView==="patrol")pShow("form");
+ if(draft.add&&currentView==="patrol"){$("pAddBtn").click();Object.entries(draft.add).forEach(([k,v])=>{if($(k))$(k).value=v})}
+ restoring=false;saveDraft()}
+restoreBox();
 syncNxh();tourIdx=Math.max(0,TOUR.findIndex(st=>st.view===currentView));tourShow();
 </script>
