@@ -650,8 +650,7 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
  #incBody .irec .itabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
  #incBody .irec .itabs button{padding:8px 12px}
  .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 292px);overflow:auto}
- #incBody:has(>.band.bigok) .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 392px)}
- #incBody:has(>.band.bigok) #sec-finalize{display:none}
+ #incBody .irec.fin #sec-finalize{display:none}
  .irec .inc-h .mono{display:none}
  .irec .inc-h{margin-bottom:0}
  .irec .kv{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 16px;margin-top:8px}
@@ -723,6 +722,59 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
  #v-reports .sheetset .card-h h2{font-size:15px}
  #v-reports .sheetset .card-h .ci{width:26px;height:26px}
  table.sheet th,table.sheet td{padding:6px 8px}
+}
+
+/* v23: one main incident card leads the page; named steps in time order; loud last-step warning */
+#incBody .card.main-inc,#incBody .irec .card.main-inc{padding:0;overflow:hidden;border:3px solid var(--nx-navy);background:#fff;box-shadow:0 2px 4px rgba(15,23,42,.10),0 14px 28px -12px rgba(38,77,140,.45)}
+.main-inc .mi-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 18px;background:var(--nx-navy);color:#fff;padding:8px 16px}
+.main-inc .mi-no{font:700 24px/1.1 var(--f-data);letter-spacing:.01em}
+.main-inc .mi-no small{font:500 12px var(--f-ui);opacity:.85;margin-right:8px;letter-spacing:0}
+.main-inc .mi-ty{font-size:14px}.main-inc .mi-ty b{font-size:18px}
+.main-inc .mi-dt{font-size:13px;opacity:.92}
+.main-inc .mi-b{padding:8px 16px 6px;display:flex;flex-wrap:wrap;align-items:center;column-gap:10px}
+.main-inc .mi-where,.main-inc .kv,.main-inc #stepRow{flex:0 0 100%}
+.main-inc .mi-b>.sub{margin-top:4px;font-size:12px}
+.main-inc .mi-where{font-size:18px;font-weight:700;color:var(--ink);line-height:1.25}
+.main-inc .inc-h{margin:4px 0 0}
+.main-inc .kv .v{color:var(--ink);font-weight:600}
+.srow{list-style:none;margin:4px 0 0;padding:0;display:flex}
+.srow li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;position:relative;font-size:11.5px;line-height:1.2;font-weight:600;color:var(--muted)}
+.srow li+li::before{content:"";position:absolute;top:12px;left:-50%;width:100%;height:2px;background:var(--line-strong)}
+.srow .sd{position:relative;z-index:1;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;border:2px solid var(--line-strong);background:#fff;color:var(--muted);font-size:12px;font-weight:700}
+.srow li.done{color:var(--ok)}.srow li.done .sd{background:var(--ok);border-color:var(--ok);color:#fff}
+.srow li.done+li::before{background:var(--ok)}
+.srow li.cur{color:var(--primary)}.srow li.cur .sd{background:var(--primary);border-color:var(--primary);color:#fff;box-shadow:0 0 0 4px var(--primary-light)}
+.srow li.wait .sd{border-color:var(--primary);color:var(--primary)}
+.dlg-w{display:flex;gap:10px;align-items:flex-start;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;line-height:1.35}
+.dlg-w svg{flex:none;width:20px;height:20px;margin-top:1px}
+.dlg-w.warn{background:#fffbeb;border:2px solid #f59e0b;color:#92400e}
+.dlg-w.info{background:var(--primary-50);border:1px solid #93c5fd;color:var(--ink)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-width:1250px){.srow li{font-size:10.5px}.srow .sl{overflow-wrap:anywhere}}
+@media (max-width:700px){.srow{flex-wrap:wrap;row-gap:10px}.srow li{flex:0 0 25%}.srow li::before{display:none}}
+@media (min-width:1100px){
+ .ipanels>.card{max-height:calc(100vh - var(--chrome,150px) - 348px)}
+ #incBody .irec .card:not(.main-inc){box-shadow:0 1px 2px rgba(15,23,42,.05)}
+ .ileft{gap:8px}
+ .iright .band{margin:0}
+ .main-inc .kv{margin-top:6px}
+}
+
+/* v24 depth: the dashboard's tray, white cards, soft shadows and chips on the incident record. CSS only: no box, word or rule moves. */
+@media (min-width:1100px){
+ #incBody .irec{background:#eaeff8;border-radius:22px;padding:8px;gap:12px;margin-top:-4px}
+ #incBody .irec .card:not(.main-inc){background:#fff;border:1px solid #dfe6f2;border-radius:16px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 10px 24px -14px rgba(15,23,42,.28)}
+ #incBody .irec .main-inc{border-radius:16px}
+ #incBody .irec .ci{width:34px;height:34px;border-radius:10px}
+ .irec .card-h{padding-bottom:8px;margin-bottom:8px;border-bottom:1px solid var(--line)}
+ .irec .itabs button{border:1px solid #dfe6f2;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 16px -12px rgba(15,23,42,.35)}
+ .irec .itabs button[aria-selected=true]{border-color:var(--primary);box-shadow:0 8px 16px -8px rgba(31,63,122,.55)}
+ .irec .cls label.opt{border:1px solid #dfe6f2;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 8px 16px -12px rgba(15,23,42,.35)}
+ .irec .cls label.opt:has(input:checked){border-color:var(--primary);box-shadow:0 0 0 1px var(--primary),0 8px 16px -10px rgba(31,63,122,.5)}
+ .irec .cls label.opt:hover,.irec .itabs button:hover{border-color:var(--primary)}
+ .irec .tbl thead th{background:#f3f6fc}
+ .irec .kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
+ .iright{padding:2px 8px 16px;margin:-2px -8px -16px;max-height:calc(100vh - var(--chrome,150px) - 44px)}
 }
 </style>
 
@@ -823,7 +875,7 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
     <div class="tour-in">
       <span class="tour-k">Guide</span><span class="tour-n" id="tourN"></span><span class="tour-r" id="tourR"></span><span class="tour-id" id="tourId"></span><button type="button" class="tour-t gd" id="tourT"></button>
       <span class="tour-sp"></span>
-      <button type="button" class="btn btn-outline btn-sm" id="tourPrev">Back</button><button type="button" class="btn btn-primary btn-sm" id="tourNext">Next step</button>
+      <button type="button" class="btn btn-outline btn-sm" id="tourPrev">Back</button><button type="button" class="btn btn-primary btn-sm" id="tourNext">Next part</button>
     </div>
   </div>
 
@@ -1480,11 +1532,11 @@ function minClass(i){
 }
 function checks(i,chosen){
  const c=[],notClr=i.resp.filter(open);
- c.push({ok:notClr.length===0,label:"Every dispatched unit has cleared the scene or was cancelled",why:notClr.length?`${notClr.map(r=>r.unit).join(", ")} not cleared yet`:"",fix:"responders",go:"Responders"});
  if(needsVeh(i))c.push({ok:i.vehicles.length>0,label:"At least one vehicle is recorded",why:"no vehicle recorded yet",fix:"vehicles",go:"Vehicles"});
  if(isCrash(i))c.push({ok:i.people.length>0||i.noPeople,label:"Any injured, fatality or medical case is recorded",why:"not recorded and not confirmed as none",fix:"people",go:"Injured"});
  if(isCrash(i))c.push({ok:causeOk(i.cause),label:"Main cause and sub cause are recorded",why:"cause not recorded yet",fix:"cause",go:"Cause"});
  if(isCrash(i))c.push({ok:i.dmg.yes!==null,label:"Damage to property is answered (yes or no)",why:"not answered yet",fix:"cause",go:"Damage"});
+ c.push({ok:notClr.length===0,label:"Every dispatched unit has cleared the scene or was cancelled",why:notClr.length?`${notClr.map(r=>r.unit).join(", ")} not cleared yet`:"",fix:"responders",go:"Responders"});
  const m=minClass(i);
  c.push({ok:!!chosen&&RANK[chosen]>=RANK[m.cls],label:"A classification is chosen and meets the TOR minimum",why:!chosen?"choose a classification":`the TOR makes this at least ${m.cls} (“${m.why}”)`,fix:"finalize",go:"Classification"});
  return c;
@@ -1494,11 +1546,11 @@ function nextStep(i){
  if(i.status==="pending")return{t:"Supervisor to approve",k:"info"};
  if(!i.resp.length&&needsVeh(i))return{t:"Dispatch a responder",k:"warn"};
  const na=i.resp.find(r=>!r.a&&!r.x);if(na)return{t:`Waiting: ${na.unit} to arrive`,k:"warn"};
- const nc=i.resp.find(open);if(nc)return{t:`Waiting: ${nc.unit} to clear`,k:"warn"};
  if(needsVeh(i)&&!i.vehicles.length)return{t:"Add the vehicles",k:"warn"};
  if(isCrash(i)&&!i.people.length&&!i.noPeople)return{t:"Record injured, or confirm none",k:"warn"};
  if(isCrash(i)&&!causeOk(i.cause))return{t:"Record the cause",k:"warn"};
  if(isCrash(i)&&i.dmg.yes===null)return{t:"Answer damage to property",k:"warn"};
+ const nc=i.resp.find(open);if(nc)return{t:`Waiting: ${nc.unit} to clear`,k:"warn"};
  return{t:submitsForApproval(i)?"Submit for supervisor approval":"Ready to finalize",k:"ok"};
 }
 function badge(i){
@@ -1826,7 +1878,7 @@ $("pForm").addEventListener("submit",e=>{
  const ex=pType?readExtras("p"):null;if(ex&&ex.specMissing)$("pSpecErr").hidden=false;
  if(!kmOk){pGoPage(1);$("pKm").focus();return} if(!pType){pGoPage(2);return}
  if(TYPES[pType].length&&!$("pSub").value){pGoPage(2);$("pSubErr").hidden=false;$("pSub").focus();return}
- if(!$("pAddBox").hidden){pGoPage(3);toast("Save or cancel the open entry first.");return} if(ex.specMissing){pGoPage(2);$("pSpec").focus();return}
+ if(!$("pAddBox").hidden){goEntry();return} if(ex.specMissing){pGoPage(2);$("pSpec").focus();return}
  if(!sendOk){const sb=subOf("p",pType);
   confirmDlg({title:offline?"Save this report on the phone?":"Send this report to TCR?",sub:offline?"There is no signal. It sends by itself when the signal is back.":"TCR gets it on the live board with your ID and the time.",
    body:`<dl class="sum"><div><dt>Where</dt><dd>${esc($("pSection").value)} · km ${chain(parseKm($("pKm").value))} · ${esc($("pDir").value)}</dd></div><div><dt>Type</dt><dd>${esc(pType)}${sb?` · ${esc(sb)}`:""}</dd></div></dl>`,
@@ -1931,7 +1983,7 @@ function applyUpdate(j,sentAt){const i=incidents.find(x=>x.id===(j.ref?j.ref.id:
  i.log.sort((a,b)=>a.t-b.t)}
 $("pUpd").addEventListener("submit",e=>{e.preventDefault();const note=$("pUpdNote").value.trim(),files=media.u.map(f=>f.name);
  if(!upd)return;
- if(!$("pAddBox").hidden){toast("Save or cancel the open entry first.");return}
+ if(!$("pAddBox").hidden){pointEntry();return}
  const addV=upd.adding?pVehs.filter(x=>!upd.locked.has(x)):[],addP=upd.adding?pPeople.filter(x=>!upd.locked.has(x)):[];
  if(!note&&!files.length&&!addV.length&&!addP.length){$("pUpdErr").hidden=false;$("pUpdNote").focus();return}
  const btn=$("pUpdSend"),job={kind:"update",id:upd.id,ref:upd.ref,note,files,addV,addP,saved:new Date(),by:shiftBy()},wasOffline=offline;
@@ -2111,6 +2163,7 @@ function confirmDlg(o){
  dlg.innerHTML=`<form class="dlg-in" novalidate onsubmit="return false">
   <div class="dlg-h"><h2 id="dlgT">${o.title}</h2><p class="sub">${o.sub||""}</p></div>
   <div class="dlg-b">${o.body||""}
+   ${o.warn?`<div class="dlg-w ${o.warn.k}" id="dlgW">${ico(o.warn.k==="warn"?"alert":"clock","i")}<span>${o.warn.t}</span></div>`:""}
    ${o.note?`<div><label for="dlgNote">${o.note.label} <span class="req">*</span></label><textarea id="dlgNote" rows="3" placeholder="${o.note.ph}" aria-describedby="dlgErr"></textarea><div class="err" id="dlgErr" hidden>${o.note.err}</div></div>`:""}
    ${boxes?`<fieldset class="chks"><legend>Tick each one to continue</legend>${boxes}</fieldset>`:""}
   </div>
@@ -2123,7 +2176,8 @@ function confirmDlg(o){
   if(o.note){v=$("dlgNote").value.trim();if(!v){$("dlgErr").hidden=false;$("dlgNote").setAttribute("aria-invalid","true");$("dlgNote").focus();return}}
   yes.disabled=true;no.disabled=true;yes.innerHTML=`${ico("loader","i sm spin")}Saving…`;
   dlgBusy=true;setTimeout(()=>{dlgBusy=false;if(!dlg.open)return;dlg.close();o.onConfirm(v)},600)});
- dlg.showModal();
+ if(o.warn)dlg.setAttribute("aria-describedby","dlgW");else dlg.removeAttribute("aria-describedby");
+ dlg.showModal();if(!o.note)no.focus();
 }
 function summary(i,cls){
  const m=minClass(i),n=c=>i.people.filter(p=>p.cat===c).length;
@@ -2135,20 +2189,25 @@ function summary(i,cls){
   <div><dt>Class</dt><dd><b>${cls}</b>${cls!=="Minor"&&m.cls===cls?`<div class="sub">${esc(m.why)}</div>`:""}</dd></div>
   <div><dt>People</dt><dd>${ppl}</dd></div>
   <div><dt>Vehicles</dt><dd>${i.vehicles.length?i.vehicles.map(v=>esc(v.plate)).join(", "):"None"}</dd></div>
-  <div><dt>Units</dt><dd>${i.resp.length?`${i.resp.length} dispatched`:"None dispatched"}</dd></div>
+  ${isCrash(i)?`<div><dt>Cause</dt><dd>${esc(causeTxt(i.cause)||"Not recorded")}</dd></div>`:""}
+  ${isCrash(i)||i.dmg.yes!==null?`<div><dt>Damage</dt><dd>${i.dmg.yes===true?`Yes, ${esc(i.dmg.what||"not described")}`:i.dmg.yes===false?"No":"Not answered"}</dd></div>`:""}
+  <div><dt>Units</dt><dd>${i.resp.length?`${i.resp.length} dispatched, ${i.resp.filter(r=>r.c).length} cleared${i.resp.some(r=>r.x)?`, ${i.resp.filter(r=>r.x).length} cancelled`:""}`:"None dispatched"}</dd></div>
  </dl>`;
 }
 const finish=(i,msg)=>{updateCount();renderIncident();toast(msg)};
 function startFinalize(i){const cls=i.pick;
- confirmDlg({title:`Finalize ${i.id} as ${cls}?`,sub:"This locks the record. No one can change it after.",body:summary(i,cls),
+ confirmDlg({title:`Finalize ${i.id} as ${cls}?`,sub:"Check every detail first.",body:summary(i,cls),
+  warn:{k:"warn",t:"Last check before this report is locked. After Yes, no one can change it."},
   boxes:[],
   yes:"Yes, finalize incident",onConfirm:()=>{i.status="final";i.cls=cls;i.pick=null;i.fin={by:who(),t:new Date()};i.returnNote=null;logI(i,`Finalized as ${cls}`);finish(i,`${i.id} finalized as ${cls}.`)}})}
 function startSubmit(i){const cls=i.pick;
- confirmDlg({title:`Submit ${i.id} for supervisor approval?`,sub:"A TCR Supervisor approves or returns it. You cannot edit it until then.",body:summary(i,cls),
+ confirmDlg({title:`Submit ${i.id} for supervisor approval?`,sub:"A TCR Supervisor approves or returns it.",body:summary(i,cls),
+  warn:{k:"info",t:"You cannot edit it after this unless the supervisor returns it."},
   boxes:[],
   yes:"Yes, submit for approval",onConfirm:()=>{i.status="pending";i.cls=cls;i.pick=null;i.subm={by:who(),t:new Date()};i.returnNote=null;logI(i,`Submitted as ${cls} for supervisor approval`);finish(i,`${i.id} submitted for supervisor approval.`)}})}
 function startApprove(i){
- confirmDlg({title:`Approve and finalize ${i.id}?`,sub:`Submitted by ${esc(i.subm.by)}. This locks the record.`,body:summary(i,i.cls),
+ confirmDlg({title:`Approve and finalize ${i.id}?`,sub:`<b style="color:var(--ink)">Is this report correct and final?</b> Submitted by ${esc(i.subm.by)}.`,body:summary(i,i.cls),
+  warn:{k:"warn",t:"Last check before this report is locked. After Yes, no one can change it. You cannot take it back."},
   boxes:[],
   yes:"Yes, approve and finalize",onConfirm:()=>{i.status="final";i.fin={by:who(),t:new Date()};logI(i,`Approved and finalized as ${i.cls}`);finish(i,`${i.id} approved and finalized as ${i.cls}.`)}})}
 function startReturn(i){
@@ -2228,11 +2287,11 @@ function instr(i){
  if(!i.resp.length&&needsVeh(i))return"Dispatch a responder in the Responders section.";
  const na=i.resp.find(r=>!r.a&&!r.x),nc=i.resp.find(open);
  if(na)return`Mark ${na.unit} as arrived when it reaches the scene, or cancel it.`;
- if(nc)return`Mark ${nc.unit} as cleared when it leaves the scene.`;
  if(needsVeh(i)&&!i.vehicles.length)return"Add the vehicles involved.";
  if(isCrash(i)&&!i.people.length&&!i.noPeople)return"Add the injured, or confirm that nobody was hurt.";
  if(isCrash(i)&&!causeOk(i.cause))return"Record the main cause and sub cause of the crash.";
  if(isCrash(i)&&i.dmg.yes===null)return"Answer whether property was damaged.";
+ if(nc)return`Mark ${nc.unit} as cleared when it leaves the scene.`;
  if(!i.pick)return"Choose a classification, then finalize.";
  if(RANK[i.pick]<RANK[minClass(i).cls])return`Choose ${minClass(i).cls} or higher: the TOR minimum.`;
  return submitsForApproval(i)?"Submit for supervisor approval.":"Finalize the incident.";
@@ -2249,11 +2308,11 @@ function instrGo(i){
  if(!i.resp.length&&needsVeh(i))return()=>{openSec("responders");point($("rSend"))};
  const na=i.resp.find(r=>!r.a&&!r.x),nc=i.resp.find(open);
  if(na)return()=>{openSec("responders");point(document.querySelector("[data-arr]"))};
- if(nc)return()=>{openSec("responders");point(document.querySelector("[data-clr]"))};
  if(needsVeh(i)&&!i.vehicles.length)return()=>{openSec("vehicles");$("vForm").hidden=false;point($("vMake"))};
  if(isCrash(i)&&!i.people.length&&!i.noPeople)return()=>point($("nbGo")||$("noneBtn"));
  if(isCrash(i)&&!causeOk(i.cause))return()=>{openSec("cause");point($("cMain"))};
  if(isCrash(i)&&i.dmg.yes===null)return()=>{openSec("cause");point($("cDmg"))};
+ if(nc)return()=>{openSec("responders");point(document.querySelector("[data-clr]"))};
  if(!i.pick||RANK[i.pick]<RANK[minClass(i).cls])return()=>point($("clsBox"));
  return()=>point($("finBtn"))}
 function layoutIncident(i){
@@ -2264,18 +2323,18 @@ function layoutIncident(i){
  const facts=b.querySelector(".inc-h").closest(".card"),step=$("stepBox").closest(".card"),fin=$("sec-finalize"),strip=b.querySelector(".pstrip"),band=b.querySelector(".band");
  const ck=i.status==="open"&&canEdit(i)?checks(i,i.pick):null;
  const okOf=f=>{if(isDone(i))return["responders","vehicles","people","cause"].includes(f)?true:null;if(!ck)return null;const m=ck.filter(x=>x.fix===f);return m.length?m.every(x=>x.ok):null};
- if(incTabFor!==i.id||!incPanels[incTab]){incTabFor=i.id;incTab=((i.status==="open"&&canEdit(i)&&stepList(i).find(x=>!x.d&&["responders","vehicles","people","cause"].includes(x.k)))||{k:"responders"}).k}
+ if(incTabFor!==i.id||!incPanels[incTab]){incTabFor=i.id;incTab=panelOf(((i.status==="open"&&canEdit(i)&&stepList(i).find(x=>!x.d&&["responders","vehicles","people","cause","cleared"].includes(x.k)))||{k:"responders"}).k)}
  const irec=document.createElement("div");irec.className="irec";
  const L=document.createElement("div");L.className="ileft";
  const R=document.createElement("div");R.className="iright";
  const tabs=document.createElement("div");tabs.className="itabs";tabs.id="incTabs";tabs.setAttribute("role","tablist");
  const CNT={responders:i.resp.length,vehicles:i.vehicles.length,people:i.people.length,notes:i.notes.length,photos:i.media.length};
- const SL=stepList(i),curK=(i.status==="open"&&canEdit(i))?(SL.find(x=>!x.d)||{}).k:undefined;
- tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k),ix=SL.findIndex(x=>x.k===k),nm=ix>=0?`<span class="num">${SL[ix].d?"✓":ix+1}</span>`:ico(ic,"i sm");return `<button type="button" role="tab" data-t="${k}" class="${ix>=0&&SL[ix].d?"ok":o===false&&ix>=0?"no":""}">${nm}<span>${l}</span>${k===curK?`<span class="nx">NEXT</span>`:""}${k in CNT?`<span class="n">${CNT[k]}</span>`:""}</button>`}).join("");
+ const SL=stepList(i),curK=(i.status==="open"&&canEdit(i))?panelOf((SL.find(x=>!x.d)||{}).k):undefined;
+ tabs.innerHTML=TABS.map(([k,l,ic])=>{const o=okOf(k),mine=SL.filter(x=>panelOf(x.k)===k),dn=mine.length>0&&mine.every(x=>x.d),nm=dn?`<span class="num">✓</span>`:ico(ic,"i sm");return `<button type="button" role="tab" data-t="${k}" class="${dn?"ok":o===false&&mine.length?"no":""}">${nm}<span>${l}</span>${k===curK?`<span class="nx">NEXT</span>`:""}${k in CNT?`<span class="n">${CNT[k]}</span>`:""}</button>`}).join("");
  const P=document.createElement("div");P.className="ipanels";
  TABS.forEach(([k])=>P.append(incPanels[k]));
- if(strip)L.append(strip);if(band)L.append(band);L.append(facts,tabs,P);
- R.append(step,fin);irec.append(L,R);if(band&&band.classList.contains("bigok"))b.append(band);b.append(irec);
+ L.append(facts);L.append(tabs,P);
+ R.append(step,fin);if(band){R.prepend(band);if(band.classList.contains("bigok"))irec.classList.add("fin")}irec.append(L,R);b.append(irec);
  tabs.addEventListener("click",e=>{const x=e.target.closest("[data-t]");if(x){incTab=x.dataset.t;applyTab()}});
  applyTab()}
 function applyTab(){const t=$("incTabs");if(!t||!incPanels)return;
@@ -2283,12 +2342,15 @@ function applyTab(){const t=$("incTabs");if(!t||!incPanels)return;
  Object.entries(incPanels).forEach(([k,el])=>{if(el)el.hidden=k!==incTab})}
 matchMedia("(min-width:1100px)").addEventListener("change",()=>{if(currentView==="incident")renderIncident()});
 /* v22: one box says the next step and holds the one button that does it. Same order as instr() and the top guide bar. */
+const panelOf=k=>k==="cleared"?"responders":k;
 function stepList(i){
- const rd=i.resp.every(r=>!open(r))&&(i.resp.length>0||!needsVeh(i)),over=i.status!=="open";
- const L=[{k:"responders",l:"Responders",d:over||rd}];
+ const arr=i.resp.every(r=>r.a||r.x)&&(i.resp.length>0||!needsVeh(i)),over=i.status!=="open";
+ const L=[];
+ if(needsVeh(i)||i.resp.length)L.push({k:"responders",l:"Dispatch and arrive",d:over||arr});
  if(needsVeh(i))L.push({k:"vehicles",l:"Vehicles",d:over||i.vehicles.length>0});
  if(isCrash(i)){L.push({k:"people",l:"Injured",d:over||i.people.length>0||!!i.noPeople},{k:"cause",l:"Cause and damage",d:over||(causeOk(i.cause)&&i.dmg.yes!==null)})}
  const appr=needsApproval(i)&&(!!i.subm||submitsForApproval(i)||i.status==="pending");
+ if(needsVeh(i)||i.resp.length)L.push({k:"cleared",l:"Units cleared",d:over||(i.resp.length>0&&i.resp.every(r=>!open(r)))});
  L.push({k:"class",l:"Classification",d:over||(!!i.pick&&RANK[i.pick]>=RANK[minClass(i).cls])});
  L.push({k:"submit",l:appr?"Submit":"Finalize",d:over});
  if(appr)L.push({k:"approve",l:"Approval",d:isDone(i)});
@@ -2303,10 +2365,10 @@ function nextAct(i){
  if(!i.resp.length&&needsVeh(i))return act(`Dispatch ${UNITS[0]}`,()=>{openSec("responders");const u=$("rUnit");if(u)u.value=UNITS[0];const b=$("rSend");if(b)b.click()},()=>$("rSend"));
  const na=i.resp.find(r=>!r.a&&!r.x),nc=i.resp.find(open);
  if(na)return act(`Mark ${na.unit} arrived`,()=>{const b=document.querySelector("[data-arr]");if(b)b.click()},()=>document.querySelector("[data-arr]"));
- if(nc)return act(`Mark ${nc.unit} cleared`,()=>{const b=document.querySelector("[data-clr]");if(b)b.click()},()=>document.querySelector("[data-clr]"));
  if(needsVeh(i)&&!i.vehicles.length)return act("Add a vehicle",()=>{openSec("vehicles");$("vForm").hidden=false;$("vMake").focus()},()=>$("vForm").hidden?$("vToggle"):$("vForm").querySelector("button[type=submit]"));
  if(isCrash(i)&&!i.people.length&&!i.noPeople)return act("Nobody was hurt",()=>{const b=$("noneBtn");if(b)b.click()},()=>$("nbGo"),{label:"Add an injured person",run:()=>{openSec("people");$("hForm").hidden=false;$("hName").focus()}});
  if(isCrash(i)&&(!causeOk(i.cause)||i.dmg.yes===null))return act("Record the cause and damage",()=>{openSec("cause");const f=$("cMain")||$("cDmg");if(f)f.focus()},()=>{const m=$("cMain");if(m&&!m.value)return m;const sb=$("cSub");if(sb&&!$("cSubW").hidden&&!sb.value)return sb;if($("cDmg")&&!$("cDmg").value)return $("cDmg");return $("cSave")});
+ if(nc)return act(`Mark ${nc.unit} cleared`,()=>{const b=document.querySelector("[data-clr]");if(b)b.click()},()=>document.querySelector("[data-clr]"));
  if(!i.pick||RANK[i.pick]<RANK[minClass(i).cls])return act("Choose a classification",()=>point($("clsBox")),()=>$("clsBox"));
  const fa=act(submitsForApproval(i)?"Submit for supervisor approval":"Finalize incident",()=>{const b=$("finBtn");if(b)b.click()},()=>$("finBtn"));
  if(i.returnNote){fa.text=`The supervisor returned it: “${i.returnNote.text}”. Fix it, then submit again.`;if(submitsForApproval(i))fa.label="Resubmit for supervisor approval"}
@@ -2314,8 +2376,9 @@ function nextAct(i){
 function renderStepper(i){
  const S=stepList(i),cur=S.findIndex(x=>!x.d),a=nextAct(i);
  const head=a.kind==="go"?`Next step · ${cur+1} of ${S.length} · ${esc(S[cur]?S[cur].l:"")}`:a.kind==="ok"?"Done":a.kind==="wait"?"Waiting":"View only";
- $("stepBox").innerHTML=`<div class="nbox ${a.kind}"><div class="nb-k">${head}</div><div class="nb-t">${esc(a.text)}</div>${a.kind==="go"&&a.label?`<button type="button" class="btn btn-primary nb-b" id="nbGo">${esc(a.label)}</button>${a.alt?`<button type="button" class="nb-alt" id="nbAlt">${esc(a.alt.label)}</button>`:""}`:""}<ol class="nb-dots" aria-label="Progress">${S.map((x,k)=>`<li class="${x.d?"done":k===cur?"cur":""}" title="${esc(x.l)}"><span>${x.d?"✓":k+1}</span></li>`).join("")}</ol></div>`;
- const g=$("nbGo");if(g)g.addEventListener("click",()=>{a.run();setTimeout(()=>{const i2=incidents.find(x=>x.id===currentId);if(!i2||i2.status!=="open")return;const nx=stepList(i2).find(x=>!x.d);if(nx&&incPanels&&incPanels[nx.k])openSec(nx.k)},0)});const al=$("nbAlt");if(al)al.addEventListener("click",a.alt.run)}
+ $("stepBox").innerHTML=`<div class="nbox ${a.kind}"><div class="nb-k">${head}</div><div class="nb-t">${esc(a.text)}</div>${a.kind==="go"&&a.label?`<button type="button" class="btn btn-primary nb-b" id="nbGo">${esc(a.label)}</button>${a.alt?`<button type="button" class="nb-alt" id="nbAlt">${esc(a.alt.label)}</button>`:""}`:""}</div>`;
+ const sr=$("stepRow");if(sr)sr.innerHTML=`<ol class="srow" aria-label="Steps in order">${S.map((x,k)=>`<li class="${x.d?"done":k===cur?(a.kind==="go"?"cur":"wait"):""}"${k===cur&&a.kind==="go"?' aria-current="step"':""}><span class="sd">${x.d?"✓":k+1}</span><span class="sl">${esc(x.l)}</span><span class="sr-only">${x.d?" (done)":k===cur&&a.kind==="go"?" (next)":""}</span></li>`).join("")}</ol>`;
+ const g=$("nbGo");if(g)g.addEventListener("click",()=>{a.run();setTimeout(()=>{const i2=incidents.find(x=>x.id===currentId);if(!i2||i2.status!=="open")return;const nx=stepList(i2).find(x=>!x.d);if(nx&&incPanels&&incPanels[panelOf(nx.k)])openSec(panelOf(nx.k))},0)});const al=$("nbAlt");if(al)al.addEventListener("click",a.alt.run)}
 function markNext(){document.querySelectorAll(".next-now").forEach(e=>e.classList.remove("next-now"));
  if(currentView!=="incident")return;const i=incidents.find(x=>x.id===currentId);if(!i)return;const a=nextAct(i);const el=a.target&&a.target();if(el)el.classList.add("next-now")}
 function renderReady(i){
@@ -2369,10 +2432,11 @@ function renderIncident(){
  const vehRows=i.vehicles.map(v=>`<tr><td>${v.cls}</td><td>${esc(v.make)}${(v.owner||v.owner2)?`<div class="sub">Owner: ${esc([v.owner,v.owner2].filter(Boolean).join(" / "))}${v.oaddr?`, ${esc(v.oaddr)}`:""}</div>`:""}</td><td class="mono">${esc(v.plate)}</td><td>${esc(v.year||"—")}</td><td>${esc(v.dsex||"—")}</td><td>${esc(v.denom)}</td><td class="mono">${esc(v.pax||"—")}</td><td>${esc(v.load)}</td><td class="mono">${v.speed?esc(v.speed)+" kph":"—"}</td><td>${esc(v.belt||"—")}</td></tr>`).join("");
  const pplRows=i.people.map(p=>`<tr><td>${esc(p.name)}<div class="sub">${[p.age&&`${esc(p.age)} yrs`,p.sex&&esc(p.sex),p.addr&&esc(p.addr),p.contact&&esc(p.contact)].filter(Boolean).join(" · ")||""}</div></td><td><span class="badge ${p.cat==="Fatality"?"b-alarm":p.cat==="Medical case"?"b-info":"b-open"}">${p.cat}</span></td><td>${p.role}<div class="sub">Seatbelt: ${esc(p.belt||"—")}</div></td><td>${p.cat==="Fatality"?`Declared by ${esc(p.decl||"—")}<div class="sub">${esc(p.cod||"Cause of death not recorded")}</div>`:`${esc(p.ext||"—")}<div class="sub">${esc(p.cc||"No chief complaint recorded")}</div>`}</td><td>${p.cat==="Fatality"?`<span class="sub">—</span>`:`Endorsed: ${esc(p.endorsed||"—")}<div class="sub">Waiver: ${esc(p.waiver||"—")}${p.rem?` · ${esc(p.rem)}`:""}</div>`}</td></tr>`).join("");
  const noteRows=i.notes.map((n,ix)=>`<li data-ix="${ix}"><span class="mono">${mil(n.t)}</span><span><span class="ntext">${esc(n.text)}</span><div class="who">${esc(n.who)}${n.edited?` · edited ${mil(n.edited)}`:""}</div></span>${edit?`<span class="row-btns"><button class="btn btn-outline btn-sm" data-nedit="${ix}" aria-label="Edit this entry">${ico("edit")}Edit</button><button class="btn btn-danger btn-sm" data-ndel="${ix}" aria-label="Delete this entry">${ico("trash")}Delete</button></span>`:"<span></span>"}</li>`).join("");
- $("incBody").innerHTML=`<div class="pstrip" style="border-radius:6px;margin-bottom:14px;font-size:13.5px;padding:9px 14px"><span>Incident No.: <b class="mono">${i.id}</b></span><span>Incident Type: <b>${esc(typeNx(i.type))}</b></span><span class="mono">${dt16(i.t)}</span></div>${band}
- <div class="card"><div id="stepBox"></div></div>
- <div class="card">
-  <div class="inc-h"><span class="mono">${i.id}</span>${badge(i)}</div>
+ $("incBody").innerHTML=`<div class="card main-inc">
+ <div class="mi-h"><span class="mi-no" role="heading" aria-level="2"><small>Incident No.:</small>${i.id}</span><span class="mi-ty">Incident Type: <b>${esc(typeNx(i.type))}</b></span><span class="mi-dt mono">${dt16(i.t)}</span></div>
+ <div class="mi-b">
+  <div class="mi-where">${esc(i.sec)} · km ${chain(i.km)} · ${esc(i.dir)}</div>
+  <div class="inc-h">${badge(i)}</div>
   <div class="sub">Logged by ${esc(i.by)} on ${ymd(i.t)} at <span class="mono">${mil(i.t)}</span> · crew on board: ${esc(i.crew.join(", "))}${isDone(i)?"":` · open for <b class="age" data-age="${i.t.getTime()}">${fmtAge(ageMin(i))}</b>`}</div>
   <div class="kv">
    <div><span class="label">Section</span><div class="v">${esc(i.sec)}</div>${i.zone?`<div class="sub">Zone ${esc(i.zone)}</div>`:""}</div>
@@ -2382,7 +2446,10 @@ function renderIncident(){
    <div><span class="label">Location</span><div class="v">${esc(i.loc)}</div>${i.sloc?`<div class="sub">${esc(i.sloc)}</div>`:""}</div>
    <div><span class="label">Detected by · weather</span><div class="v">${esc(i.det)} · ${esc(i.wx)}</div></div>
   </div>
+  <div id="stepRow"></div>
  </div>
+</div>${band}
+ <div class="card"><div id="stepBox"></div></div>
  <div class="card">
   <div class="card-h"><h2 class="h3">Photos and video</h2><span class="sub">${i.media.length} file${i.media.length===1?"":"s"}</span></div>
   ${i.media.length?`<div class="media">${i.media.map(m=>`<div class="thumb"><div class="ph">${ico("camera","i")}</div><div class="cap">${esc(m)}</div></div>`).join("")}</div>${viewer.key==="supervisor"||(viewer.key==="investigator"&&isDone(i))?`<div class="row-btns" style="margin-top:12px"><button class="btn btn-outline btn-sm" data-export="Media download"><svg class="i sm"><use href="#i-down"/></svg>Download all media</button></div>`:""}`:`<div class="sub">No media attached by the crew.</div>`}
@@ -2625,7 +2692,7 @@ const TOUR=[
 function syncNxh(){const t=document.querySelector(".nx-top").offsetHeight,st=document.querySelector(".nx-sub").offsetHeight,r=document.documentElement.style;r.setProperty("--nxh",t+"px");r.setProperty("--chrome",(t+st)+"px")}
 window.addEventListener("resize",syncNxh);
 let tourIdx=0,gGo=null,gKey="";
-function tourShow(){$("tourN").textContent=`Step ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=viewer.title;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1;guideSync()}
+function tourShow(){$("tourN").textContent=`Demo part ${tourIdx+1} of ${TOUR.length}`;$("tourR").textContent=viewer.title;$("tourPrev").disabled=tourIdx===0;$("tourNext").disabled=tourIdx===TOUR.length-1;guideSync()}
 function tourGo(i){tourIdx=Math.max(0,Math.min(TOUR.length-1,i));const st=TOUR[tourIdx];setViewer(st.who);if(st.id)currentId=st.id();go(st.view);
  if(st.rep)repTab(st.rep);tourShow()}
 /* the bar always describes the screen on display, however it was opened */
@@ -2637,7 +2704,7 @@ function guideFor(k){
  const dl=document.querySelector("dialog[open]");
  if(dl&&$("dlgYes"))return{t:`Check the details, then press “${$("dlgYes").textContent.trim()}”.`,kind:"next",go:()=>point($("dlgYes"))};
  if(k===0){
-  if(!$("pDone").hidden)return doneWaiting?{t:"Saved on the phone. Untick “Simulate: no signal” and it sends by itself.",kind:"next",go:()=>point($("pNoSig").closest("label"))}:{t:`${flowId||"The report"} is on the TCR board. Press Next step.`,kind:"ok",done:true};
+  if(!$("pDone").hidden)return doneWaiting?{t:"Saved on the phone. Untick “Simulate: no signal” and it sends by itself.",kind:"next",go:()=>point($("pNoSig").closest("label"))}:{t:`${flowId||"The report"} is on the TCR board. Press Next part.`,kind:"ok",done:true};
   if(!$("pUpd").hidden)return{t:"Press Back to return to the list.",kind:"next",go:()=>point($("pUpdBack"))};
   if(!$("pHome").hidden){
    if(pStarted)return{t:"Press Resume to continue the report.",kind:"next",go:()=>point($("pResume"))};
@@ -2647,21 +2714,21 @@ function guideFor(k){
   const m=pMissing();
   if(m.length){
    if(pPage===1&&$("pGpsOk")&&!$("pKm").value.trim())return{t:"KM Post: press Correct, or type it.",kind:"need",go:()=>point($("pGpsOk"))};
-   const to={"KM Post":[1,"pKm"],"Type":[2,"pSub"],"Specify":[2,"pSpec"],"Save or cancel the open entry":[3,"aSave"]}[m[0]]||[pPage,"pNext"];
+   const to=/^Save or cancel/.test(m[0])?[3,"aSave"]:({"KM Post":[1,"pKm"],"Type":[2,"pSub"],"Specify":[2,"pSpec"]}[m[0]]||[pPage,"pNext"]);
    return{t:m.join(", "),kind:"need",go:()=>{pGoPage(to[0]);const e=$(to[1]);if(e){if(e.focus)e.focus();point(e)}}}}
   return pPage===1?{t:"Press Next.",kind:"next",go:()=>point($("pNext"))}:{t:"Press Send to TCR.",kind:"next",go:()=>point($("pSend"))}}
- if(k===1){const id=flowId||"N0000119";return{t:flowId?`${id} is on the board. Open it, then Next step.`:"Open an incident, or press Next step.",kind:"next",done:true,go:()=>{showList();point(document.querySelector(`#rows tr[data-id="${id}"]`))}}}
+ if(k===1){const id=flowId||"N0000119";return{t:flowId?`${id} is on the board. Open it, then Next part.`:"Open an incident, or press Next part.",kind:"next",done:true,go:()=>{showList();point(document.querySelector(`#rows tr[data-id="${id}"]`))}}}
  if(k===2||k===3){
   const i=incidents.find(x=>x.id===currentId);if(!i)return{t:"Open an incident.",kind:"next"};
-  if(k===2&&i.status!=="open")return{t:isDone(i)?"Finalized and locked. Press Next step.":"Submitted for approval. Press Next step.",kind:"ok",done:true};
-  if(k===3&&isDone(i))return{t:`${i.subm?"Approved":"Finalized"} and locked. Press Next step.`,kind:"ok",done:true};
+  if(k===2&&i.status!=="open")return{t:isDone(i)?"Finalized and locked. Press Next part.":"Submitted for approval. Press Next part.",kind:"ok",done:true};
+  if(k===3&&isDone(i))return{t:`${i.subm?"Approved":"Finalized"} and locked. Press Next part.`,kind:"ok",done:true};
   return{t:instr(i),kind:"next",go:instrGo(i)}}
- if(k===4)return{t:"Every incident the crew attended. Press Next step.",kind:"ok",done:true};
+ if(k===4)return{t:"Every incident the crew attended. Press Next part.",kind:"ok",done:true};
  return{t:currentView==="reports"?"Reports and shift report. End of the walkthrough.":"Counts and heat map. End of the walkthrough.",kind:"ok",done:true}}
 function guideSync(){
  const t=$("tourT"),nx=$("tourNext"),idEl=$("tourId");
  let g,idv="";
- if(tourIdx<0)g={t:"Press Next step to start at step 1.",kind:"next",done:true};
+ if(tourIdx<0)g={t:"Press Next part to start at part 1.",kind:"next",done:true};
  else{g=guideFor(tourIdx);idv=tourIdx<2?(flowId||""):tourIdx<4?(currentId||""):""}
  const txt=(g.kind==="need"?"Needed: ":g.kind==="ok"?"✓ ":"Next: ")+g.t,key=txt+"|"+idv+"|"+(g.done?1:0)+"|"+g.kind;
  gGo=g.go||null;
@@ -2677,10 +2744,14 @@ document.addEventListener("keydown",e=>{if(e.altKey||e.ctrlKey||e.metaKey)return
 let upd=null,restoring=false,boxReady=false;
 const DKEY="omniDraft",DIDS=["pDeploy","pVeh","pSection","pZone","pDir","pKm","pLoc","pSloc","pSub","pL3","pTireB","pTireS","pSpec","pCMain","pCSub","pDet","pWx","pDmg","pDmgWhat"];
 /* what the crew still needs, and which optional boxes are empty. Same rules as Next and Send; optional never blocks. */
+const ENTRY_NAME={veh:"vehicle",Injured:"injured person",Fatality:"fatality","Medical case":"medical case"};
+const openEntryMsg=()=>"Save or cancel the "+(ENTRY_NAME[pTab]||"entry")+" below";
+function pointEntry(){setTimeout(()=>{const b=$("aSave");if(b){try{b.scrollIntoView({block:"center",behavior:"smooth"})}catch(e){}b.focus({preventScroll:true});point(b)}toast(openEntryMsg()+" first.")},50)}
+function goEntry(){pGoPage(3);pointEntry()}
 function pMissing(){const raw=$("pKm").value.trim(),n=[];
  if(!raw||kmMsg($("pSection").value,pZoneVal(),raw,true))n.push("KM Post");
  if(pPage>1&&pType){if(TYPES[pType].length&&!$("pSub").value)n.push("Type");if(readExtras("p").specMissing)n.push("Specify")}
- if(pPage===3&&!$("pAddBox").hidden)n.push("Save or cancel the open entry");
+ if(pPage===3&&!$("pAddBox").hidden)n.push(openEntryMsg());
  return n}
 function pEmpty(){const o=[],e=(id,l)=>{if(!$(id).value.trim())o.push(l)};
  if(!$("pSloc").disabled&&$("pSloc").selectedIndex===0)o.push("Sub-Location");
@@ -2695,8 +2766,9 @@ function pStatus(){
  if(!pStarted||upd)return;
  const n=pMissing(),o=pEmpty(),ok=!n.length,b=pPage===1?$("pNext"):$("pSend");
  $("pStat").className="pstat"+(ok?"":" need");
- $("pStat").innerHTML=ok?`<b>Ready.</b>${o.length?` Optional, empty: ${o.join(", ")}`:" Everything so far is filled."}`:`<b>Needed:</b> ${n.join(", ")}`;
+ $("pStat").innerHTML=ok?`<b>Ready.</b>${o.length?` Optional, empty: ${o.join(", ")}`:" Everything so far is filled."}`:`<b>Needed:</b> ${n.map(x=>/^Save or cancel/.test(x)?`<button type="button" class="linkbtn" data-entry>${x}</button>`:x).join(", ")}`;
  b.className="btn btn-primary bigb "+(ok?"now":"wait-b")}
+$("pStat").addEventListener("click",e=>{if(e.target.closest("[data-entry]"))goEntry()});
 function saveDraft(){
  pStatus();
  if(!pStarted||restoring||upd)return;
