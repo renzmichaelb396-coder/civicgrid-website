@@ -759,26 +759,6 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
  .iright .band{margin:0}
  .main-inc .kv{margin-top:6px}
 }
-/* v27 shift record: the Shift report uses the Incident record look (navy record card, status panel, count tiles). */
-#v-reports .sheetset.srec{display:grid!important;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start;background:none;border-radius:0;padding:0;max-height:none;overflow:visible}
-#v-reports .srl,#v-reports .srr{min-width:0;display:flex;flex-direction:column;gap:12px}
-#v-reports .srpanels{min-width:0}
-#v-reports .card.main-inc{padding:0;overflow:hidden;border:3px solid var(--nx-navy);background:#fff;box-shadow:0 2px 4px rgba(15,23,42,.10),0 14px 28px -12px rgba(38,77,140,.45)}
-#v-reports .srec-top{flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:12px}
-#v-reports .srec-top .mi-where{flex:1 1 auto}
-#v-reports .srec .mi-b>.sub{flex:0 0 100%}
-#v-reports .srec .kv{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px 16px;margin-top:8px}
-#v-reports .srec .kv .label{display:block;font-size:11px}
-#v-reports .srec .itabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px}
-#v-reports .srec .itabs button{padding:8px 12px}
-#v-reports .srr .nbox{border-color:#f59e0b;background:#fffbeb}
-#v-reports .srr .nbox .nb-k{color:#b45309}
-@media (min-width:1100px){
- #v-reports .sheetset.srec{grid-template-columns:minmax(0,1.6fr) minmax(320px,1fr)}
- #v-reports .srr{position:sticky;top:calc(var(--chrome,150px) + 8px)}
- #v-reports .srec .kv{grid-template-columns:repeat(4,minmax(0,1fr))}
- #v-reports .srpanels>.card{max-height:calc(100vh - var(--chrome,150px) - 330px);overflow:auto}
-}
 
 /* v24 depth: the dashboard's tray, white cards, soft shadows and chips on the incident record. CSS only: no box, word or rule moves. */
 @media (min-width:1100px){
@@ -795,42 +775,6 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
  .irec .tbl thead th{background:#f3f6fc}
  .irec .kv{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.6fr)}
  .iright{padding:2px 8px 16px;margin:-2px -8px -16px;max-height:calc(100vh - var(--chrome,150px) - 44px)}
-}
-
-/* v25 dashboard zones: four labelled panels, so the eye sees what is live, the trend, how we are doing and what is happening. Same ten boxes, same words: layout and headings only. */
-.zone{--zc:#1f3f7a;background:#f6f9fe;border:1px solid #cdd8ec;border-left:5px solid var(--zc);border-radius:16px;padding:10px 12px 12px;display:flex;flex-direction:column;gap:10px;min-width:0}
-.zone-h{display:flex;align-items:baseline;gap:10px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--zc)}
-.zone-h .zs{margin-left:auto;font-size:12px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--muted)}
-.z-live{background:#e8effb;border:2px solid var(--primary);border-left-width:6px}
-.z-trend{--zc:#0e7490}.z-perf{--zc:#15803d}.z-break{--zc:#6d28d9}
-.zrow{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;align-items:stretch}
-.zrow>.zone{min-width:0}
-.ztiles{display:grid;gap:12px;flex:1}
-.ztiles2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.ztiles3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.zone .kpis,.zone .dtop{gap:12px}
-.z-live .kpi b{font-size:30px}
-@media (max-width:1100px){.zrow{grid-template-columns:minmax(0,1fr)}.ztiles3{grid-template-columns:repeat(2,minmax(0,1fr))}.ztiles3>.tile:last-child{grid-column:1/-1}}
-@media (max-width:560px){.ztiles2,.ztiles3{grid-template-columns:minmax(0,1fr)}}
-@media (min-width:1100px){
- #v-dash .dmain{gap:8px}
- #v-dash .zone{padding:6px 10px 8px;gap:6px}
- #v-dash .zone-h{font-size:11px}
- #v-dash .kpis,#v-dash .dtop,#v-dash .ztiles,#v-dash .zrow{gap:8px}
- #v-dash .z-live .kpi b{font-size:34px}
- #v-dash .tile{padding:10px 12px;gap:6px}
- #v-dash .tile h3,#v-dash .dtiles .tile h3{padding-bottom:6px}
- #v-dash .kpi{padding:5px 14px 5px 58px;gap:1px}
- #v-dash .kpi b{line-height:1.05}
- #v-dash .kpi .ci{top:50%;transform:translateY(-50%)}
- #v-dash .dmain .ci{width:28px;height:28px;border-radius:8px}
- #v-dash .dmain .ci svg{width:16px;height:16px}
- #v-dash .map-wrap svg{height:128px!important}
- #v-dash #dLine{max-height:112px}
- #v-dash #dLoops,#v-dash #dCause{gap:4px!important}
- #v-dash .pbar{gap:3px 6px;font-size:11.5px;line-height:1.15}
- #v-dash .pbar .t{height:6px}
- #v-dash .tile h3{line-height:1.15;padding-bottom:5px}
 }
 </style>
 
@@ -1238,23 +1182,18 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
     <section id="v-dash" class="view" hidden>
       <div class="dash">
         <div class="dmain">
-          <section class="zone z-live" aria-labelledby="zl"><div class="zone-h" id="zl">Right now<span class="zs">Live incident list</span></div>
-          <div class="kpis" id="dKpis"></div></section>
-          <section class="zone z-trend" aria-labelledby="zt"><div class="zone-h" id="zt">This week: trend and place<span class="zs">Sample week</span></div>
+          <div class="kpis" id="dKpis"></div>
           <div class="dtop">
-            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Incidents by type · sample week</h3><svg class="ch" id="dLine" viewBox="0 0 640 150" role="img" aria-label="Incidents per day by type"></svg><div class="legend" id="dLineLg" style="margin:0"></div></div>
+            <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Incidents by type · sample week</h3><svg class="ch" id="dLine" viewBox="0 0 560 230" role="img" aria-label="Incidents per day by type"></svg><div class="legend" id="dLineLg" style="margin:0"></div></div>
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Incident Heat Map</h3><div class="map-wrap" style="border:0"><svg id="dMap" viewBox="0 0 590 740" role="group" aria-label="Incident heat map with live incident pins" preserveAspectRatio="xMidYMid meet" style="height:300px"></svg></div><div class="cap">Shaded by the sample week's incidents per loop; numbered pins are live incidents. Tap a pin to open it.</div></div>
-          </div></section>
-          <div class="zrow">
-          <section class="zone z-perf" aria-labelledby="zp"><div class="zone-h" id="zp">How we are doing<span class="zs">Sample week</span></div><div class="ztiles ztiles2">
+          </div>
+          <div class="dtiles">
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-check-c"/></svg></span>Finalized within 2 hours</h3><svg class="ch" id="dDonut" viewBox="0 0 160 160" role="img"></svg><div class="cap" style="text-align:center">Sample week</div></div>
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>Average response time</h3><svg class="ch" id="dResp" viewBox="0 0 200 140" role="img"></svg><div class="cap">Minutes from dispatch to arrival, by day</div></div>
-          </div></section>
-          <section class="zone z-break" aria-labelledby="zb"><div class="zone-h" id="zb">What is happening<span class="zs">Sample week</span></div><div class="ztiles ztiles3">
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-file"/></svg></span>Incident Type</h3><svg class="ch" id="dBar" viewBox="0 0 200 150" role="img"></svg><div class="cap">Sample week</div></div>
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-road"/></svg></span>Incidents by loop</h3><div id="dLoops" style="display:flex;flex-direction:column;gap:8px"></div></div>
             <div class="tile"><h3><span class="ci"><svg class="i"><use href="#i-alert"/></svg></span>Road crash causes</h3><div id="dCause" style="display:flex;flex-direction:column;gap:8px"></div></div>
-          </div></section></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1293,61 +1232,55 @@ button.next-now{background:var(--primary)!important;color:#fff!important;border-
           <div class="kmbars" id="kmheat"></div>
         </div>
       </div>
-      <div class="sheetset srec">
-      <div class="srl">
-        <div class="card main-inc">
-          <div class="mi-h"><span class="mi-no" role="heading" aria-level="2"><small>Shift report:</small><span id="srPost">Post 3</span></span><span class="mi-ty">Shift <b id="srShift">1</b></span><span class="mi-dt mono" id="srDate"></span></div>
-          <div class="mi-b">
-            <div class="srec-top"><div class="mi-where">Patrol crew shift report</div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
-            <div class="sub">Sample layout based on NLEX's form, to be agreed in Phase 1. It lists every incident the crew attended.</div>
-            <div class="kv" id="srHead"></div>
-          </div>
+      <div class="sheetset">
+      <div class="card">
+        <div class="card-h"><div><h2><span class="ci"><svg class="i"><use href="#i-file"/></svg></span>Patrol crew shift report</h2><div class="sub">Sample layout based on NLEX's form, to be agreed in Phase 1. It lists every incident the crew attended.</div></div><select id="crew" aria-label="Patrol post" style="width:auto"></select></div>
+        <div class="sheet-h" id="srHead"></div>
         </div>
-        <div class="itabs" id="srTabs" role="tablist"></div>
-        <div class="srpanels" id="srPanels">
-          <div class="card" data-sp="int">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-alert"/></svg></span>Intervention details</h2></div>
-            <div class="tbl"><table class="sheet wide">
-              <thead><tr><th>SOE</th><th>EOE</th><th>Event type</th><th>Direction</th><th>Lane</th><th>Location</th><th>Vehicle make/type · plate no.</th><th>Remarks / action taken</th><th class="c">ERTS</th><th class="c">EMS</th><th class="c">INV</th><th>Events no.</th><th class="c">Responder 1st</th><th class="c">Back-up</th></tr></thead>
-              <tbody id="shift"></tbody>
-            </table></div>
-            <div class="hint">SOE: start of event · EOE: end of event · ERTS: emergency roadside towing services (NLEX form legend). Lane is on NLEX's form but not in the TOR incident fields: to align with NLEX.</div>
-          </div>
-          <div class="card" data-sp="stat">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Stationary <span class="badge b-gray">Entered by crew</span></h2></div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-alert"/></svg></span>Intervention details</h2></div>
+        <div class="tbl"><table class="sheet wide">
+          <thead><tr><th>SOE</th><th>EOE</th><th>Event type</th><th>Direction</th><th>Lane</th><th>Location</th><th>Vehicle make/type · plate no.</th><th>Remarks / action taken</th><th class="c">ERTS</th><th class="c">EMS</th><th class="c">INV</th><th>Events no.</th><th class="c">Responder 1st</th><th class="c">Back-up</th></tr></thead>
+          <tbody id="shift"></tbody>
+        </table></div>
+        <div class="hint">SOE: start of event · EOE: end of event · ERTS: emergency roadside towing services (NLEX form legend). Lane is on NLEX's form but not in the TOR incident fields: to align with NLEX.</div>
+        </div>
+      <div class="cols-2">
+          <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-pin"/></svg></span>Stationary <span class="badge b-gray">Entered by crew</span></h2></div>
+        
             <table class="sheet"><thead><tr><th>Location</th><th>Start</th><th>End</th></tr></thead><tbody id="srStat"></tbody></table>
           </div>
-          <div class="card" data-sp="sum">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Summary of activities</h2></div>
+          <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-chart"/></svg></span>Summary of activities</h2></div>
+        
             <table class="sheet"><thead><tr><th>Activity</th><th class="c">Count</th></tr></thead><tbody id="srSum"></tbody></table>
             <div class="hint">"—" means no matching incident type in NLEX's list yet: to align with NLEX.</div>
           </div>
-          <div class="card" data-sp="odo">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>Page 2 · Odometer <span class="badge b-gray">Entered by crew</span></h2></div>
-            <table class="sheet"><thead><tr><th></th><th>Time</th><th>Odo reading</th><th>Checked by</th></tr></thead><tbody id="srOdo"></tbody></table>
-          </div>
-          <div class="card" data-sp="appr">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-lock"/></svg></span>Apprehension details <span class="badge b-gray">Entered by crew</span></h2></div>
-            <div class="tbl"><table class="sheet">
-              <thead><tr><th>Time</th><th>Ref no.</th><th>Plate no.</th><th>Vehicle type</th><th>Gender</th><th>Location</th><th>Action taken</th><th>Remarks</th></tr></thead>
-              <tbody id="srAppr"></tbody>
-            </table></div>
-          </div>
-          <div class="card" data-sp="credit">
-            <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-users"/></svg></span>Credit points per crew member <span class="badge b-info">Proposed</span></h2></div>
-            <div class="tbl"><table>
-              <thead><tr><th>Crew member</th><th class="c">Incidents</th><th class="c">Credit points</th></tr></thead>
-              <tbody id="credit"></tbody>
-            </table></div>
-            <div class="note-line" style="margin:16px 0 0"><svg class="i sm"><use href="#i-info"/></svg><span>Proposed scoring: road crash 3 points, breakdown or security 2, other incidents 1, credited to every crew member on board. NLEX sets the final scoring.</span></div>
-          </div>
         </div>
-      </div>
-      <div class="srr">
         <div class="card">
-          <div class="nbox wait"><div class="nb-k">Not checked yet</div><div class="nb-t">Supervisor / Sector Head</div><div class="sub">Signs here once the shift report has been checked.</div></div>
-          <div class="row-btns" style="margin-top:12px"><button class="btn xb pdf" data-export="Shift report PDF"><svg class="i"><use href="#i-pdf"/></svg>Shift report (PDF)</button></div>
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-check-c"/></svg></span>Checked by</h2></div>
+        <div class="signbox">Supervisor / Sector Head<div class="sub">Not checked yet</div></div>
         </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-clock"/></svg></span>Page 2 · Odometer <span class="badge b-gray">Entered by crew</span></h2></div>
+        <table class="sheet"><thead><tr><th></th><th>Time</th><th>Odo reading</th><th>Checked by</th></tr></thead><tbody id="srOdo"></tbody></table>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-lock"/></svg></span>Apprehension details <span class="badge b-gray">Entered by crew</span></h2></div>
+        <div class="tbl"><table class="sheet">
+          <thead><tr><th>Time</th><th>Ref no.</th><th>Plate no.</th><th>Vehicle type</th><th>Gender</th><th>Location</th><th>Action taken</th><th>Remarks</th></tr></thead>
+          <tbody id="srAppr"></tbody>
+        </table></div>
+        </div>
+      <div class="card">
+        <div class="card-h"><h2><span class="ci"><svg class="i"><use href="#i-users"/></svg></span>Credit points per crew member <span class="badge b-info">Proposed</span></h2></div>
+        <div class="tbl"><table>
+          <thead><tr><th>Crew member</th><th class="c">Incidents</th><th class="c">Credit points</th></tr></thead>
+          <tbody id="credit"></tbody>
+        </table></div>
+        <div class="note-line" style="margin:16px 0 0"><svg class="i sm"><use href="#i-info"/></svg><span>Proposed scoring: road crash 3 points, breakdown or security 2, other incidents 1, credited to every crew member on board. NLEX sets the final scoring.</span></div>
+        <div class="row-btns" style="margin-top:16px"><button class="btn xb pdf" data-export="Shift report PDF"><svg class="i"><use href="#i-pdf"/></svg>Shift report (PDF)</button></div>
       </div>
       </div>
     </section>
@@ -2671,7 +2604,6 @@ const HEAT=[[1,0,2,3,2,4,3,1],[0,1,3,5,4,6,4,2],[1,1,2,4,3,5,6,2],[2,0,3,4,5,4,3
 const HEATCOL=["#eff6ff","#dbeafe","#bfdbfe","#93c5fd","#60a5fa","#2563eb","#1d4ed8","#1e40af"];
 const KMHEAT=[["NLEX loop 1 · km 9–28",45],["NLEX loop 2 · km 28–45",35],["NLEX loop 3 · km 45–66",23],["NLEX loop 4 · km 66–89",18],["SCTEX loop 5 · km 88–113",13],["SCTEX loop 6 · km 113–151",8],["SCTEX loop 7 · km 92–122",10],["Metro Manila segments",26]];
 opts($("crew"),Object.keys(POSTS));$("crew").value="Post 3";$("crew").addEventListener("change",renderShift);
-$("srTabs").addEventListener("click",e=>{const x=e.target.closest("[data-sp]");if(x){srSel[srTab]=x.dataset.sp;srApply()}});
 function renderReports(){
  const days=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],hrs=["0000","0300","0600","0900","1200","1500","1800","2100"];
  let h=`<span></span>`+hrs.map(x=>`<span class="h">${x}</span>`).join("");
@@ -2682,16 +2614,8 @@ function renderReports(){
  renderCount();renderShift();
 }
 /* NLEX "Patrol Crew Shift Report" (TSO-F010, FRD p17): intervention rows and counts come from the incidents; stationary, odometer and apprehensions are entered by the crew */
-/* v27: shift report tiles, same look and behaviour as the incident record tiles. Each tile shows one table card below. */
-const SRT={2:[["int","Interventions","alert"],["stat","Stationary","pin"],["sum","Summary of activities","chart"]],3:[["odo","Odometer","clock"],["appr","Apprehensions","lock"],["credit","Credit points","users"]]};
-let srTab=1,srSel={2:"int",3:"odo"},srCnt={};
-function srApply(){const bar=$("srTabs"),T=SRT[srTab];if(!bar||!T)return;
- if(!T.some(t=>t[0]===srSel[srTab]))srSel[srTab]=T[0][0];
- bar.innerHTML=T.map(([k,l,ic])=>{const c=srCnt[k],dn=typeof c==="number"&&c>0;return `<button type="button" role="tab" data-sp="${k}" aria-selected="${k===srSel[srTab]}" class="${dn?"ok":""}">${dn?`<span class="num">✓</span>`:ico(ic,"i sm")}<span>${l}</span>${k==="credit"?`<span class="nx">PROPOSED</span>`:""}${typeof c==="number"?`<span class="n">${c}</span>`:""}</button>`}).join("");
- [...$("srPanels").children].forEach(c=>c.hidden=c.dataset.sp!==srSel[srTab])}
 function renderShift(){const post=$("crew").value,list=incidents.filter(i=>i.post===post).sort((a,b)=>a.t-b.t),cur=post===shift.post,crew=cur?shift.crew:POSTS[post],L=slog(post);
- const F=(l,v)=>`<div><span class="label">${l}</span><div class="v">${v}</div></div>`;
- $("srPost").textContent=post;$("srShift").textContent=cur?shift.no:"—";$("srDate").textContent=ymd(new Date());
+ const F=(l,v)=>`<div class="sf"><span class="label">${l}</span><div class="v">${v}</div></div>`;
  $("srHead").innerHTML=F("Patrol crew 1",esc(crew[0]||"—"))+F("Patrol crew 2",esc(crew.slice(1).join(", ")||"—"))+F("Sign in",cur?`<span class="mono">${mil(shift.t0)}</span>`:"—")+F("Sign out",`<span class="sub">Not yet</span>`)
   +F("Shift",cur?esc(shift.no):"—")+F("Sector",`<span class="sub">To align with NLEX</span>`)+F("Loop / Post",esc(post))+F("Date",ymd(new Date()));
  const pts=i=>POINTS[i.type]||1;
@@ -2708,7 +2632,6 @@ function renderShift(){const post=$("crew").value,list=incidents.filter(i=>i.pos
  $("srSum").innerHTML=SUM.map(([l,v])=>`<tr><td>${l}</td><td class="c mono">${v===null?"—":v}</td></tr>`).join("");
  $("srOdo").innerHTML=["In","Out"].map(k=>{const o=L.odo[k];return `<tr><td><b>${k.toUpperCase()}</b></td><td class="mono">${o?esc(o.t)+"H":"—"}</td><td class="mono">${o?esc(o.r):"—"}</td><td>${o&&o.by?esc(o.by):"—"}</td></tr>`}).join("");
  $("srAppr").innerHTML=L.appr.length?L.appr.map(a=>`<tr><td class="mono">${a.t?esc(a.t)+"H":"—"}</td><td>${esc(a.ref||"—")}</td><td class="mono">${esc(a.plate)}</td><td>${esc(a.vt||"—")}</td><td>${esc(a.sex||"—")}</td><td>${esc(a.loc||"—")}</td><td>${esc(a.act)}</td><td>${esc(a.rem||"—")}</td></tr>`).join(""):none(8,"No apprehensions entered for this shift.");
- srCnt={int:list.length,stat:L.stat.length,odo:["In","Out"].filter(k=>L.odo[k]).length,appr:L.appr.length,credit:new Set(list.flatMap(i=>i.crew).concat(crew)).size};srApply();
  const names=[...new Set(list.flatMap(i=>i.crew).concat(crew))];
  $("credit").innerHTML=names.map(n=>{const mine=list.filter(i=>i.crew.includes(n));return `<tr><td>${esc(n)}</td><td class="c mono">${mine.length}</td><td class="c"><span class="pts">${mine.reduce((s,i)=>s+pts(i),0)}</span></td></tr>`}).join("")}
 /* dashboard (NLEX sample layout). Live counts from the incident list; charts from the sample week. */
@@ -2722,7 +2645,7 @@ function renderDash(){
   <div class="kpi bad">${KI("alert")}<span class="label">Open over 2 hours</span><b>${act.filter(isAlarm).length}</b><span class="sub">Shown in red <span class="included">Planned</span></span></div>
   <div class="kpi info">${KI("users")}<span class="label">Waiting for supervisor</span><b>${incidents.filter(i=>i.status==="pending").length}</b><span class="sub">Road crashes and major incidents</span></div>`;
  /* line chart */
- const W=640,H=150,L=36,B=26,T=14,mx=16,xs=k=>L+k*((W-L-14)/6),ys=v=>T+(H-T-B)*(1-v/mx);
+ const W=560,H=230,L=36,B=26,T=14,mx=16,xs=k=>L+k*((W-L-14)/6),ys=v=>T+(H-T-B)*(1-v/mx);
  let s=`<g font-family="IBM Plex Sans, sans-serif" font-size="11" fill="#64748b">`;
  [0,4,8,12,16].forEach(v=>{s+=`<line x1="${L}" x2="${W-10}" y1="${ys(v)}" y2="${ys(v)}" stroke="#e5e7eb"/><text x="${L-8}" y="${ys(v)+4}" text-anchor="end">${v}</text>`});
  WEEK.days.forEach((d,k)=>{s+=`<text x="${xs(k)}" y="${H-8}" text-anchor="middle">${d}</text>`});s+="</g>";
@@ -2885,7 +2808,7 @@ $("pForm").addEventListener("click",()=>setTimeout(saveDraft,0));
 function repTab(n){const v=$("v-reports"),kids=[...v.children].filter(c=>c.dataset.rp||c.classList.contains("sheetset"));
  v.querySelectorAll("#repTabs [data-r]").forEach(x=>x.setAttribute("aria-selected",String(+x.dataset.r===n)));
  kids.forEach(c=>{if(c.classList.contains("sheetset"))c.hidden=n===1;else c.hidden=n!==1});
- srTab=n;if(n!==1)srApply()}
+ const ss=v.querySelector(".sheetset");if(ss)[...ss.children].forEach(c=>c.hidden=+c.dataset.rp!==n)}
 function showList(){const b=document.querySelector('#boardTabs [data-b="0"]');if(b)b.click()}
 document.addEventListener("click",e=>{if(e.target.closest('[data-go="board"]'))showList()});
 (function(){
@@ -2896,6 +2819,7 @@ document.addEventListener("click",e=>{if(e.target.closest('[data-go="board"]'))s
  const sf=$("sForm"),d=document.createElement("details");d.className="srchd";d.innerHTML="<summary>Search incidents</summary>";sf.before(d);d.append(sf);
  const rv=$("v-reports"),ss=rv.querySelector(".sheetset"),kids=[...rv.children];
  kids[0].dataset.rp="1";kids[1].dataset.rp="1";
+ [...ss.children].forEach((c,k)=>c.dataset.rp=k<4?"2":"3");
  const bar=document.createElement("div");bar.className="itabs";bar.id="repTabs";bar.setAttribute("role","tablist");
  bar.innerHTML=`<button type="button" role="tab" data-r="1">Reports and charts</button><button type="button" role="tab" data-r="2">Shift report · page 1</button><button type="button" role="tab" data-r="3">Page 2 and credit points (proposed)</button>`;
  rv.prepend(bar);bar.addEventListener("click",e=>{const x=e.target.closest("[data-r]");if(x)repTab(+x.dataset.r)});
